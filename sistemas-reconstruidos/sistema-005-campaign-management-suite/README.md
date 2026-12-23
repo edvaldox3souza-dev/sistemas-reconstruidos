@@ -1,4 +1,4 @@
-# Campaign Management Suite — Sistema 005 reconstruído
+# Suíte de Gestão de Campanhas — Sistema 005 reconstruído
 
 Reconstrução fiel da foto 5 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -7,10 +7,10 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Dashboard, Campaigns, Audiences, Creatives, Budget, Analytics, Leads, Settings.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Menu lateral navegável: Painel, Campanhas, Públicos, Criativos, Orçamento, Análises, Leads, Configurações.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ Create Campaign") com validação do campo principal.
+- Cadastro de novo registro (botão "+ Criar Campanha") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
 - Exportação CSV dos registros.
 - Persistência local no navegador (localStorage, chave `recon-sistema-005-campaign-management-suite`).
