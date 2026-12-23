@@ -1,4 +1,4 @@
-# Vendor Management Portal — Sistema 004 reconstruído
+# Portal de Gestão de Fornecedores — Sistema 004 reconstruído
 
 Reconstrução fiel da foto 4 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -7,10 +7,10 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Dashboard, Vendors, Contracts, Invoices, Compliance, Performance, Payments, Settings.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Menu lateral navegável: Painel, Fornecedores, Contratos, Faturas, Conformidade, Desempenho, Pagamentos, Configurações.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ Add Vendor") com validação do campo principal.
+- Cadastro de novo registro (botão "+ Adicionar Fornecedor") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
 - Exportação CSV dos registros.
 - Persistência local no navegador (localStorage, chave `recon-sistema-004-vendor-management-portal`).
