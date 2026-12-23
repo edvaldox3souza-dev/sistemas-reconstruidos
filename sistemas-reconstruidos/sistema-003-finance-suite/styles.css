@@ -142,6 +142,28 @@ transition:.3s;opacity:0;max-width:92vw;text-align:center}
 .empty{padding:26px;text-align:center;color:var(--muted);font-size:14px}
 svg.chart{width:100%;height:auto;display:block}
 .axis{font-size:11px;fill:var(--muted)}
+
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:14px;overflow-x:auto;padding-bottom:6px}
+.kcol{background:rgba(100,116,139,.12);border:1px solid var(--line);border-radius:16px;padding:13px}
+.kcol h4{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.kcol h4 span{background:rgba(100,116,139,.3);border-radius:99px;padding:1px 9px;font-size:12px}
+.kcard{background:var(--glass2);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px;font-size:13px}
+.kcard b{display:block;font-size:13.5px;line-height:1.4;margin-bottom:7px}
+.kcard small{color:var(--muted);display:block;line-height:1.55}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:12.5px}
+.cal b{color:var(--muted);font-size:11px;padding:4px 0}
+.cal span{padding:6px 0;border-radius:9px}
+.cal span.today{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800}
+.cal span.dim{opacity:.35}
+.vbars{display:flex;align-items:flex-end;gap:9px;height:130px;padding-top:8px}
+.vbars div{flex:1;display:grid;gap:6px;justify-items:center;font-size:11px;color:var(--muted)}
+.vbars i{display:block;width:100%;max-width:30px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.editor input,.editor textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+background:var(--glass2);color:var(--ink);font-size:14px;outline:none;font-family:inherit}
+.editor textarea{min-height:118px;resize:vertical;line-height:1.6}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
+.toolbar button{border:1px solid var(--line);background:var(--glass2);color:var(--ink);border-radius:9px;
+padding:7px 13px;cursor:pointer;font-weight:700}
 @media(max-width:1020px){.app{grid-template-columns:1fr}.sidebar{position:static}
 nav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kpis{grid-template-columns:repeat(2,1fr)}
 .grid2{grid-template-columns:1fr}.file-grid{grid-template-columns:repeat(2,1fr)}}
