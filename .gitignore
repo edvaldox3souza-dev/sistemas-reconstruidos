@@ -1,0 +1,5 @@
+_gerador/chrome-headless-shell/
+_gerador/node_modules/
+_gerador/shots/
+_gerador/ref-*.jpg
+_gerador/package*.json
