@@ -158,7 +158,7 @@ gantt = ('<div class="roadmap"><div class="rm-head"><span></span><span>Oct 9 · 
          + "".join(f'<div class="rm-row"><b>{n}</b><div class="rm-track"><i style="left:{a}%;width:{b-a}%"></i></div>'
                    f'<span class="pill {c}">{s}</span></div>' for n, a, b, s, c in gantt_rows) + '</div>')
 SYSTEMS.append(dict(
- num=15, slug="sistema-015-project-management-hub", name="PM Hub", logo="layers",
+ num=15, slug="sistema-015-project-management-hub", name="Central de Gestão de Projetos", logo="layers",
  theme="light", title="Project Management Hub",
  subtitle="Welcome back, Spencer — here is your project overview for Q4",
  search="Search projects, tasks…", addLabel="New Project", entity="Projeto",

@@ -120,7 +120,7 @@ TRADUCOES = [
  ("Live Vehicle Map","Mapa de Veículos ao Vivo"),("vehicles currently tracked — live","veículos rastreados agora — ao vivo"),
  ("Maintenance due in 2 days","Manutenção vence em 2 dias"),("Route delayed (+15min)","Rota atrasada (+15min)"),
  ("Fuel refilled 180L","Combustível reabastecido 180L"),("Vehicle","Veículo"),("Driver","Motorista"),
- ("Note","Observação"),("Alert","Alerta"),("Route","Rota"),
+ ("Note","Observação"),("Route","Rota"),
  ("Veículos citados nos alertas e KPIs da foto","Veículos citados nos alertas e indicadores da foto"),
  # sistema 7
  ("Total Documents","Total de Documentos"),("Storage Used","Armazenamento Usado"),("used","usado"),
@@ -216,7 +216,7 @@ TRADUCOES += [
  ("Event Management Platform","Plataforma de Gestão de Eventos"),
  ("Order Management System","Sistema de Gestão de Pedidos"),
  ("Task Management System","Sistema de Gestão de Tarefas"),
- ("Asset Management Dashboard","Painel de Gestão de Ativos"),("Asset Management","Gestão de Ativos"),
+ ("Asset Management Dashboard","Painel de Gestão de Ativos"),("Asset Management","Painel de Gestão de Ativos"),
  ("Project Management Hub","Central de Gestão de Projetos"),
  ("Client Management Suite","Suíte de Gestão de Clientes"),
  ("Content Management System","Sistema de Gestão de Conteúdo"),("CONTENT MANAGEMENT","GESTÃO DE CONTEÚDO"),

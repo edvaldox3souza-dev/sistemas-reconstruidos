@@ -1,4 +1,4 @@
-# PM Hub — Sistema 015 reconstruído
+# Central de Gestão de Projetos — Sistema 015 reconstruído
 
 Reconstrução fiel da foto 15 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 

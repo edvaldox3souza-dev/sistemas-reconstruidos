@@ -1,4 +1,4 @@
-# Gestão de Ativos — Sistema 014 reconstruído
+# Painel de Gestão de Ativos — Sistema 014 reconstruído
 
 Reconstrução fiel da foto 14 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 

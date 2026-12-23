@@ -1,4 +1,4 @@
-# Análise — Sistema 015: PM Hub
+# Análise — Sistema 015: Central de Gestão de Projetos
 
 ## Evidência visual (foto 15)
 Foto 15 — tema claro, Kanban Board com 4 colunas (To Do/In Progress/Review/Done), Gantt Chart de outubro/2024 com 4 frentes.
