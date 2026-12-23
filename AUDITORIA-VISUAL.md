@@ -46,3 +46,14 @@ Fidelidade estrutural e de dados: alta. Fidelidade visual pixel a pixel:
 não atingida e não declarada. Aproximar mais exige uma passada dedicada de
 design por sistema (fundo, vidro, tipografia e proporções), sem mexer nas
 funcionalidades homologadas.
+
+## Conferência com a skill visual-regression-tester (22/12/2026)
+
+Skill instalada a pedido do dono (patricio0312rev/skills, 366 instalações;
+auditoria: 1 arquivo SKILL.md, sem scripts; avaliações Gen Safe, Socket
+0 alertas, Snyk Low). Método dela aplicado: baseline = foto, captura atual,
+limiar de diferença por pixel 0,2. Resultado: média de **52,3% dos pixels
+diferentes** nos 18 sistemas (menor: 08 com 28,1%; maior: 09 com 72,4%),
+muito acima do limiar de aprovação da skill (1%). Ressalva honesta: a foto
+inclui cenário de fundo, marca d'água e texto em inglês, o que infla o
+número — mas confirma com medição o veredito: não é idêntico.
