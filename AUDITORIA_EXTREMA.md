@@ -281,3 +281,11 @@ dele). Método aplicado aos 18: investigar antes de corrigir — nenhuma
 falha reproduzida, nenhuma correção necessária. Suítes rerodadas:
 homologação 378/378 + auditoria extrema 643/643 = 1.021 verificações.
 Conferência ao vivo: portal + 18 sistemas em 200.
+
+## Análise estática Semgrep (23/12/2026)
+
+Skill semgrep instalada a pedido do dono (oficial, auditoria Safe/0
+alertas) e scanner Semgrep 1.190.0 executado: regras p/javascript +
+p/security-audit nos 18 sistemas (90 arquivos, 90 regras): **0 achados**.
+Regras p/python + p/security-audit no gerador (gerar.py, traducao.py):
+**0 achados**. Setor de análise estática coberto.
