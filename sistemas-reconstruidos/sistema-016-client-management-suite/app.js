@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-016-client-management-suite", "name": "Suíte de Gestão de Clientes", "entity": "Cliente", "addLabel": "Adicionar Cliente", "columns": [{"key": "name", "label": "Cliente", "ph": "Nova Tech"}, {"key": "sector", "label": "Setor", "ph": "Tech"}, {"key": "stage", "label": "Etapa", "pill": true, "options": ["Novos Leads", "Contatados", "Qualificados", "Proposta", "Ganhos"]}, {"key": "value", "label": "Valor", "ph": "$12k"}, {"key": "contact", "label": "Contato", "ph": "Jamie Lee"}], "records": [{"name": "Nova Tech", "_sub": "Tech", "sector": "Tech", "stage": "Novos Leads", "value": "$12k", "contact": "Jamie Lee"}, {"name": "Orion Labs", "_sub": "Saúde", "sector": "Saúde", "stage": "Novos Leads", "value": "$8.5k", "contact": "Alex Chen"}, {"name": "Summit Co", "_sub": "Finanças", "sector": "Finanças", "stage": "Contatados", "value": "$22k", "contact": "Taylor"}, {"name": "Bluewave", "_sub": "Comércio Eletrônico", "sector": "Comércio Eletrônico", "stage": "Contatados", "value": "$15k", "contact": "Morgan"}, {"name": "Zenith Corp", "_sub": "SaaS", "sector": "SaaS", "stage": "Qualificados", "value": "$30k", "contact": "Jordan"}, {"name": "Cloudify", "_sub": "Nuvem", "sector": "Nuvem", "stage": "Qualificados", "value": "$18k", "contact": "Robin"}, {"name": "Vertex Inc", "_sub": "Indústria", "sector": "Indústria", "stage": "Proposta", "value": "$45k", "contact": "Sam"}, {"name": "Brightpath", "_sub": "Marketing", "sector": "Marketing", "stage": "Ganhos", "value": "$20k", "contact": "—"}], "previewRows": 8, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Clientes"}, {"view": "module", "label": "Leads"}, {"view": "module", "label": "Faturas"}, {"view": "module", "label": "Contratos"}, {"view": "module", "label": "Suporte"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-016-client-management-suite", "name": "Suíte de Gestão de Clientes", "entity": "Cliente", "addLabel": "Adicionar Cliente", "columns": [{"key": "name", "label": "Cliente", "ph": "Nova Tech"}, {"key": "sector", "label": "Setor", "ph": "Tech"}, {"key": "stage", "label": "Etapa", "pill": true, "options": ["Novos Leads", "Contatados", "Qualificados", "Proposta", "Ganhos"]}, {"key": "value", "label": "Valor", "ph": "R$ 12 mil"}, {"key": "contact", "label": "Contato", "ph": "Jamie Lee"}], "records": [{"name": "Nova Tech", "_sub": "Tech", "sector": "Tech", "stage": "Novos Leads", "value": "R$ 12 mil", "contact": "Jamie Lee"}, {"name": "Orion Labs", "_sub": "Saúde", "sector": "Saúde", "stage": "Novos Leads", "value": "R$ 8,5 mil", "contact": "Alex Chen"}, {"name": "Summit Co", "_sub": "Finanças", "sector": "Finanças", "stage": "Contatados", "value": "R$ 22 mil", "contact": "Taylor"}, {"name": "Bluewave", "_sub": "Comércio Eletrônico", "sector": "Comércio Eletrônico", "stage": "Contatados", "value": "R$ 15 mil", "contact": "Morgan"}, {"name": "Zenith Corp", "_sub": "SaaS", "sector": "SaaS", "stage": "Qualificados", "value": "R$ 30 mil", "contact": "Jordan"}, {"name": "Cloudify", "_sub": "Nuvem", "sector": "Nuvem", "stage": "Qualificados", "value": "R$ 18 mil", "contact": "Robin"}, {"name": "Vertex Inc", "_sub": "Indústria", "sector": "Indústria", "stage": "Proposta", "value": "R$ 45 mil", "contact": "Sam"}, {"name": "Brightpath", "_sub": "Marketing", "sector": "Marketing", "stage": "Ganhos", "value": "R$ 20 mil", "contact": "—"}], "previewRows": 8, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Clientes"}, {"view": "module", "label": "Leads"}, {"view": "module", "label": "Faturas"}, {"view": "module", "label": "Contratos"}, {"view": "module", "label": "Suporte"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -107,10 +107,14 @@ function exportCSV(){
 function parseCSV(text){
   const rows = []; let row = [], cell = "", quoted = false;
   text = text.replace(/^\ufeff/, "");
+  // Separador detectado pelo cabeçalho: CSV PT-BR usa ";" e valores com
+  // vírgula decimal (R$ 3.240,50) não podem quebrar em duas colunas.
+  const head = text.split(/\r?\n/, 1)[0] || "";
+  const delim = (head.split(";").length >= head.split(",").length && head.includes(";")) ? ";" : ",";
   for(let i=0;i<text.length;i++){ const ch = text[i];
     if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted = true;
-    else if(ch===";" || ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && text[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(c=>c.trim())) rows.push(row); row=[]; }
     else cell+=ch; }
@@ -127,7 +131,9 @@ function importCSV(input){
     let added = 0, skipped = 0;
     rows.slice(1).forEach(cols=>{
       const rec = {};
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim() : ""; });
+      // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
+      // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }

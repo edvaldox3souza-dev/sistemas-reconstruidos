@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-012-order-management-system", "name": "Sistema de Gestão de Pedidos", "entity": "Pedido", "addLabel": "Adicionar Pedido", "columns": [{"key": "name", "label": "Nº do Pedido", "ph": "#ORD-10284"}, {"key": "customer", "label": "Cliente", "ph": "Cliente"}, {"key": "product", "label": "Produto", "ph": "Produto"}, {"key": "status", "label": "Status", "pill": true, "options": ["Entregue", "Processando", "Enviado", "Devolvido"]}, {"key": "amount", "label": "Valor", "ph": "$199.00"}, {"key": "date", "label": "Data", "ph": "8 de out. de 2024"}], "records": [{"name": "#ORD-10284", "_sub": "Emma Rodriguez", "customer": "Emma Rodriguez", "product": "Fones Sem Fio", "status": "Entregue", "amount": "$199.00", "date": "8 de out. de 2024"}, {"name": "#ORD-10283", "_sub": "Liam Chen", "customer": "Liam Chen", "product": "Relógio Inteligente Pro", "status": "Processando", "amount": "$329.00", "date": "8 de out. de 2024"}, {"name": "#ORD-10282", "_sub": "Noah Patel", "customer": "Noah Patel", "product": "Teclado Gamer", "status": "Enviado", "amount": "$89.50", "date": "7 de out. de 2024"}, {"name": "#ORD-10281", "_sub": "Olivia Kim", "customer": "Olivia Kim", "product": "USB-C Hub", "status": "Entregue", "amount": "$45.00", "date": "7 de out. de 2024"}, {"name": "#ORD-10280", "_sub": "James Wilson", "customer": "James Wilson", "product": "Capa para MacBook", "status": "Devolvido", "amount": "$29.99", "date": "6 de out. de 2024"}, {"name": "#ORD-10279", "_sub": "Sophia Martinez", "customer": "Sophia Martinez", "product": "Carregador de Celular", "status": "Entregue", "amount": "$24.99", "date": "6 de out. de 2024"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Pedidos"}, {"view": "module", "label": "Clientes"}, {"view": "module", "label": "Produtos"}, {"view": "module", "label": "Pagamentos"}, {"view": "module", "label": "Envios"}, {"view": "module", "label": "Devoluções"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-012-order-management-system", "name": "Sistema de Gestão de Pedidos", "entity": "Pedido", "addLabel": "Adicionar Pedido", "columns": [{"key": "name", "label": "Nº do Pedido", "ph": "#ORD-10284"}, {"key": "customer", "label": "Cliente", "ph": "Cliente"}, {"key": "product", "label": "Produto", "ph": "Produto"}, {"key": "status", "label": "Status", "pill": true, "options": ["Entregue", "Processando", "Enviado", "Devolvido"]}, {"key": "amount", "label": "Valor", "ph": "R$ 199,00"}, {"key": "date", "label": "Data", "ph": "8 de out. de 2024"}], "records": [{"name": "#ORD-10284", "_sub": "Emma Rodriguez", "customer": "Emma Rodriguez", "product": "Fones Sem Fio", "status": "Entregue", "amount": "R$ 199,00", "date": "8 de out. de 2024"}, {"name": "#ORD-10283", "_sub": "Liam Chen", "customer": "Liam Chen", "product": "Relógio Inteligente Pro", "status": "Processando", "amount": "R$ 329,00", "date": "8 de out. de 2024"}, {"name": "#ORD-10282", "_sub": "Noah Patel", "customer": "Noah Patel", "product": "Teclado Gamer", "status": "Enviado", "amount": "R$ 89,50", "date": "7 de out. de 2024"}, {"name": "#ORD-10281", "_sub": "Olivia Kim", "customer": "Olivia Kim", "product": "USB-C Hub", "status": "Entregue", "amount": "R$ 45,00", "date": "7 de out. de 2024"}, {"name": "#ORD-10280", "_sub": "James Wilson", "customer": "James Wilson", "product": "Capa para MacBook", "status": "Devolvido", "amount": "R$ 29,99", "date": "6 de out. de 2024"}, {"name": "#ORD-10279", "_sub": "Sophia Martinez", "customer": "Sophia Martinez", "product": "Carregador de Celular", "status": "Entregue", "amount": "R$ 24,99", "date": "6 de out. de 2024"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Pedidos"}, {"view": "module", "label": "Clientes"}, {"view": "module", "label": "Produtos"}, {"view": "module", "label": "Pagamentos"}, {"view": "module", "label": "Envios"}, {"view": "module", "label": "Devoluções"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -107,10 +107,14 @@ function exportCSV(){
 function parseCSV(text){
   const rows = []; let row = [], cell = "", quoted = false;
   text = text.replace(/^\ufeff/, "");
+  // Separador detectado pelo cabeçalho: CSV PT-BR usa ";" e valores com
+  // vírgula decimal (R$ 3.240,50) não podem quebrar em duas colunas.
+  const head = text.split(/\r?\n/, 1)[0] || "";
+  const delim = (head.split(";").length >= head.split(",").length && head.includes(";")) ? ";" : ",";
   for(let i=0;i<text.length;i++){ const ch = text[i];
     if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted = true;
-    else if(ch===";" || ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && text[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(c=>c.trim())) rows.push(row); row=[]; }
     else cell+=ch; }
@@ -127,7 +131,9 @@ function importCSV(input){
     let added = 0, skipped = 0;
     rows.slice(1).forEach(cols=>{
       const rec = {};
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim() : ""; });
+      // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
+      // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }

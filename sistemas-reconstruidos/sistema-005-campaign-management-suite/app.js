@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-005-campaign-management-suite", "name": "Suíte de Gestão de Campanhas", "entity": "Campanha", "addLabel": "Criar Campanha", "columns": [{"key": "name", "label": "Campanha", "ph": "Nome da campanha"}, {"key": "budget", "label": "Orçamento", "ph": "$10,000"}, {"key": "spend", "label": "Gasto", "ph": "$6,420"}, {"key": "ctr", "label": "CTR", "ph": "3.8%"}, {"key": "status", "label": "Status", "pill": true, "options": ["Ativo", "Agendada", "Pausada"]}], "records": [{"name": "Lançamento de Produto de Verão", "_sub": "●", "budget": "$10,000", "spend": "$6,420", "ctr": "3.8%", "status": "Ativo"}, {"name": "Preparação da Promoção de Fim de Ano", "_sub": "●", "budget": "$8,000", "spend": "$1,150", "ctr": "2.6%", "status": "Agendada"}, {"name": "Reconhecimento de Marca T4", "_sub": "●", "budget": "$5,500", "spend": "$3,200", "ctr": "1.9%", "status": "Pausada"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Campanhas"}, {"view": "module", "label": "Públicos"}, {"view": "module", "label": "Criativos"}, {"view": "module", "label": "Orçamento"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Leads"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-005-campaign-management-suite", "name": "Suíte de Gestão de Campanhas", "entity": "Campanha", "addLabel": "Criar Campanha", "columns": [{"key": "name", "label": "Campanha", "ph": "Nome da campanha"}, {"key": "budget", "label": "Orçamento", "ph": "R$ 10.000"}, {"key": "spend", "label": "Gasto", "ph": "R$ 6.420"}, {"key": "ctr", "label": "CTR", "ph": "3,8%"}, {"key": "status", "label": "Status", "pill": true, "options": ["Ativo", "Agendada", "Pausada"]}], "records": [{"name": "Lançamento de Produto de Verão", "_sub": "●", "budget": "R$ 10.000", "spend": "R$ 6.420", "ctr": "3,8%", "status": "Ativo"}, {"name": "Preparação da Promoção de Fim de Ano", "_sub": "●", "budget": "R$ 8.000", "spend": "R$ 1.150", "ctr": "2,6%", "status": "Agendada"}, {"name": "Reconhecimento de Marca T4", "_sub": "●", "budget": "R$ 5.500", "spend": "R$ 3.200", "ctr": "1,9%", "status": "Pausada"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Campanhas"}, {"view": "module", "label": "Públicos"}, {"view": "module", "label": "Criativos"}, {"view": "module", "label": "Orçamento"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Leads"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -107,10 +107,14 @@ function exportCSV(){
 function parseCSV(text){
   const rows = []; let row = [], cell = "", quoted = false;
   text = text.replace(/^\ufeff/, "");
+  // Separador detectado pelo cabeçalho: CSV PT-BR usa ";" e valores com
+  // vírgula decimal (R$ 3.240,50) não podem quebrar em duas colunas.
+  const head = text.split(/\r?\n/, 1)[0] || "";
+  const delim = (head.split(";").length >= head.split(",").length && head.includes(";")) ? ";" : ",";
   for(let i=0;i<text.length;i++){ const ch = text[i];
     if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted = true;
-    else if(ch===";" || ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && text[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(c=>c.trim())) rows.push(row); row=[]; }
     else cell+=ch; }
@@ -127,7 +131,9 @@ function importCSV(input){
     let added = 0, skipped = 0;
     rows.slice(1).forEach(cols=>{
       const rec = {};
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim() : ""; });
+      // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
+      // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }

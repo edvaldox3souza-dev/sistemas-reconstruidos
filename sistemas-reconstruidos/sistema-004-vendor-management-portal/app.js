@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-004-vendor-management-portal", "name": "Portal de Gestão de Fornecedores", "entity": "Fornecedor", "addLabel": "Adicionar Fornecedor", "columns": [{"key": "name", "label": "Fornecedor", "ph": "Nome do fornecedor"}, {"key": "cat", "label": "Categoria", "ph": "Categoria"}, {"key": "status", "label": "Status", "pill": true, "options": ["Ativo", "Em Revisão", "Inativo"]}, {"key": "rating", "label": "Avaliação", "ph": "4.8 (132)"}, {"key": "spend", "label": "Gasto Total", "ph": "$24,500"}, {"key": "renewal", "label": "Renovação", "ph": "22 de jan. de 2026"}], "records": [{"name": "Acme Supplies Co.", "_sub": "AC", "cat": "Escritório e Instalações", "status": "Ativo", "rating": "4.8 (132) ★★★★★", "spend": "$24,500", "renewal": "—"}, {"name": "GlobalTech Industries", "_sub": "GT · TI e Software", "cat": "TI e Software", "status": "Ativo", "rating": "4.5 (89)", "spend": "$31,200", "renewal": "22 de jan. de 2026"}, {"name": "SecureLogix", "_sub": "SE · Serviços de Segurança", "cat": "Serviços de Segurança", "status": "Em Revisão", "rating": "4.2 (56)", "spend": "$9,800", "renewal": "30 de nov. de 2025"}, {"name": "Metro Packaging Ltd.", "_sub": "MP · Embalagem e Logística", "cat": "Embalagem e Logística", "status": "Ativo", "rating": "4.6 (104)", "spend": "$18,460", "renewal": "5 de fev. de 2026"}, {"name": "BrightNest Cleaning", "_sub": "BN · Manutenção", "cat": "Manutenção", "status": "Inativo", "rating": "3.9 (42)", "spend": "$4,120", "renewal": "Expirado · 10 de out. de 2025"}], "previewRows": 5, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Fornecedores"}, {"view": "module", "label": "Contratos"}, {"view": "module", "label": "Faturas"}, {"view": "module", "label": "Conformidade"}, {"view": "module", "label": "Desempenho"}, {"view": "module", "label": "Pagamentos"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-004-vendor-management-portal", "name": "Portal de Gestão de Fornecedores", "entity": "Fornecedor", "addLabel": "Adicionar Fornecedor", "columns": [{"key": "name", "label": "Fornecedor", "ph": "Nome do fornecedor"}, {"key": "cat", "label": "Categoria", "ph": "Categoria"}, {"key": "status", "label": "Status", "pill": true, "options": ["Ativo", "Em Revisão", "Inativo"]}, {"key": "rating", "label": "Avaliação", "ph": "4,8 (132)"}, {"key": "spend", "label": "Gasto Total", "ph": "R$ 24.500"}, {"key": "renewal", "label": "Renovação", "ph": "22 de jan. de 2026"}], "records": [{"name": "Acme Supplies Co.", "_sub": "AC", "cat": "Escritório e Instalações", "status": "Ativo", "rating": "4,8 (132) ★★★★★", "spend": "R$ 24.500", "renewal": "—"}, {"name": "GlobalTech Industries", "_sub": "GT · TI e Software", "cat": "TI e Software", "status": "Ativo", "rating": "4,5 (89)", "spend": "R$ 31.200", "renewal": "22 de jan. de 2026"}, {"name": "SecureLogix", "_sub": "SE · Serviços de Segurança", "cat": "Serviços de Segurança", "status": "Em Revisão", "rating": "4,2 (56)", "spend": "R$ 9.800", "renewal": "30 de nov. de 2025"}, {"name": "Metro Packaging Ltd.", "_sub": "MP · Embalagem e Logística", "cat": "Embalagem e Logística", "status": "Ativo", "rating": "4,6 (104)", "spend": "R$ 18.460", "renewal": "5 de fev. de 2026"}, {"name": "BrightNest Cleaning", "_sub": "BN · Manutenção", "cat": "Manutenção", "status": "Inativo", "rating": "3,9 (42)", "spend": "R$ 4.120", "renewal": "Expirado · 10 de out. de 2025"}], "previewRows": 5, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Fornecedores"}, {"view": "module", "label": "Contratos"}, {"view": "module", "label": "Faturas"}, {"view": "module", "label": "Conformidade"}, {"view": "module", "label": "Desempenho"}, {"view": "module", "label": "Pagamentos"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -107,10 +107,14 @@ function exportCSV(){
 function parseCSV(text){
   const rows = []; let row = [], cell = "", quoted = false;
   text = text.replace(/^\ufeff/, "");
+  // Separador detectado pelo cabeçalho: CSV PT-BR usa ";" e valores com
+  // vírgula decimal (R$ 3.240,50) não podem quebrar em duas colunas.
+  const head = text.split(/\r?\n/, 1)[0] || "";
+  const delim = (head.split(";").length >= head.split(",").length && head.includes(";")) ? ";" : ",";
   for(let i=0;i<text.length;i++){ const ch = text[i];
     if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted = true;
-    else if(ch===";" || ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && text[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(c=>c.trim())) rows.push(row); row=[]; }
     else cell+=ch; }
@@ -127,7 +131,9 @@ function importCSV(input){
     let added = 0, skipped = 0;
     rows.slice(1).forEach(cols=>{
       const rec = {};
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim() : ""; });
+      // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
+      // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }

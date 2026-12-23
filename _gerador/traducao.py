@@ -201,6 +201,31 @@ TRADUCOES = [
  ("MENU","MENU"),
 ]
 
+def _localizar_numeros(texto):
+    # Formato numérico PT-BR (ciclo noturno 23/12/2026 2h — dados/CSV).
+    # Padrões cirúrgicos: não tocar SVG (stroke-width="1.8", path "7 3.5"),
+    # versões (v2.4.1, v3.0) nem rgba(120,140,180,.25).
+    # Moeda abreviada: $12.4k -> R$ 12,4 mil ; $248k -> R$ 248 mil
+    texto = re.sub(r"\$(\d+)\.(\d+)k\b", r"R$ \1,\2 mil", texto)
+    texto = re.sub(r"\$(\d+)k\b", r"R$ \1 mil", texto)
+    # Moeda completa: $84,200 -> R$ 84.200 ; $199.00 -> R$ 199,00
+    def moeda(m):
+        inteiro = m.group(1).replace(",", ".")
+        return "R$ " + inteiro + ("," + m.group(2) if m.group(2) else "")
+    texto = re.sub(r"\$(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{2}))?\b", moeda, texto)
+    # Milhares sem moeda: 1,248 -> 1.248 ; 1,240L -> 1.240L
+    # (lookbehind protege rgba(120,140,...) e decimais já com vírgula)
+    texto = re.sub(r"(?<![\d.,(])(\d{1,3}),(\d{3})(?!\d)", r"\1.\2", texto)
+    # Percentual decimal: 12.4% -> 12,4%
+    texto = re.sub(r"(?<![\w.])(\d+)\.(\d+)%", r"\1,\2%", texto)
+    # Abreviado sem moeda: 34.2k -> 34,2 mil
+    texto = re.sub(r"(?<![\w.])(\d+)\.(\d+)k\b", r"\1,\2 mil", texto)
+    # Decimal com unidade: 34.2 GB -> 34,2 GB ; 14.5h -> 14,5h
+    texto = re.sub(r"(?<![\w.])(\d+)\.(\d+)(\s?(?:GB|MB|KB|h)\b)", r"\1,\2\3", texto)
+    # Avaliação: 4.8 (132) -> 4,8 (132)
+    texto = re.sub(r"(?<![\w.])(\d)\.(\d)(\s\()", r"\1,\2\3", texto)
+    return texto
+
 def traduzir(texto):
     for en, pt in sorted(TRADUCOES, key=lambda x: -len(x[0])):
         if en and en[-1].isalpha():
@@ -209,7 +234,7 @@ def traduzir(texto):
             texto = re.sub(re.escape(en) + r"(?![a-zà-ÿ])", pt.replace("\\", "\\\\"), texto)
         else:
             texto = texto.replace(en, pt)
-    return texto
+    return _localizar_numeros(texto)
 
 def traduzir_obj(obj):
     if isinstance(obj, str):
@@ -385,4 +410,10 @@ TRADUCOES += [
  ("Q3 Report.docx", "Relatório T3.docx"), ("Design Mock.png", "Mockup de Design.png"),
  ("Meeting Notas.md", "Notas da Reunião.md"), ("Fatura Oct.pdf", "Fatura Out.pdf"),
  ("Cloud", "Nuvem"),
+]
+
+# Ciclo noturno 23/12/2026 2h — resíduos achados na varredura de dados
+TRADUCOES += [
+ (" on 8 de out.", " em 8 de out."),
+ ("A-01 to A-08", "A-01 a A-08"), ("B-01 to B-08", "B-01 a B-08"),
 ]

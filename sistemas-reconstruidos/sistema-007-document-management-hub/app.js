@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-007-document-management-hub", "name": "Central de Gestão de Documentos", "entity": "Documento", "addLabel": "Enviar", "columns": [{"key": "name", "label": "Documento", "ph": "file.pdf"}, {"key": "type", "label": "Tipo", "options": ["PDF", "DOCX", "PNG", "ZIP", "MD", "Outro"]}, {"key": "tag", "label": "Etiqueta", "pill": true, "options": ["Confidencial", "Finanças", "Design", "Ativos", "Notas"]}, {"key": "size", "label": "Tamanho", "ph": "4.2 MB"}, {"key": "modified", "label": "Modificado", "ph": "há 2h"}], "records": [{"name": "Projeto Proposta.pdf", "_sub": "PDF", "type": "PDF", "tag": "Confidencial", "size": "4.2 MB", "modified": "há 2h"}, {"name": "Relatório T3.docx", "_sub": "DOCX", "type": "DOC", "tag": "Finanças", "size": "1.8 MB", "modified": "ontem"}, {"name": "Mockup de Design.png", "_sub": "PNG", "type": "PNG", "tag": "Design", "size": "3.1 MB", "modified": "1 dia atrás"}, {"name": "Brand Ativos.zip", "_sub": "ZIP", "type": "ZIP", "tag": "Ativos", "size": "12.4 MB", "modified": "3 dias atrás"}, {"name": "Fatura Oct.pdf", "_sub": "PDF", "type": "PDF", "tag": "Finanças", "size": "850 KB", "modified": "5 dias atrás"}, {"name": "Meeting Notas.md", "_sub": "MD", "type": "MD", "tag": "Notas", "size": "24 KB", "modified": "1 semana atrás"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Documentos"}, {"view": "module", "label": "Pastas"}, {"view": "module", "label": "Compartilhados"}, {"view": "module", "label": "Recentes"}, {"view": "module", "label": "Lixeira"}, {"view": "module", "label": "Fluxos de Trabalho"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-007-document-management-hub", "name": "Central de Gestão de Documentos", "entity": "Documento", "addLabel": "Enviar", "columns": [{"key": "name", "label": "Documento", "ph": "file.pdf"}, {"key": "type", "label": "Tipo", "options": ["PDF", "DOCX", "PNG", "ZIP", "MD", "Outro"]}, {"key": "tag", "label": "Etiqueta", "pill": true, "options": ["Confidencial", "Finanças", "Design", "Ativos", "Notas"]}, {"key": "size", "label": "Tamanho", "ph": "4,2 MB"}, {"key": "modified", "label": "Modificado", "ph": "há 2h"}], "records": [{"name": "Projeto Proposta.pdf", "_sub": "PDF", "type": "PDF", "tag": "Confidencial", "size": "4,2 MB", "modified": "há 2h"}, {"name": "Relatório T3.docx", "_sub": "DOCX", "type": "DOC", "tag": "Finanças", "size": "1,8 MB", "modified": "ontem"}, {"name": "Mockup de Design.png", "_sub": "PNG", "type": "PNG", "tag": "Design", "size": "3,1 MB", "modified": "1 dia atrás"}, {"name": "Brand Ativos.zip", "_sub": "ZIP", "type": "ZIP", "tag": "Ativos", "size": "12,4 MB", "modified": "3 dias atrás"}, {"name": "Fatura Oct.pdf", "_sub": "PDF", "type": "PDF", "tag": "Finanças", "size": "850 KB", "modified": "5 dias atrás"}, {"name": "Meeting Notas.md", "_sub": "MD", "type": "MD", "tag": "Notas", "size": "24 KB", "modified": "1 semana atrás"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Documentos"}, {"view": "module", "label": "Pastas"}, {"view": "module", "label": "Compartilhados"}, {"view": "module", "label": "Recentes"}, {"view": "module", "label": "Lixeira"}, {"view": "module", "label": "Fluxos de Trabalho"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -107,10 +107,14 @@ function exportCSV(){
 function parseCSV(text){
   const rows = []; let row = [], cell = "", quoted = false;
   text = text.replace(/^\ufeff/, "");
+  // Separador detectado pelo cabeçalho: CSV PT-BR usa ";" e valores com
+  // vírgula decimal (R$ 3.240,50) não podem quebrar em duas colunas.
+  const head = text.split(/\r?\n/, 1)[0] || "";
+  const delim = (head.split(";").length >= head.split(",").length && head.includes(";")) ? ";" : ",";
   for(let i=0;i<text.length;i++){ const ch = text[i];
     if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted = true;
-    else if(ch===";" || ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && text[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(c=>c.trim())) rows.push(row); row=[]; }
     else cell+=ch; }
@@ -127,7 +131,9 @@ function importCSV(input){
     let added = 0, skipped = 0;
     rows.slice(1).forEach(cols=>{
       const rec = {};
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim() : ""; });
+      // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
+      // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }

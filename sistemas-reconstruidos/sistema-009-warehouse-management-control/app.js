@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-009-warehouse-management-control", "name": "Controle de Gestão de Armazém", "entity": "Item", "addLabel": "Adicionar Item", "columns": [{"key": "name", "label": "Item / Palete", "ph": "Pallet A-12"}, {"key": "cat", "label": "Categoria", "options": ["Eletrônicos", "Vestuário", "Perecíveis", "Matérias-Primas", "Outro"]}, {"key": "level", "label": "Nível de Estoque", "bar": true, "ph": "85%"}, {"key": "unidades", "label": "Unidades", "ph": "1,240 unidades"}, {"key": "status", "label": "Status", "pill": true, "options": ["Em Estoque", "Estoque Baixo", "Pronto para Saída"]}], "records": [{"name": "Pallet A-12", "_sub": "Eletrônicos", "cat": "Eletrônicos", "level": "85%", "units": "1,240 unidades", "status": "Em Estoque"}, {"name": "Pallet B-07", "_sub": "Vestuário", "cat": "Vestuário", "level": "62%", "units": "890 unidades", "status": "Em Estoque"}, {"name": "Pallet C-03", "_sub": "Perecíveis · Baixo", "cat": "Perecíveis", "level": "22%", "units": "1,20 unidades", "status": "Estoque Baixo"}, {"name": "Pallet D-11", "_sub": "Matérias-Primas", "cat": "Matérias-Primas", "level": "71%", "units": "532 unidades", "status": "Em Estoque"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Estoque"}, {"view": "module", "label": "Entradas"}, {"view": "module", "label": "Saídas"}, {"view": "module", "label": "Locais"}, {"view": "module", "label": "Separação"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-009-warehouse-management-control", "name": "Controle de Gestão de Armazém", "entity": "Item", "addLabel": "Adicionar Item", "columns": [{"key": "name", "label": "Item / Palete", "ph": "Pallet A-12"}, {"key": "cat", "label": "Categoria", "options": ["Eletrônicos", "Vestuário", "Perecíveis", "Matérias-Primas", "Outro"]}, {"key": "level", "label": "Nível de Estoque", "bar": true, "ph": "85%"}, {"key": "unidades", "label": "Unidades", "ph": "1.240 unidades"}, {"key": "status", "label": "Status", "pill": true, "options": ["Em Estoque", "Estoque Baixo", "Pronto para Saída"]}], "records": [{"name": "Pallet A-12", "_sub": "Eletrônicos", "cat": "Eletrônicos", "level": "85%", "units": "1.240 unidades", "status": "Em Estoque"}, {"name": "Pallet B-07", "_sub": "Vestuário", "cat": "Vestuário", "level": "62%", "units": "890 unidades", "status": "Em Estoque"}, {"name": "Pallet C-03", "_sub": "Perecíveis · Baixo", "cat": "Perecíveis", "level": "22%", "units": "1,20 unidades", "status": "Estoque Baixo"}, {"name": "Pallet D-11", "_sub": "Matérias-Primas", "cat": "Matérias-Primas", "level": "71%", "units": "532 unidades", "status": "Em Estoque"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Estoque"}, {"view": "module", "label": "Entradas"}, {"view": "module", "label": "Saídas"}, {"view": "module", "label": "Locais"}, {"view": "module", "label": "Separação"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -107,10 +107,14 @@ function exportCSV(){
 function parseCSV(text){
   const rows = []; let row = [], cell = "", quoted = false;
   text = text.replace(/^\ufeff/, "");
+  // Separador detectado pelo cabeçalho: CSV PT-BR usa ";" e valores com
+  // vírgula decimal (R$ 3.240,50) não podem quebrar em duas colunas.
+  const head = text.split(/\r?\n/, 1)[0] || "";
+  const delim = (head.split(";").length >= head.split(",").length && head.includes(";")) ? ";" : ",";
   for(let i=0;i<text.length;i++){ const ch = text[i];
     if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted = true;
-    else if(ch===";" || ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && text[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(c=>c.trim())) rows.push(row); row=[]; }
     else cell+=ch; }
@@ -127,7 +131,9 @@ function importCSV(input){
     let added = 0, skipped = 0;
     rows.slice(1).forEach(cols=>{
       const rec = {};
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim() : ""; });
+      // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
+      // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }

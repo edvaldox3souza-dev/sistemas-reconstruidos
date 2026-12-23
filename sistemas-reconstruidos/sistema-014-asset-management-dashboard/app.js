@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-014-asset-management-dashboard", "name": "Painel de Gestão de Ativos", "entity": "Ativo", "addLabel": "Adicionar Ativo", "columns": [{"key": "name", "label": "Ativo", "ph": "Notebook Pro 16"}, {"key": "cat", "label": "Categoria", "options": ["Equipamento de TI", "Equipment", "Veículo", "Móveis"]}, {"key": "status", "label": "Status", "pill": true, "options": ["Ativo", "Manutenção", "Aposentado"]}, {"key": "value", "label": "Valor", "ph": "$2,100"}, {"key": "location", "label": "Local", "ph": "HQ · Andar 3"}], "records": [{"name": "Notebook Pro 16", "_sub": "SN: LT-90428", "cat": "Equipamento de TI", "status": "Ativo", "value": "$2,100", "location": "HQ · Andar 3"}, {"name": "Máquinas CX-22", "_sub": "SN: MC-77812", "cat": "Equipment", "status": "Manutenção", "value": "$14,500", "location": "Armazém B"}, {"name": "Veículo FL-204", "_sub": "SN: VH-33109", "cat": "Veículo", "status": "Ativo", "value": "$28,900", "location": "Unidade Norte"}, {"name": "Monitor 4K", "_sub": "SN: MN-55011", "cat": "Equipamento de TI", "status": "Ativo", "value": "$650", "location": "HQ · Andar 2"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Visão Geral"}, {"view": "module", "label": "Ativos"}, {"view": "module", "label": "Categorias"}, {"view": "module", "label": "Manutenção"}, {"view": "module", "label": "Depreciation"}, {"view": "module", "label": "Locais"}, {"view": "module", "label": "Usuários"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-014-asset-management-dashboard", "name": "Painel de Gestão de Ativos", "entity": "Ativo", "addLabel": "Adicionar Ativo", "columns": [{"key": "name", "label": "Ativo", "ph": "Notebook Pro 16"}, {"key": "cat", "label": "Categoria", "options": ["Equipamento de TI", "Equipment", "Veículo", "Móveis"]}, {"key": "status", "label": "Status", "pill": true, "options": ["Ativo", "Manutenção", "Aposentado"]}, {"key": "value", "label": "Valor", "ph": "R$ 2.100"}, {"key": "location", "label": "Local", "ph": "HQ · Andar 3"}], "records": [{"name": "Notebook Pro 16", "_sub": "SN: LT-90428", "cat": "Equipamento de TI", "status": "Ativo", "value": "R$ 2.100", "location": "HQ · Andar 3"}, {"name": "Máquinas CX-22", "_sub": "SN: MC-77812", "cat": "Equipment", "status": "Manutenção", "value": "R$ 14.500", "location": "Armazém B"}, {"name": "Veículo FL-204", "_sub": "SN: VH-33109", "cat": "Veículo", "status": "Ativo", "value": "R$ 28.900", "location": "Unidade Norte"}, {"name": "Monitor 4K", "_sub": "SN: MN-55011", "cat": "Equipamento de TI", "status": "Ativo", "value": "R$ 650", "location": "HQ · Andar 2"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Visão Geral"}, {"view": "module", "label": "Ativos"}, {"view": "module", "label": "Categorias"}, {"view": "module", "label": "Manutenção"}, {"view": "module", "label": "Depreciation"}, {"view": "module", "label": "Locais"}, {"view": "module", "label": "Usuários"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -107,10 +107,14 @@ function exportCSV(){
 function parseCSV(text){
   const rows = []; let row = [], cell = "", quoted = false;
   text = text.replace(/^\ufeff/, "");
+  // Separador detectado pelo cabeçalho: CSV PT-BR usa ";" e valores com
+  // vírgula decimal (R$ 3.240,50) não podem quebrar em duas colunas.
+  const head = text.split(/\r?\n/, 1)[0] || "";
+  const delim = (head.split(";").length >= head.split(",").length && head.includes(";")) ? ";" : ",";
   for(let i=0;i<text.length;i++){ const ch = text[i];
     if(quoted){ if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; } else cell+=ch; }
     else if(ch==='"') quoted = true;
-    else if(ch===";" || ch===","){ row.push(cell); cell=""; }
+    else if(ch===delim){ row.push(cell); cell=""; }
     else if(ch==="\n" || ch==="\r"){ if(ch==="\r" && text[i+1]==="\n") i++;
       row.push(cell); cell=""; if(row.some(c=>c.trim())) rows.push(row); row=[]; }
     else cell+=ch; }
@@ -127,7 +131,9 @@ function importCSV(input){
     let added = 0, skipped = 0;
     rows.slice(1).forEach(cols=>{
       const rec = {};
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim() : ""; });
+      // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
+      // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }

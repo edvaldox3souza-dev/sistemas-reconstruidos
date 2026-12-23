@@ -44,3 +44,30 @@ Regenerado e conferido por diff palavra a palavra. Suítes após a correção:
 Pendente para ciclo de dados/CSV: valores monetários ainda em formato
 US$ (ex.: $3,240) e milhares com vírgula (1,248) — decisão de formato
 PT-BR (R$ 3.240) a aplicar com cuidado para não quebrar CSV.
+
+## Ciclo noturno 23/12/2026 — 2h (foco: dados, CSV e formato numérico PT-BR)
+
+Pendência do ciclo das 1h fechada: valores monetários e números agora em
+formato PT-BR nos 18 sistemas, corrigido na base (_gerador/traducao.py,
+_localizar_numeros): $84,200→R$ 84.200, $199.00→R$ 199,00, $12.4k→R$ 12,4 mil,
+$248k→R$ 248 mil, 1,248→1.248, 1,240L→1.240L, +12.4%→+12,4%, 34.2k→34,2 mil,
+34.2 GB→34,2 GB, 14.5h→14,5h, avaliação 4.8 (132)→4,8 (132). Padrões
+cirúrgicos com prova caso a caso: SVG (stroke-width="1.8", paths), versões
+(v2.4.1, v3.0) e rgba(120,140,180,.25) intactos. Resíduos achados na
+varredura: "Pico: $15,920 on 8 de out."→"em 8 de out." e "A-01 to A-08"/
+"B-01 to B-08"→"a". Pós-regeneração: zero ocorrências de "$<dígito>" e de
+percentual com ponto decimal em HTML+app.js dos 18.
+
+Falhas reais de CSV corrigidas na base (_gerador/gerar.py, template dos 18):
+- parseCSV tratava ";" e "," como separadores ao mesmo tempo: um CSV PT-BR
+  sem aspas com valor "R$ 3.240,50" quebrava em duas colunas. Agora o
+  separador é detectado pelo cabeçalho (";" vence; "," continua aceito).
+- Roundtrip exportar→importar corrompia valores com sinal: o apóstrofo
+  anti-fórmula do exportCSV ('+R$ 1.200) voltava gravado no registro.
+  A importação agora remove esse apóstrofo quando seguido de = + - @.
+Parser testado isolado (extraído do app.js gerado): decimal com vírgula sem
+aspas, célula entre aspas com ";", CSV com vírgula, CRLF — 5/5 corretos.
+
+Find-skills consultada ("csv data import export"): melhores opções abaixo de
+200 instalações e de nicho (instrumentos, CRM, Apple) — nenhuma instalada.
+Suítes após a correção: **360/360** homologação + **265/265** auditoria extrema.
