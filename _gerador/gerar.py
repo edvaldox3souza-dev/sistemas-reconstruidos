@@ -175,6 +175,31 @@ background:var(--glass2);color:var(--ink);font-size:14px;outline:none;font-famil
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
 .toolbar button{border:1px solid var(--line);background:var(--glass2);color:var(--ink);border-radius:9px;
 padding:7px 13px;cursor:pointer;font-weight:700}
+
+/* Passada de design 22/12/2026 — aproximar das fotos: fundo bokeh, vidro, tipografia */
+body::before{width:640px;height:640px;opacity:.5}
+body::after{width:560px;height:560px;opacity:.42}
+.glass{backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
+border-radius:22px;border-width:1.5px;
+box-shadow:0 24px 54px rgba(8,12,38,.34),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14)}
+.sidebar{border-radius:26px;padding:24px 17px}
+.brand h1{font-size:18.5px}
+.nav-btn{padding:14.5px 16px;font-size:15px;border-radius:14px;backdrop-filter:blur(12px)}
+.nav-btn.active{box-shadow:0 12px 28px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.topbar{padding:23px 26px}
+.topbar h2{font-size:33px;font-weight:800;letter-spacing:-.5px}
+.topbar p{font-size:14px}
+.kpi{padding:22px 22px}
+.kpi .k-head{font-size:13.5px}
+.kpi .k-val{font-size:43px;margin:11px 0 6px}
+.panel{padding:22px 24px}
+.panel h3{font-size:19.5px}
+.panel .sub{font-size:13px}
+table{font-size:14px}
+td{padding:13.5px 10px}
+.avatar{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.kcard,.file-card{border-radius:15px;backdrop-filter:blur(10px)}
+.btn{border-radius:14px;box-shadow:0 12px 26px rgba(37,99,235,.38),inset 0 1px 0 rgba(255,255,255,.45)}
 @media(max-width:1020px){.app{grid-template-columns:1fr}.sidebar{position:static}
 nav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kpis{grid-template-columns:repeat(2,1fr)}
 .grid2{grid-template-columns:1fr}.file-grid{grid-template-columns:repeat(2,1fr)}}
@@ -492,35 +517,35 @@ def vbars(rows):
 
 THEMES = {
  "dark-purple": dict(accent="#0ea5e9", accent2="#2563eb", ink="#f4f6ff", muted="#aeb8d8",
-   glass="rgba(38,42,72,.62)", glass2="rgba(120,130,190,.20)", line="rgba(190,200,255,.28)",
+   glass="rgba(44,50,86,.58)", glass2="rgba(120,130,190,.20)", line="rgba(190,200,255,.28)",
    bg="radial-gradient(1100px 700px at 85% -10%,#3b2d7a 0%,transparent 55%),radial-gradient(900px 650px at 0% 110%,#123a7a 0%,transparent 55%),linear-gradient(140deg,#0b0e2a,#171238 55%,#0a1230)",
    glow1="#6d28d9", glow2="#0369a1", modal="#1c2148"),
  "light-blue": dict(accent="#4f46e5", accent2="#7c3aed", ink="#17203a", muted="#5d6b8c",
-   glass="rgba(240,246,255,.66)", glass2="rgba(255,255,255,.55)", line="rgba(255,255,255,.75)",
+   glass="rgba(240,246,255,.52)", glass2="rgba(255,255,255,.55)", line="rgba(255,255,255,.75)",
    bg="radial-gradient(1100px 700px at 90% -10%,#c7d2fe 0%,transparent 55%),radial-gradient(900px 650px at 0% 110%,#a5f3fc 0%,transparent 55%),linear-gradient(140deg,#dbeafe,#e0e7ff 55%,#cffafe)",
    glow1="#a5b4fc", glow2="#67e8f9", modal="#eef3ff"),
  "dark-teal": dict(accent="#06b6d4", accent2="#0891b2", ink="#eef7fa", muted="#9db8c4",
-   glass="rgba(13,34,46,.68)", glass2="rgba(90,150,175,.16)", line="rgba(140,210,230,.26)",
+   glass="rgba(15,40,54,.62)", glass2="rgba(90,150,175,.16)", line="rgba(140,210,230,.26)",
    bg="radial-gradient(1100px 700px at 88% -10%,#0e4a5e 0%,transparent 55%),radial-gradient(900px 650px at 0% 110%,#123a4a 0%,transparent 55%),linear-gradient(140deg,#04121c,#07222f 55%,#03101a)",
    glow1="#0e7490", glow2="#155e75", modal="#0b2735"),
  "light": dict(accent="#2563eb", accent2="#38bdf8", ink="#16213c", muted="#5d6b8c",
-   glass="rgba(243,247,255,.68)", glass2="rgba(255,255,255,.58)", line="rgba(255,255,255,.8)",
+   glass="rgba(243,247,255,.54)", glass2="rgba(255,255,255,.58)", line="rgba(255,255,255,.8)",
    bg="radial-gradient(1100px 700px at 90% -10%,#bfdbfe 0%,transparent 55%),radial-gradient(900px 650px at 0% 110%,#ddd6fe 0%,transparent 55%),linear-gradient(140deg,#e2e8f0,#dbeafe 55%,#e0e7ff)",
    glow1="#93c5fd", glow2="#c4b5fd", modal="#f2f6ff"),
  "light-violet": dict(accent="#2563eb", accent2="#4f46e5", ink="#182242", muted="#5d6b8c",
-   glass="rgba(244,245,255,.7)", glass2="rgba(255,255,255,.6)", line="rgba(255,255,255,.85)",
+   glass="rgba(244,245,255,.55)", glass2="rgba(255,255,255,.6)", line="rgba(255,255,255,.85)",
    bg="radial-gradient(1100px 700px at 92% -10%,#c7d2fe 0%,transparent 55%),radial-gradient(900px 650px at 0% 112%,#fbcfe8 0%,transparent 52%),linear-gradient(140deg,#e0e7ff,#eef2ff 55%,#dbeafe)",
    glow1="#a5b4fc", glow2="#f9a8d4", modal="#f4f5ff"),
  "dark-risk": dict(accent="#0d9488", accent2="#0891b2", ink="#eaf6f4", muted="#93b3ae",
-   glass="rgba(8,32,34,.7)", glass2="rgba(80,160,155,.14)", line="rgba(120,220,205,.24)",
+   glass="rgba(10,38,42,.64)", glass2="rgba(80,160,155,.14)", line="rgba(120,220,205,.24)",
    bg="radial-gradient(1100px 700px at 88% -10%,#0b3f3a 0%,transparent 55%),radial-gradient(900px 650px at 0% 110%,#0a2e3d 0%,transparent 55%),linear-gradient(140deg,#02141a,#052a2c 55%,#02101a)",
    glow1="#0f766e", glow2="#155e75", modal="#07282b"),
  "dark-warehouse": dict(accent="#0ea5e9", accent2="#2563eb", ink="#eef4ff", muted="#a4b4d6",
-   glass="rgba(30,42,78,.64)", glass2="rgba(110,140,210,.18)", line="rgba(175,200,255,.28)",
+   glass="rgba(34,48,88,.6)", glass2="rgba(110,140,210,.18)", line="rgba(175,200,255,.28)",
    bg="radial-gradient(1100px 700px at 88% -10%,#1e3a8a 0%,transparent 55%),radial-gradient(900px 650px at 0% 110%,#172554 0%,transparent 55%),linear-gradient(140deg,#0a1128,#13204a 55%,#0a1430)",
    glow1="#2563eb", glow2="#0369a1", modal="#16224c"),
  "light-sky": dict(accent="#0284c7", accent2="#06b6d4", ink="#12263c", muted="#52708c",
-   glass="rgba(240,249,255,.7)", glass2="rgba(255,255,255,.62)", line="rgba(255,255,255,.85)",
+   glass="rgba(240,249,255,.55)", glass2="rgba(255,255,255,.62)", line="rgba(255,255,255,.85)",
    bg="radial-gradient(1100px 700px at 90% -10%,#bae6fd 0%,transparent 55%),radial-gradient(900px 650px at 0% 112%,#ddd6fe 0%,transparent 52%),linear-gradient(140deg,#e0f2fe,#f0f9ff 55%,#e0e7ff)",
    glow1="#7dd3fc", glow2="#c4b5fd", modal="#f0f9ff"),
 }

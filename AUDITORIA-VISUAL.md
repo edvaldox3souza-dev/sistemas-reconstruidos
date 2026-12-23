@@ -57,3 +57,13 @@ diferentes** nos 18 sistemas (menor: 08 com 28,1%; maior: 09 com 72,4%),
 muito acima do limiar de aprovação da skill (1%). Ressalva honesta: a foto
 inclui cenário de fundo, marca d'água e texto em inglês, o que infla o
 número — mas confirma com medição o veredito: não é idêntico.
+
+## Passada de design (22/12/2026, a pedido do dono)
+
+Aplicada nos 18: painéis de vidro com mais desfoque/saturação e borda
+luminosa, brilho de fundo mais presente, títulos e números de KPI maiores,
+menu e botões com mais respiro e sombra colorida. Medição por pixel depois:
+média de 52,6% diferentes (antes 52,3%) — a métrica é dominada pelo cenário
+fotográfico, marca d'água e idioma das fotos, então não prova aproximação;
+a comparação visual lado a lado mostra vidro/tipografia mais próximos.
+Regressão funcional completa refeita após a passada.
