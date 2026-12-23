@@ -6,6 +6,8 @@
 <title>Sistema de Gestão de Pedidos</title>
 <meta name="description" content="Sistema de Gestão de Pedidos — sistema de gestão em Português do Brasil, com módulos, busca, cadastro, edição, exportação CSV e dados salvos no navegador.">
 <meta name="theme-color" content="#0b0e2a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='m12 5 7 3.5-7 3.5-7-3.5Z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -78,7 +80,7 @@
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <h3 id="modalTitle">Adicionar Pedido</h3><p>Sistema de Gestão de Pedidos — novo registro salvo localmente.</p>
-  <form id="addForm"><div class="field"><label for="f0">Nº do Pedido</label><input id="f0" placeholder="#ORD-10284"></div><div class="field"><label for="f1">Cliente</label><input id="f1" placeholder="Cliente"></div><div class="field"><label for="f2">Produto</label><input id="f2" placeholder="Produto"></div><div class="field"><label for="f3">Status</label><select id="f3"><option>Entregue</option><option>Processando</option><option>Enviado</option><option>Devolvido</option></select></div><div class="field"><label for="f4">Valor</label><input id="f4" placeholder="R$ 199,00"></div><div class="field"><label for="f5">Data</label><input id="f5" placeholder="8 de out. de 2024"></div>
+  <form id="addForm"><div class="field"><label for="f0">Nº do Pedido</label><input id="f0" maxlength="500" placeholder="#ORD-10284"></div><div class="field"><label for="f1">Cliente</label><input id="f1" maxlength="500" placeholder="Cliente"></div><div class="field"><label for="f2">Produto</label><input id="f2" maxlength="500" placeholder="Produto"></div><div class="field"><label for="f3">Status</label><select id="f3"><option>Entregue</option><option>Processando</option><option>Enviado</option><option>Devolvido</option></select></div><div class="field"><label for="f4">Valor</label><input id="f4" maxlength="500" placeholder="R$ 199,00"></div><div class="field"><label for="f5">Data</label><input id="f5" maxlength="500" placeholder="8 de out. de 2024"></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
   </form></div></div>

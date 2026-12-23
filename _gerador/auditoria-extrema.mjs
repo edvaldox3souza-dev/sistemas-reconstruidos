@@ -132,6 +132,54 @@ for (const slug of slugs) {
   }
   check('celular 390px sem rolagem horizontal em todos os módulos', semRolagem);
 
+  // segurança (ciclo 23/12/2026 4h): CSP/referrer, XSS via cadastro,
+  // anti-fórmula CSV, limite de importação, localStorage envenenado, cota
+  const seg = await page.evaluate(() => ({
+    csp: !!document.querySelector('meta[http-equiv="Content-Security-Policy"]'),
+    referrer: document.querySelector('meta[name="referrer"]')?.content === 'no-referrer',
+    csv: csvCell(' =2+5').startsWith('"\'') && csvCell('|calc').startsWith('"\'') &&
+         csvCell('=2+5').startsWith('"\'') && csvCell('Texto normal') === '"Texto normal"',
+  }));
+  check('CSP e referrer presentes', seg.csp && seg.referrer);
+  check('CSV anti-injeção de fórmula (espaço, |, =)', seg.csv);
+  const xss = await page.evaluate(() => {
+    const rec = {}; CFG.columns.forEach(c => rec[c.key] = '');
+    rec[CFG.columns[0].key] = '<img src=x onerror="window.__xss=1">';
+    records.unshift(rec); renderAll();
+    const cell = document.querySelector('#mainRows td');
+    return { executou: !!window.__xss, imgInjetada: !!document.querySelector('#mainRows img'),
+             textoVisivel: cell.textContent.includes('<img') };
+  });
+  check('XSS via cadastro não executa nem injeta HTML', !xss.executou && !xss.imgInjetada && xss.textoVisivel);
+  const imp = await page.evaluate(() => {
+    const antes = records.length;
+    importCSV({files: [{size: 3000000}], value: 'x'});
+    return { intacto: records.length === antes,
+             aviso: document.querySelector('#toast').textContent.includes('2 MB') };
+  });
+  check('importação CSV acima de 2 MB rejeitada com aviso', imp.intacto && imp.aviso);
+  const cota = await page.evaluate(() => {
+    const orig = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+    const ok = save();
+    localStorage.setItem = orig;
+    return { retornouFalso: ok === false,
+             aviso: document.querySelector('#toast').textContent.includes('Não foi possível salvar') };
+  });
+  check('falha ao salvar avisa em vez de estourar', cota.retornouFalso && cota.aviso);
+  await page.evaluate(() => {
+    const veneno = [null, 'x', 42, {[CFG.columns[0].key]: {a: 1}, lixo: 'y'}];
+    localStorage.setItem(storeKey, JSON.stringify(veneno));
+  });
+  await page.reload({waitUntil: 'load'});
+  const limpo = await page.evaluate(() => ({
+    qtd: records.length,
+    tipoTexto: typeof records[0]?.[CFG.columns[0].key] === 'string',
+    semLixo: !('lixo' in (records[0] || {})),
+  }));
+  check('localStorage envenenado é sanitizado sem quebrar', limpo.qtd === 1 && limpo.tipoTexto && limpo.semLixo);
+  await page.evaluate(() => restoreSeed());
+
   check('zero erros de JS em toda a auditoria', errors.length === 0);
   results.push(t);
   console.log(slug, JSON.stringify(t));

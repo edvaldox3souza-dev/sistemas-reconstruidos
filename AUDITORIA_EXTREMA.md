@@ -106,3 +106,44 @@ vazia, SVG íntegro) e a homologação passou a executar de verdade o teste
 de filtro (+1/sistema). Resultado real: **378/378** homologação +
 **427/427** auditoria extrema = 805 verificações.
 Não verificado: leitor de tela real (NVDA/JAWS/VoiceOver) — sem inventar.
+
+## Ciclo noturno 23/12/2026 — 4h (foco: segurança)
+
+Revisão pela secure-code-review já instalada (find-skills consultada:
+"web security xss" trouxe pentest pesado e OWASP web-security-review 1,6K,
+sobreposta à instalada — nenhuma nova instalada). Superfície: sem servidor,
+sem recursos externos, sem segredos no código (varredura limpa); entrada não
+confiável = formulário, CSV importado e localStorage. XSS já estava coberto
+(esc() em toda renderização, toast via textContent, onclick só com índice
+numérico) — confirmado por teste com payload `<img onerror>` nos 18.
+
+Falhas reais provadas antes da correção e corrigidas na base
+(_gerador/gerar.py, template dos 18):
+- localStorage envenenado quebrava tudo: array com null/texto/número
+  derrubava a renderização e objeto em campo derrubava a validação.
+  Agora load() sanitiza: só objetos simples, só chaves conhecidas
+  (colunas + _sub/_barSub), valores sempre texto (teto 2.000 caracteres).
+- save() sem proteção: cota cheia/bloqueio estourava exceção e a tela
+  dizia "salvo" sem ter salvo. Agora retorna sucesso/falha, avisa com
+  orientação de exportar CSV e os fluxos (salvar, excluir, importar,
+  restaurar, limpar) só confirmam sucesso se gravou de verdade.
+- Anti-injeção de fórmula no CSV tinha brecha: " =2+5" (espaço antes) e
+  "|calc" passavam sem o apóstrofo. Padrão reforçado (espaços + = + - @ | %)
+  e a reimportação remove o apóstrofo nos mesmos casos (roundtrip íntegro).
+- Contagem por status sumia com valor "__proto__" (objeto comum). Trocado
+  por Object.create(null) nas estatísticas e nos relatórios.
+- Importação CSV sem limites: arquivo gigante travava a aba e estourava o
+  armazenamento. Limites com aviso claro: 2 MB e 5.000 registros por vez,
+  célula com teto de 2.000 caracteres; campos do modal com maxlength 500.
+- Cabeçalhos: CSP via meta (default-src 'self', object-src/base-uri 'none',
+  connect-src 'self' — sem exfiltração externa; 'unsafe-inline' segue
+  necessário pelos onclick do template, registrado sem maquiar) e
+  referrer no-referrer nos 18. Abertura local (file://) conferida nas suítes.
+
+Suíte extrema ganhou 6 verificações de segurança/sistema (CSP/referrer,
+anti-fórmula, XSS, limite de importação, falha ao salvar, localStorage
+envenenado). Resultado real: **378/378** homologação + **535/535** auditoria
+extrema = 913 verificações.
+Não verificado: comportamento do Excel/LibreOffice real diante das células
+neutralizadas (só a regra de prefixo foi testada) e CSP no GitHub Pages ao
+vivo (conferência das URLs fica para a bateria final das 7h).

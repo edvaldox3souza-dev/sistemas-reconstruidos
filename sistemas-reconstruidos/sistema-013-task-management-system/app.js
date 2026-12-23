@@ -6,10 +6,24 @@ const storeKey = "recon-" + CFG.slug;
 const PAGE_SIZE = 8;
 let page = 1, editIndex = -1, sortKey = null, sortDir = 1;
 let records = load();
+// Segurança (ciclo 23/12/2026 4h): o localStorage é entrada não confiável
+// (outra aba, extensão ou edição manual). Só entram objetos simples, só as
+// chaves conhecidas e só valores texto — um array envenenado ([null,"x"])
+// quebrava a renderização inteira e objeto em campo quebrava a validação.
+function sanitizeRecords(list){
+  if(!Array.isArray(list)) return null;
+  const keys = CFG.columns.map(c=>c.key).concat(["_sub","_barSub"]);
+  return list.filter(r=>r && typeof r==="object" && !Array.isArray(r)).map(r=>{
+    const out = {};
+    keys.forEach(k=>{ const v = r[k];
+      out[k] = (v===null || v===undefined) ? "" : String(v).slice(0,2000); });
+    return out; }); }
 function load(){ try{ const raw = localStorage.getItem(storeKey);
-  if(raw !== null){ const r = JSON.parse(raw); if(Array.isArray(r)) return r; } }catch(e){}
+  if(raw !== null){ const r = sanitizeRecords(JSON.parse(raw)); if(r) return r; } }catch(e){}
   return structuredClone(CFG.records); }
-function save(){ localStorage.setItem(storeKey, JSON.stringify(records)); }
+function save(){ try{ localStorage.setItem(storeKey, JSON.stringify(records)); return true; }
+  catch(e){ toast("Não foi possível salvar neste navegador (armazenamento cheio ou bloqueado). Exporte um CSV para não perder os dados.");
+    return false; } }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on");
   clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),3400); }
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -46,7 +60,7 @@ function renderTable(tbodySel, rows){
 function renderStats(){
   const el = $("#moduleStats"); if(!el) return;
   const sc = statusCol(); let txt = "Total salvo neste navegador: " + records.length + " registro(s).";
-  if(sc){ const counts = {};
+  if(sc){ const counts = Object.create(null);
     records.forEach(r=>{ const v=String(r[sc.key]??"—"); counts[v]=(counts[v]||0)+1; });
     txt += " Por " + sc.label.toLowerCase() + ": " +
       Object.entries(counts).map(([k,v])=>k+" ("+v+")").join(" · ") + "."; }
@@ -66,7 +80,8 @@ function prevPage(){ if(page>1){ page--; renderAll(); } }
 function nextPage(){ page++; renderAll(); }
 function delRecord(i){ const name = records[i][CFG.columns[0].key];
   if(!confirm("Excluir \"" + name + "\"?")) return;
-  records.splice(i,1); save(); renderAll(); toast("Registro excluído: " + name); }
+  records.splice(i,1); const saved = save(); renderAll();
+  if(saved) toast("Registro excluído: " + name); }
 let lastFocus = null;
 function openModal(){ editIndex = -1; $("#addForm").reset();
   $("#modalTitle").textContent = CFG.addLabel || "Adicionar";
@@ -96,11 +111,13 @@ function submitAdd(ev){ ev.preventDefault();
   const rec = editIndex >= 0 ? {...records[editIndex]} : {};
   CFG.columns.forEach((c,i)=>{ rec[c.key] = $("#f"+i).value.trim(); });
   const err = validate(rec); if(err){ toast(err); return; }
-  if(editIndex >= 0){ records[editIndex] = rec; toast(CFG.entity + " atualizado(a): " + rec[CFG.columns[0].key]); }
-  else { records.unshift(rec); toast(CFG.entity + " adicionado(a): " + rec[CFG.columns[0].key]); }
-  save(); page = 1; renderAll(); closeModal(); }
+  const editing = editIndex >= 0;
+  if(editing) records[editIndex] = rec; else records.unshift(rec);
+  if(save()) toast(CFG.entity + (editing ? " atualizado(a): " : " adicionado(a): ") + rec[CFG.columns[0].key]);
+  page = 1; renderAll(); closeModal(); }
 function csvCell(v){ let t = String(v ?? "");
-  if(/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+  // Anti-injeção de fórmula: também com espaços antes do sinal e | %
+  if(/^\s*[=+\-@|%]/.test(t)) t = "'" + t;
   return '"' + t.replace(/"/g,'""') + '"'; }
 function exportCSV(){
   const head = CFG.columns.map(c=>csvCell(c.label)).join(";");
@@ -127,8 +144,14 @@ function parseCSV(text){
   return rows; }
 function importCSV(input){
   const file = input.files && input.files[0]; if(!file) return;
+  // Limites de segurança: arquivo gigante travava a aba e estourava o
+  // armazenamento local sem aviso.
+  if(file.size > 2000000){ toast("CSV muito grande (máximo 2 MB). Divida o arquivo e importe em partes.");
+    input.value=""; return; }
   file.text().then(text=>{
     const rows = parseCSV(text);
+    if(rows.length > 5001){ toast("CSV com registros demais (máximo 5.000 por importação). Divida o arquivo.");
+      input.value=""; return; }
     if(rows.length < 2){ toast("CSV sem registros para importar."); input.value=""; return; }
     const header = rows[0].map(h=>h.trim().toLowerCase());
     const idx = CFG.columns.map(c=>header.indexOf(c.label.toLowerCase()));
@@ -138,18 +161,18 @@ function importCSV(input){
       const rec = {};
       // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
       // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
-      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().replace(/^'(?=[=+\-@])/, "") : ""; });
+      CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().slice(0,2000).replace(/^'(?=\s*[=+\-@|%])/, "") : ""; });
       const savedEdit = editIndex; editIndex = -1;
       const err = validate(rec); editIndex = savedEdit;
       if(err){ skipped++; return; }
       records.push(rec); added++; });
-    save(); page = 1; renderAll(); input.value = "";
-    toast("Importação concluída: " + added + " adicionado(s), " + skipped + " ignorado(s).");
+    const saved = save(); page = 1; renderAll(); input.value = "";
+    if(saved) toast("Importação concluída: " + added + " adicionado(s), " + skipped + " ignorado(s).");
   }).catch(()=>toast("Não foi possível ler o arquivo CSV.")); }
 function restoreSeed(){
   if(!confirm("Restaurar os registros originais da foto? As alterações locais serão apagadas.")) return;
-  records = structuredClone(CFG.records); save(); page = 1; renderAll();
-  toast("Registros originais restaurados."); }
+  records = structuredClone(CFG.records); const saved = save(); page = 1; renderAll();
+  if(saved) toast("Registros originais restaurados."); }
 function wrapSelection(before, after){
   const ta = $("#cmsBody"); if(!ta) return;
   const a = ta.selectionStart, b = ta.selectionEnd;
@@ -158,10 +181,11 @@ function wrapSelection(before, after){
   ta.focus(); ta.setSelectionRange(a+before.length, a+before.length+sel.length); }
 
 function clearRecords(){ if(!confirm("Excluir TODOS os registros deste sistema?")) return;
-  records = []; save(); page = 1; renderAll(); toast("Registros excluídos."); }
+  records = []; const saved = save(); page = 1; renderAll();
+  if(saved) toast("Registros excluídos."); }
 function moduleExtraHTML(label){
   const sc = statusCol(); let counts = "";
-  if(sc){ const map = {}; records.forEach(r=>{ const v = r[sc.key]||"—"; map[v]=(map[v]||0)+1; });
+  if(sc){ const map = Object.create(null); records.forEach(r=>{ const v = r[sc.key]||"—"; map[v]=(map[v]||0)+1; });
     counts = Object.entries(map).map(([k,v])=>'<span class="pill blue">'+esc(k)+": "+v+"</span>").join(" "); }
   if(/configura/i.test(label)) return '<div class="glass panel" style="margin-bottom:14px"><h3>Configurações do sistema</h3>'
     + '<p class="sub">'+esc(CFG.name)+' · '+records.length+' registro(s) salvos neste navegador.</p>'

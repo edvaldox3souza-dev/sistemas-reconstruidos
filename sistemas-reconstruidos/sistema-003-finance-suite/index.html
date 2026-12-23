@@ -6,6 +6,8 @@
 <title>Suíte Financeira</title>
 <meta name="description" content="Suíte Financeira — sistema de gestão em Português do Brasil, com módulos, busca, cadastro, edição, exportação CSV e dados salvos no navegador.">
 <meta name="theme-color" content="#0b0e2a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='m12 5 7 3.5-7 3.5-7-3.5Z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -78,7 +80,7 @@
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <h3 id="modalTitle">Nova Transação</h3><p>Suíte Financeira — novo registro salvo localmente.</p>
-  <form id="addForm"><div class="field"><label for="f0">Transação</label><input id="f0" placeholder="Fatura #…"></div><div class="field"><label for="f1">Categoria</label><select id="f1"><option>Fatura</option><option>Assinatura</option><option>Folha de Pagamento</option><option>Outro</option></select></div><div class="field"><label for="f2">Status</label><select id="f2"><option>Pago</option><option>Pendente</option></select></div><div class="field"><label for="f3">Valor</label><input id="f3" placeholder="-R$ 3.240"></div><div class="field"><label for="f4">Data</label><input id="f4" placeholder="10 de out."></div>
+  <form id="addForm"><div class="field"><label for="f0">Transação</label><input id="f0" maxlength="500" placeholder="Fatura #…"></div><div class="field"><label for="f1">Categoria</label><select id="f1"><option>Fatura</option><option>Assinatura</option><option>Folha de Pagamento</option><option>Outro</option></select></div><div class="field"><label for="f2">Status</label><select id="f2"><option>Pago</option><option>Pendente</option></select></div><div class="field"><label for="f3">Valor</label><input id="f3" maxlength="500" placeholder="-R$ 3.240"></div><div class="field"><label for="f4">Data</label><input id="f4" maxlength="500" placeholder="10 de out."></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
   </form></div></div>
