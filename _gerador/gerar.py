@@ -251,6 +251,28 @@ text-transform:inherit;cursor:pointer;padding:2px 0;text-align:left}
 .logout{min-height:34px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
 .nav-btn:hover{transform:none}}
+
+/* Responsivo (ciclo noturno 23/12/2026 5h): itens de grid com min-width
+   automático forçavam a largura do conteúdo — 17 dos 18 sistemas tinham
+   rolagem horizontal em alguma largura (600–1024px) e o 016 estourava
+   até em 1280px (página com 1609px). Colunas 1fr viram minmax(0,1fr),
+   filhos de grid podem encolher e busca/títulos não travam a topbar. */
+@media(min-width:1021px){.app{grid-template-columns:302px minmax(0,1fr)}}
+main{grid-template-columns:minmax(0,1fr)}
+.app>*,main>*,.view>*,.grid2>*,.kpis>*,.file-grid>*,.kanban>*{min-width:0}
+.view.on{grid-template-columns:minmax(0,1fr)}
+.grid2{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media(max-width:1020px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.kpis{grid-template-columns:repeat(__KPICOLS__,minmax(0,1fr))}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.file-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.file-grid.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1020px){.file-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.file-grid,.file-grid.duas{grid-template-columns:minmax(0,1fr)}}
+.topbar .titles{min-width:0}
+.search{min-width:0}
+.search input{min-width:0}
 """
 
 JS = r"""
@@ -350,10 +372,14 @@ function editRecord(i){ editIndex = i;
 function closeModal(){ const bg = $("#modalBg"); if(!bg.classList.contains("on")) return;
   bg.classList.remove("on"); $("#addForm").reset(); editIndex = -1;
   if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; }
-function validate(rec){
+function validate(rec, known){
   const mainKey = CFG.columns[0].key;
   if(!rec[mainKey]) return "Preencha o primeiro campo (" + CFG.columns[0].label + ").";
-  const dup = records.some((r,i)=> i!==editIndex &&
+  // known: conjunto de valores já existentes (importação em lote). Sem ele,
+  // importar 5.000 linhas varria todos os registros por linha (O(n²),
+  // ~1,7s medidos no desktop e vários segundos no celular).
+  const dup = known ? known.has(String(rec[mainKey]).trim().toLowerCase())
+    : records.some((r,i)=> i!==editIndex &&
     String(r[mainKey]).trim().toLowerCase() === rec[mainKey].toLowerCase());
   if(dup) return "Já existe um registro com esse valor: " + rec[mainKey];
   for(const c of CFG.columns){ const v = rec[c.key] || "";
@@ -412,14 +438,16 @@ function importCSV(input){
     const idx = CFG.columns.map(c=>header.indexOf(c.label.toLowerCase()));
     if(idx[0] < 0){ toast("CSV inválido: falta a coluna \"" + CFG.columns[0].label + "\"."); input.value=""; return; }
     let added = 0, skipped = 0;
+    const mainKey = CFG.columns[0].key;
+    const known = new Set(records.map(r=>String(r[mainKey] ?? "").trim().toLowerCase()));
     rows.slice(1).forEach(cols=>{
       const rec = {};
       // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
       // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
       CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().slice(0,2000).replace(/^'(?=\s*[=+\-@|%])/, "") : ""; });
-      const savedEdit = editIndex; editIndex = -1;
-      const err = validate(rec); editIndex = savedEdit;
+      const err = validate(rec, known);
       if(err){ skipped++; return; }
+      known.add(String(rec[mainKey]).trim().toLowerCase());
       records.push(rec); added++; });
     const saved = save(); page = 1; renderAll(); input.value = "";
     if(saved) toast("Importação concluída: " + added + " adicionado(s), " + skipped + " ignorado(s).");
@@ -1283,7 +1311,7 @@ SYSTEMS.append(dict(
 ))
 
 # 14 Asset Management Dashboard
-asset_cards = '<div class="file-grid" style="grid-template-columns:1fr 1fr">' + "".join(
+asset_cards = '<div class="file-grid duas">' + "".join(
   f'<div class="file-card"><span class="pill {pc}">{esc(tag)}</span><b>{esc(n)}</b>'
   f'<small>{esc(sn)}</small><span class="pill {sc}" style="margin-top:8px">{esc(st)}</span>'
   f'<small style="margin-top:8px">{esc(meta)}</small></div>'

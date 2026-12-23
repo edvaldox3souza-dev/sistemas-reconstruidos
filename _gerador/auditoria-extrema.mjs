@@ -180,6 +180,46 @@ for (const slug of slugs) {
   check('localStorage envenenado é sanitizado sem quebrar', limpo.qtd === 1 && limpo.tipoTexto && limpo.semLixo);
   await page.evaluate(() => restoreSeed());
 
+  // responsivo + performance (ciclo 23/12/2026 5h): itens de grid forçavam
+  // rolagem horizontal em 17/18 sistemas (600–1024px; 016 até em 1280px) e
+  // a importação validava duplicado varrendo todos os registros por linha.
+  let semEstouro = true;
+  for (const w of [320, 600, 768, 1024, 1280]) {
+    await page.setViewport({width: w, height: 800});
+    await page.evaluate(() => document.querySelectorAll('.nav-btn')[0]?.click());
+    await new Promise(r => setTimeout(r, 60));
+    semEstouro &&= await page.evaluate(() =>
+      document.documentElement.scrollWidth <= innerWidth + 1);
+    await page.evaluate(() => document.querySelectorAll('.nav-btn')[1]?.click());
+    await new Promise(r => setTimeout(r, 60));
+    semEstouro &&= await page.evaluate(() =>
+      document.documentElement.scrollWidth <= innerWidth + 1);
+  }
+  check('sem rolagem horizontal em 320/600/768/1024/1280 (painel e módulo)', semEstouro);
+  await page.setViewport({width: 1600, height: 1050});
+  const lote = await page.evaluate(async () => {
+    const base = structuredClone(CFG.records[0]);
+    const k = CFG.columns[0].key;
+    records = Array.from({length: 5000}, (_, i) =>
+      ({...base, [k]: 'Existente ' + String(i).padStart(5, '0')}));
+    const head = CFG.columns.map(c => c.label).join(';');
+    const linhas = Array.from({length: 4998}, (_, i) =>
+      'Novo ' + String(i).padStart(5, '0') + ';'.repeat(CFG.columns.length - 1));
+    linhas.push('Existente 00001' + ';'.repeat(CFG.columns.length - 1)); // dup do banco
+    linhas.push('Novo 00002' + ';'.repeat(CFG.columns.length - 1));      // dup no arquivo
+    const texto = head + '\n' + linhas.join('\n');
+    const t0 = performance.now();
+    importCSV({files: [{size: texto.length, text: async () => texto}], value: 'x'});
+    await new Promise(r => setTimeout(r, 50));
+    while (records.length < 9998 && performance.now() - t0 < 8000)
+      await new Promise(r => setTimeout(r, 50));
+    return {ms: Math.round(performance.now() - t0), total: records.length,
+            aviso: document.querySelector('#toast').textContent};
+  });
+  check('importação de ~5.000 sobre 5.000 rápida e sem duplicados',
+    lote.total === 9998 && lote.ms < 1000 && lote.aviso.includes('4998 adicionado(s), 2 ignorado(s)'));
+  await page.evaluate(() => { localStorage.clear(); restoreSeed(); });
+
   check('zero erros de JS em toda a auditoria', errors.length === 0);
   results.push(t);
   console.log(slug, JSON.stringify(t));

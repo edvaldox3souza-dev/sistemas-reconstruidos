@@ -95,10 +95,14 @@ function editRecord(i){ editIndex = i;
 function closeModal(){ const bg = $("#modalBg"); if(!bg.classList.contains("on")) return;
   bg.classList.remove("on"); $("#addForm").reset(); editIndex = -1;
   if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; }
-function validate(rec){
+function validate(rec, known){
   const mainKey = CFG.columns[0].key;
   if(!rec[mainKey]) return "Preencha o primeiro campo (" + CFG.columns[0].label + ").";
-  const dup = records.some((r,i)=> i!==editIndex &&
+  // known: conjunto de valores já existentes (importação em lote). Sem ele,
+  // importar 5.000 linhas varria todos os registros por linha (O(n²),
+  // ~1,7s medidos no desktop e vários segundos no celular).
+  const dup = known ? known.has(String(rec[mainKey]).trim().toLowerCase())
+    : records.some((r,i)=> i!==editIndex &&
     String(r[mainKey]).trim().toLowerCase() === rec[mainKey].toLowerCase());
   if(dup) return "Já existe um registro com esse valor: " + rec[mainKey];
   for(const c of CFG.columns){ const v = rec[c.key] || "";
@@ -157,14 +161,16 @@ function importCSV(input){
     const idx = CFG.columns.map(c=>header.indexOf(c.label.toLowerCase()));
     if(idx[0] < 0){ toast("CSV inválido: falta a coluna \"" + CFG.columns[0].label + "\"."); input.value=""; return; }
     let added = 0, skipped = 0;
+    const mainKey = CFG.columns[0].key;
+    const known = new Set(records.map(r=>String(r[mainKey] ?? "").trim().toLowerCase()));
     rows.slice(1).forEach(cols=>{
       const rec = {};
       // Remove o apóstrofo anti-fórmula que o próprio exportCSV adiciona
       // (ex.: '+R$ 1.200 volta a ser +R$ 1.200 na reimportação).
       CFG.columns.forEach((c,i)=>{ rec[c.key] = idx[i]>=0 ? (cols[idx[i]]||"").trim().slice(0,2000).replace(/^'(?=\s*[=+\-@|%])/, "") : ""; });
-      const savedEdit = editIndex; editIndex = -1;
-      const err = validate(rec); editIndex = savedEdit;
+      const err = validate(rec, known);
       if(err){ skipped++; return; }
+      known.add(String(rec[mainKey]).trim().toLowerCase());
       records.push(rec); added++; });
     const saved = save(); page = 1; renderAll(); input.value = "";
     if(saved) toast("Importação concluída: " + added + " adicionado(s), " + skipped + " ignorado(s).");

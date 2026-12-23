@@ -147,3 +147,40 @@ extrema = 913 verificações.
 Não verificado: comportamento do Excel/LibreOffice real diante das células
 neutralizadas (só a regra de prefixo foi testada) e CSP no GitHub Pages ao
 vivo (conferência das URLs fica para a bateria final das 7h).
+
+## Ciclo noturno 23/12/2026 — 5h (foco: performance e responsivo)
+
+Medição local (Chrome headless, file://): 3 requisições por sistema
+(HTML+CSS+JS, zero recursos externos), FCP/LCP entre 284–508 ms, CLS
+máximo 0,028, TBT ~0; com CPU 4× mais lenta, FCP 624 ms no sistema 001.
+Ao vivo no GitHub Pages: gzip ativo (portal 1,4 KB; sistema 001:
+HTML 4,3 KB + CSS 4,7 KB + JS 6,4 KB), Cache-Control max-age=600
+(padrão do Pages, não configurável). Tempos de rede medidos daqui
+passam pelo proxy — não representam o aparelho do usuário.
+Find-skills consultada ("responsive design"): a mais instalada
+(wshobson/agents, 24,7K) já está instalada e aplicada — nenhuma nova.
+
+Falhas reais provadas antes da correção e corrigidas na base
+(_gerador/gerar.py):
+- Rolagem horizontal em 17 dos 18 sistemas em alguma largura entre
+  600–1024px, e o 016 estourava até em 1280px (página com 1609px).
+  Causa: itens de grid com min-width automático forçavam a largura do
+  conteúdo (main sem coluna definida, topbar/busca/títulos travando).
+  Correção: colunas 1fr viram minmax(0,1fr), filhos de grid podem
+  encolher, busca e títulos sem largura mínima travada. A tabela larga
+  dentro do contêiner com rolagem própria é intencional, não defeito.
+- Sistema 014 em 320px: file-grid com estilo inline de 2 colunas
+  ignorava a media query de celular (página com 338px). Virou classe
+  .duas no CSS, que a media query de 560px consegue sobrepor.
+- Importação CSV O(n²): validar duplicado varria todos os registros
+  por linha importada — 5.000 linhas sobre 5.000 registros levavam
+  ~1,7s só de validação no desktop (vários segundos no celular).
+  Agora a importação monta um conjunto de valores existentes uma vez
+  (duplicado no banco e duplicado dentro do arquivo seguem rejeitados).
+
+Suíte extrema ganhou 2 verificações/sistema (sem rolagem horizontal em
+320/600/768/1024/1280 no painel e no módulo; importação de ~5.000
+sobre 5.000 rápida e sem duplicados). Resultado real: **378/378**
+homologação + **571/571** auditoria extrema = 949 verificações.
+Não verificado: Core Web Vitals de campo (usuários reais) e aparelho
+físico — medição é de laboratório local, registrada sem inventar.
