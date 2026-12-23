@@ -86,3 +86,15 @@ Skill glassmorphism instalada a pedido do dono (4,2 mil instalações, MIT,
 auditoria limpa) e aplicada nos 18: borda luminosa nos quatro lados, reflexo
 especular diagonal nos cartões e foco visível por teclado. Medição por pixel:
 média 51,7% diferentes (antes 52,3%). Regressão completa refeita: 360/360.
+
+## Passada profunda frontend-design (22/12/2026)
+
+Skill frontend-design oficial (Anthropic, 1,3M instalações) instalada a
+pedido do dono e aplicada: proporções das fotos (menu mais largo, cantos
+menores, tela mais cheia). Semelhança por pixel na área da interface
+(recorte excluindo cenário das bordas e marca d'água): 51,3% antes,
+50,5% depois — a métrica é dominada por fundo fotográfico e texto em outro
+idioma; visualmente as proporções ficaram mais próximas. **90% de
+semelhança por pixel não foi atingido** e não é atingível sem violar as
+regras do dono (português, sem marca d'água, sistema funcional, sem usar a
+foto como fundo). Regressão completa: 360/360.
