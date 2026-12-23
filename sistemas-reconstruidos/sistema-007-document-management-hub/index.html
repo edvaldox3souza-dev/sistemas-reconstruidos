@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Management Hub</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="glass sidebar">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
+      <div><h1>Document Management Hub</h1><small>v2.4 · Admin</small></div></div>
+    <div class="profile"><div class="avatar">S</div>
+      <div><b>Spencer</b><small>Admin · Online<span class="dot"></span></small></div></div>
+    <div class="menu-label">MENU</div>
+    <nav><button class="nav-btn active" onclick="go('dashboard',this,'Dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button><button class="nav-btn" onclick="go('module',this,'Documents')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></svg>Documents</button><button class="nav-btn" onclick="go('module',this,'Folders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Folders</button><button class="nav-btn" onclick="go('module',this,'Shared')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Shared</button><button class="nav-btn" onclick="go('module',this,'Recent')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Recent</button><button class="nav-btn" onclick="go('module',this,'Trash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></svg>Trash</button><button class="nav-btn" onclick="go('module',this,'Workflows')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Workflows</button><button class="nav-btn" onclick="go('module',this,'Settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button></nav>
+    <div class="side-foot"><b>Storage Usage</b><br>34.2 GB / 50 GB (68%)<div class="bar" style="margin-top:8px"><i style="width:68%"></i></div></div>
+    <button class="logout" onclick="toast('Sessão mantida — reconstrução local, sem servidor de login.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg> Log out</button>
+  </aside>
+  <main>
+    <header class="glass topbar">
+      <div class="titles"><h2>Document Management Hub</h2><p>Manage, organize, and collaborate on documents · 124 total files · Updated just now</p></div>
+      <button class="btn" onclick="openModal()">+ Upload</button>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/></svg><input id="globalSearch" placeholder="Search files, folders, tags…"></label>
+      <button class="icon-btn" title="Notifications" onclick="toast('3 notificações: compartilhamentos e aprovações.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="badge">3</span></button>
+      <button class="icon-btn" title="Settings" onclick="toast('Configurações: dados salvos localmente neste navegador.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+      <div class="user-chip"><div class="avatar">S</div><div><b>Spencer</b><small>Admin · Online</small></div></div>
+    </header>
+
+    <div class="view on" id="view-dashboard">
+      <div class="kpis"><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></svg></span>Total Documents</div><div class="k-val">124</div><div class="k-sub"><span class="up">↑ +12 this week</span></div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>Storage Used</div><div class="k-val">34.2 GB</div><div class="k-sub">68% used · 15.8 GB free</div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg></span>Shared with Me</div><div class="k-val">18</div><div class="k-sub">4 new shares · 2 collaborators</div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></span>Active Workflows</div><div class="k-val">5</div><div class="k-sub">2 awaiting approval · 1 running</div></section></div>
+      <section class="glass panel"><div class="panel-head"><div><h3>Recent Files</h3><p class="sub">Grid / List</p></div><button class="btn" onclick="openModal()">↑ Upload</button></div><div class="file-grid"><div class="file-card"><div class="file-ico" style="background:#2563eb">PDF</div><b>Project Proposal.pdf</b><small>PDF · 4.2 MB · Modified 2h ago</small><span class="pill blue" style="margin-top:8px">Confidential</span></div><div class="file-card"><div class="file-ico" style="background:#059669">DOC</div><b>Q3 Report.docx</b><small>DOCX · 1.8 MB · Modified yesterday</small><span class="pill green" style="margin-top:8px">Finance</span></div><div class="file-card"><div class="file-ico" style="background:#db2777">PNG</div><b>Design Mock.png</b><small>PNG · 3.1 MB · Modified 1 day ago</small><span class="pill red" style="margin-top:8px">Design</span></div><div class="file-card"><div class="file-ico" style="background:#d97706">ZIP</div><b>Brand Assets.zip</b><small>ZIP · 12.4 MB · Modified 3 days ago</small><span class="pill amber" style="margin-top:8px">Assets</span></div><div class="file-card"><div class="file-ico" style="background:#dc2626">PDF</div><b>Invoice Oct.pdf</b><small>PDF · 850 KB · Modified 5 days ago</small><span class="pill red" style="margin-top:8px">Finance</span></div><div class="file-card"><div class="file-ico" style="background:#64748b">MD</div><b>Meeting Notes.md</b><small>MD · 24 KB · Modified 1 week ago</small><span class="pill gray" style="margin-top:8px">Notes</span></div></div></section>
+      <section class="glass panel">
+        <div class="panel-head"><div><h3>Documents</h3>
+          <p class="sub">Recent Files da foto, em tabela buscável</p></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+            <button class="btn" onclick="openModal()">+ Upload</button>
+          </div></div>
+        <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Document</th><th data-k="type">Type</th><th data-k="tag">Tag</th><th data-k="size">Size</th><th data-k="modified">Modified</th><th>Action</th></tr></thead>
+        <tbody id="mainRows"></tbody></table></div>
+      </section>
+      
+    </div>
+
+    <div class="view" id="view-module">
+      <section class="glass panel">
+        <div class="panel-head"><div><h3 id="moduleTitle">Module</h3>
+          <p class="sub" id="moduleSub"></p></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <span class="pill blue" id="recCount"></span>
+            <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+            <button class="btn" onclick="openModal()">+ Upload</button>
+          </div></div>
+        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Document</th><th data-k="type">Type</th><th data-k="tag">Tag</th><th data-k="size">Size</th><th data-k="modified">Modified</th><th>Action</th></tr></thead>
+        <tbody id="moduleRows"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
+  <h3>Upload</h3><p>Document Management Hub — novo registro salvo localmente.</p>
+  <form id="addForm"><div class="field"><label>Document</label><input id="f0" placeholder="file.pdf"></div><div class="field"><label>Type</label><select id="f1"><option>PDF</option><option>DOCX</option><option>PNG</option><option>ZIP</option><option>MD</option><option>Other</option></select></div><div class="field"><label>Tag</label><select id="f2"><option>Confidential</option><option>Finance</option><option>Design</option><option>Assets</option><option>Notes</option></select></div><div class="field"><label>Size</label><input id="f3" placeholder="4.2 MB"></div><div class="field"><label>Modified</label><input id="f4" placeholder="2h ago"></div>
+    <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
+    <button type="submit" class="btn">Save</button></div>
+  </form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
