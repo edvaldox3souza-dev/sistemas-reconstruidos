@@ -40,6 +40,7 @@
           </div></div>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Risco</th><th data-k="level">Nível</th><th data-k="owner">Responsável</th><th data-k="when">Quando</th><th data-k="priority">Prioridade</th><th>Ação</th></tr></thead>
         <tbody id="mainRows"></tbody></table></div>
+        <p class="sub">✎ edita · ··· exclui · clique num cabeçalho para ordenar. Filtro, importação e paginação completos ficam nos módulos do menu.</p>
       </section>
       <section class="glass panel"><h3>Riscos por Categoria</h3><p class="sub">Cibersegurança 14 · Operacional 11 · Conformidade 9 · Financeiro 7 · Reputacional 5</p><div class="hbars"><div class="hb"><span>Cyber</span><div class="track"><i style="width:29%"></i></div><b>29%</b></div><div class="hb"><span>Oper.</span><div class="track"><i style="width:23%"></i></div><b>23%</b></div><div class="hb"><span>Compl.</span><div class="track"><i style="width:19%"></i></div><b>19%</b></div><div class="hb"><span>Financ.</span><div class="track"><i style="width:15%"></i></div><b>15%</b></div><div class="hb"><span>Reput.</span><div class="track"><i style="width:10%"></i></div><b>10%</b></div></div></section>
     </div>
@@ -50,19 +51,28 @@
           <p class="sub" id="moduleSub"></p></div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <span class="pill blue" id="recCount"></span>
+            <select id="statusFiltrar" aria-label="Filtrar por status" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)"></select>
+            <label class="btn ghost" style="cursor:pointer">Importar CSV<input type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></label>
             <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>
             <button class="btn" onclick="openModal()">+ Adicionar Risco</button>
           </div></div>
-        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <p class="sub" id="moduleStats"></p>
+        <p class="sub">Busca no topo e filtro acima filtram esta lista. Clique num cabeçalho para ordenar (clique de novo inverte). ✎ edita, ··· exclui. Alterações ficam salvas neste navegador e valem para todos os módulos.</p>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Risco</th><th data-k="level">Nível</th><th data-k="owner">Responsável</th><th data-k="when">Quando</th><th data-k="priority">Prioridade</th><th>Ação</th></tr></thead>
         <tbody id="moduleRows"></tbody></table></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:13px">
+          <button class="btn ghost" id="pagePrev" onclick="prevPage()">← Anterior</button>
+          <span class="sub" id="pageInfo"></span>
+          <button class="btn ghost" id="pageNext" onclick="nextPage()">Próxima →</button>
+        </div>
       </section>
     </div>
   </main>
 </div>
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
-  <h3>Adicionar Risco</h3><p>Centro de Gestão de Riscos — novo registro salvo localmente.</p>
+  <h3 id="modalTitle">Adicionar Risco</h3><p>Centro de Gestão de Riscos — novo registro salvo localmente.</p>
   <form id="addForm"><div class="field"><label>Risco</label><input id="f0" placeholder="Descrição do risco"></div><div class="field"><label>Nível</label><select id="f1"><option>Crítico</option><option>Alto</option><option>Mitigado</option><option>Médio</option><option>Baixo</option></select></div><div class="field"><label>Responsável</label><input id="f2" placeholder="Segurança de TI"></div><div class="field"><label>Quando</label><input id="f3" placeholder="Hoje, 09:42"></div><div class="field"><label>Prioridade</label><select id="f4"><option>Alto</option><option>Médio</option><option>Baixo</option></select></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
