@@ -40,6 +40,7 @@
           </div></div>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Tarefa</th><th data-k="tag">Etiqueta</th><th data-k="status">Status</th><th data-k="progress">Progresso</th><th data-k="a vencer">Prazo</th><th>Ação</th></tr></thead>
         <tbody id="mainRows"></tbody></table></div>
+        <p class="sub">✎ edita · ··· exclui · clique num cabeçalho para ordenar. Filtro, importação e paginação completos ficam nos módulos do menu.</p>
       </section>
       <div class="grid2"><section class="glass panel"><h3>Visão Geral do Progressoo</h3><p class="sub">74 de 128 tarefas concluídas · ● Concluído 58% ● Restantes 42%</p><div class="donut-wrap"><svg width="190" height="190" viewBox="0 0 190 190" role="img"><circle cx="95" cy="95" r="74" fill="none" stroke="#0ea5e9" stroke-width="30" stroke-dasharray="266.7 198.3" stroke-dashoffset="-0.0" transform="rotate(-90 95 95)"><title>Concluído 58%</title></circle><circle cx="95" cy="95" r="74" fill="none" stroke="#334155" stroke-width="30" stroke-dasharray="192.3 272.7" stroke-dashoffset="-269.7" transform="rotate(-90 95 95)"><title>Restantes 42%</title></circle><text x="95" y="92" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor">58%</text><text x="95" y="112" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">concluídod</text></svg><div class="legend" style="flex:1;min-width:170px"><div><i class="sw" style="background:#0ea5e9"></i>Concluído<span>74 tasks</span></div><div><i class="sw" style="background:#334155"></i>Restantes<span>54 tasks</span></div></div></div></section><section class="glass panel"><h3>Análises Semanais</h3><p class="sub">↑ 14% de aumento vs. semana passada</p><div class="vbars"><div><i style="height:43px" title="8"></i>seg.</div><div><i style="height:64px" title="12"></i>ter.</div><div><i style="height:53px" title="10"></i>qua.</div><div><i style="height:75px" title="14"></i>qui.</div><div><i style="height:96px" title="18"></i>sex.</div><div><i style="height:59px" title="11"></i>sáb.</div><div><i style="height:37px" title="7"></i>dom.</div></div></section></div>
     </div>
@@ -50,19 +51,28 @@
           <p class="sub" id="moduleSub"></p></div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <span class="pill blue" id="recCount"></span>
+            <select id="statusFiltrar" aria-label="Filtrar por status" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)"></select>
+            <label class="btn ghost" style="cursor:pointer">Importar CSV<input type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></label>
             <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>
             <button class="btn" onclick="openModal()">+ Nova Tarefa</button>
           </div></div>
-        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <p class="sub" id="moduleStats"></p>
+        <p class="sub">Busca no topo e filtro acima filtram esta lista. Clique num cabeçalho para ordenar (clique de novo inverte). ✎ edita, ··· exclui. Alterações ficam salvas neste navegador e valem para todos os módulos.</p>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Tarefa</th><th data-k="tag">Etiqueta</th><th data-k="status">Status</th><th data-k="progress">Progresso</th><th data-k="a vencer">Prazo</th><th>Ação</th></tr></thead>
         <tbody id="moduleRows"></tbody></table></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:13px">
+          <button class="btn ghost" id="pagePrev" onclick="prevPage()">← Anterior</button>
+          <span class="sub" id="pageInfo"></span>
+          <button class="btn ghost" id="pageNext" onclick="nextPage()">Próxima →</button>
+        </div>
       </section>
     </div>
   </main>
 </div>
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
-  <h3>Nova Tarefa</h3><p>Sistema de Gestão de Tarefas — novo registro salvo localmente.</p>
+  <h3 id="modalTitle">Nova Tarefa</h3><p>Sistema de Gestão de Tarefas — novo registro salvo localmente.</p>
   <form id="addForm"><div class="field"><label>Tarefa</label><input id="f0" placeholder="Tarefa name"></div><div class="field"><label>Etiqueta</label><select id="f1"><option>Design</option><option>Pesquisa</option><option>Conteúdo</option><option>Correção de Erro</option><option>Documentação</option></select></div><div class="field"><label>Status</label><select id="f2"><option>A Fazer</option><option>Em Andamento</option><option>Concluído</option><option>Atrasadas</option></select></div><div class="field"><label>Progresso</label><input id="f3" placeholder="75%"></div><div class="field"><label>Prazo</label><input id="f4" placeholder="12 de out."></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
