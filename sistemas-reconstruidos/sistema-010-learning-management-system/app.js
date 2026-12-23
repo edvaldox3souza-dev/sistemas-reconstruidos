@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-010-learning-management-system", "name": "Learning Management System", "entity": "Curso", "columns": [{"key": "name", "label": "Assignment", "ph": "Assignment name"}, {"key": "status", "label": "Status", "pill": true, "options": ["Pending Review", "Completed", "In Progress"]}, {"key": "due", "label": "Due", "ph": "Due Oct 12"}, {"key": "subs", "label": "Submissions", "ph": "28 submissions"}], "records": [{"name": "React Development Assignment", "_sub": "Pending Review", "status": "Pending Review", "due": "Due Oct 12", "subs": "28 submissions"}, {"name": "Database Design Quiz", "_sub": "Completed", "status": "Completed", "due": "Due Oct 7", "subs": "45 submissions"}, {"name": "Machine Learning Lab", "_sub": "In Progress", "status": "In Progress", "due": "Due Oct 15", "subs": "19 submissions"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Dashboard"}, {"view": "module", "label": "Courses"}, {"view": "module", "label": "Students"}, {"view": "module", "label": "Instructors"}, {"view": "module", "label": "Assignments"}, {"view": "module", "label": "Certificates"}, {"view": "module", "label": "Reports"}, {"view": "module", "label": "Settings"}]};
+const CFG = {"slug": "sistema-010-learning-management-system", "name": "Sistema de Gestão de Aprendizagem", "entity": "Curso", "columns": [{"key": "name", "label": "Atividade", "ph": "Nome da atividade"}, {"key": "status", "label": "Status", "pill": true, "options": ["Em Revisão", "Concluído", "Em Andamento"]}, {"key": "a vencer", "label": "Prazo", "ph": "Vence 12 de out."}, {"key": "subs", "label": "Envios", "ph": "28 envios"}], "records": [{"name": "Atividade de Desenvolvimento React", "_sub": "Em Revisão", "status": "Em Revisão", "due": "Vence 12 de out.", "subs": "28 envios"}, {"name": "Questionário de Design de Banco de Dados", "_sub": "Concluído", "status": "Concluído", "due": "Vence 7 de out.", "subs": "45 envios"}, {"name": "Laboratório de Aprendizado de Máquina", "_sub": "Em Andamento", "status": "Em Andamento", "due": "Vence 15 de out.", "subs": "19 envios"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Cursos"}, {"view": "module", "label": "Alunos"}, {"view": "module", "label": "Instrutores"}, {"view": "module", "label": "Atividades"}, {"view": "module", "label": "Certificados"}, {"view": "module", "label": "Relatórios"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -12,10 +12,10 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 function pillClass(v){ v=String(v).toLowerCase();
-  if(/(active|ativo|paid|pago|completed|conclu|excellent|mitigated|on track|100%)/.test(v)) return "green";
-  if(/(leave|pending|pendente|review|scheduled|planned|high|alto)/.test(v)) return "amber";
-  if(/(expired|expirado|critical|crítico|overdue|atrasado|inactive|inativo)/.test(v)) return "red";
-  if(/(progress|andamento)/.test(v)) return "blue"; return "gray"; }
+  if(/(ativo|pago|conclu|excelente|mitigado|no prazo|em estoque|100%)/.test(v)) return "green";
+  if(/(licença|pendente|revisão|agendad|planejado|alto|crítico|estoque baixo)/.test(v)) return "amber";
+  if(/(expirado|atrasado|inativo)/.test(v)) return "red";
+  if(/(andamento|em rota)/.test(v)) return "blue"; return "gray"; }
 
 function renderTable(tbodySel, rows){
   const tb = $(tbodySel); if(!tb) return;

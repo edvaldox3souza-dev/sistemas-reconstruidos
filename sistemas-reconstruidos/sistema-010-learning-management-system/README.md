@@ -1,4 +1,4 @@
-# Learning Management System — Sistema 010 reconstruído
+# Sistema de Gestão de Aprendizagem — Sistema 010 reconstruído
 
 Reconstrução fiel da foto 10 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -7,10 +7,10 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Dashboard, Courses, Students, Instructors, Assignments, Certificates, Reports, Settings.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Menu lateral navegável: Painel, Cursos, Alunos, Instrutores, Atividades, Certificados, Relatórios, Configurações.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ Add Course") com validação do campo principal.
+- Cadastro de novo registro (botão "+ Adicionar Curso") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
 - Exportação CSV dos registros.
 - Persistência local no navegador (localStorage, chave `recon-sistema-010-learning-management-system`).
