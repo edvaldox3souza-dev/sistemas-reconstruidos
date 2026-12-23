@@ -1,4 +1,4 @@
-# Employee Management System — Sistema 001 reconstruído
+# Sistema de Gestão de Funcionários — Sistema 001 reconstruído
 
 Reconstrução fiel da foto 1 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -7,10 +7,10 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Dashboard, Employees, Attendance, Payroll, Performance, Departments, Reports, Settings.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Menu lateral navegável: Painel, Funcionários, Presença, Folha de Pagamento, Desempenho, Departamentos, Relatórios, Configurações.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ Add Employee") com validação do campo principal.
+- Cadastro de novo registro (botão "+ Adicionar Funcionário") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
 - Exportação CSV dos registros.
 - Persistência local no navegador (localStorage, chave `recon-sistema-001-employee-management`).
