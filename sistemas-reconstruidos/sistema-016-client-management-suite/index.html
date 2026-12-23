@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suíte de Gestão de Clientes</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="glass sidebar">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 21 7.5v9L12 21.2 3 16.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></div>
+      <div><h1>Suíte de Gestão de Clientes</h1></div></div>
+    <div class="profile"><div class="avatar">S</div>
+      <div><b>Spencer</b><small>Administrador · Online<span class="dot"></span></small></div></div>
+    <div class="menu-label">MENU</div>
+    <nav><button class="nav-btn active" onclick="go('dashboard',this,'Painel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Painel</button><button class="nav-btn" onclick="go('module',this,'Clientes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Clientes</button><button class="nav-btn" onclick="go('module',this,'Leads')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>Leads</button><button class="nav-btn" onclick="go('module',this,'Faturas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></svg>Faturas</button><button class="nav-btn" onclick="go('module',this,'Contratos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></svg>Contratos</button><button class="nav-btn" onclick="go('module',this,'Suporte')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.8A8 8 0 1 1 21 12Z"/></svg>Suporte</button><button class="nav-btn" onclick="go('module',this,'Análises')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l4.5-5 3.5 3L18 7"/><path d="M14.5 7H18v3.5"/></svg>Análises</button><button class="nav-btn" onclick="go('module',this,'Configurações')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Configurações</button></nav>
+    <div class="side-foot"><b>v2.4.1</b></div>
+    <button class="logout" onclick="toast('Sessão mantida — reconstrução local, sem servidor de login.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg> Sair</button>
+  </aside>
+  <main>
+    <header class="glass topbar">
+      <div class="titles"><h2>Visão Geral do Painel</h2><p>Suíte de Gestão de Clientes · Spencer · Admin</p></div>
+      <button class="btn" onclick="openModal()">+ Adicionar Cliente</button>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/></svg><input id="globalSearch" placeholder="Buscar clientes, leads…"></label>
+      <button class="icon-btn" title="Notificações" onclick="toast('3 contratos vencendo em breve.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></button>
+      <button class="icon-btn" title="Configurações" onclick="toast('Configurações: dados salvos localmente neste navegador.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+      <div class="user-chip"><div class="avatar">S</div><div><b>Spencer</b><small>Administrador · Online</small></div></div>
+    </header>
+
+    <div class="view on" id="view-dashboard">
+      <div class="kpis"><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg></span>Total de Clientes</div><div class="k-val">128</div><div class="k-sub"><span class="up">↗ +12 neste mês</span></div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></span>Leads Ativos</div><div class="k-val">42</div><div class="k-sub"><span class="up">+5 nesta semana</span></div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span>Receita</div><div class="k-val">$84.2k</div><div class="k-sub"><span class="up">+8.2% vs. mês passado</span></div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></svg></span>Contratos Abertos</div><div class="k-val">18</div><div class="k-sub"><span class="warn-t">3 vencendo em breve</span></div></section></div>
+      <section class="glass panel"><div class="panel-head"><div><h3>Funil de CRM</h3><p class="sub">Arraste e acompanhe os negócios no funil · Atualizado hoje · 11 negócios</p></div></div><div class="kanban"><div class="kcol"><h4>Novos Leads<span>3</span></h4><div class="kcard"><b>Nova Tech</b><small>Tech · $12k · Contato: Jamie Lee · 2 dias atrás</small></div><div class="kcard"><b>Orion Labs</b><small>Saúde · $8.5k · Contato: Alex Chen · 3 dias atrás</small></div></div><div class="kcol"><h4>Contatados<span>4</span></h4><div class="kcard"><b>Summit Co</b><small>Finanças · $22k · Contato: Taylor · Hoje</small></div><div class="kcard"><b>Bluewave</b><small>Comércio Eletrônico · $15k · Contato: Morgan · Ontem</small></div></div><div class="kcol"><h4>Contatados<span>2</span></h4><div class="kcard"><b>BixelWorks</b><small>Software · $22k · Contato: Jordan · 2 dias atrás</small></div><div class="kcard"><b>Apex Solutions</b><small>Logística · $9k · Contato: Casey · 1 dia atrás</small></div></div><div class="kcol"><h4>Qualificados<span>2</span></h4><div class="kcard"><b>Zenith Corp</b><small>SaaS · $30k · Contato: Jordan · 2 dias atrás</small></div><div class="kcard"><b>Cloudify</b><small>Cloud · $18k · Contato: Robin · 4 dias atrás</small></div></div><div class="kcol"><h4>Proposta<span>2</span></h4><div class="kcard"><b>Vertex Inc</b><small>Indústria · $45k · Contato: Sam · Proposta enviada</small></div><div class="kcard"><b>Horizon LLC</b><small>Varejo · $25k · Contato: Avery · Retorno agendado</small></div></div><div class="kcol"><h4>Ganhos<span>1</span></h4><div class="kcard"><b>Brightpath</b><small>Marketing · $20k · Fechado · $20k · Ganho em 6 de out.</small></div></div></div></section>
+      <section class="glass panel">
+        <div class="panel-head"><div><h3>Clientes</h3>
+          <p class="sub">Negócios do Funil de CRM da foto</p></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn" onclick="openModal()">+ Adicionar Cliente</button>
+          </div></div>
+        <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Cliente</th><th data-k="sector">Setor</th><th data-k="stage">Etapa</th><th data-k="value">Valor</th><th data-k="contact">Contato</th><th>Ação</th></tr></thead>
+        <tbody id="mainRows"></tbody></table></div>
+      </section>
+      
+    </div>
+
+    <div class="view" id="view-module">
+      <section class="glass panel">
+        <div class="panel-head"><div><h3 id="moduleTitle">Módulo</h3>
+          <p class="sub" id="moduleSub"></p></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <span class="pill blue" id="recCount"></span>
+            <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn" onclick="openModal()">+ Adicionar Cliente</button>
+          </div></div>
+        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Cliente</th><th data-k="sector">Setor</th><th data-k="stage">Etapa</th><th data-k="value">Valor</th><th data-k="contact">Contato</th><th>Ação</th></tr></thead>
+        <tbody id="moduleRows"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
+  <h3>Adicionar Cliente</h3><p>Suíte de Gestão de Clientes — novo registro salvo localmente.</p>
+  <form id="addForm"><div class="field"><label>Cliente</label><input id="f0" placeholder="Nova Tech"></div><div class="field"><label>Setor</label><input id="f1" placeholder="Tech"></div><div class="field"><label>Etapa</label><select id="f2"><option>Novos Leads</option><option>Contatados</option><option>Qualificados</option><option>Proposta</option><option>Ganhos</option></select></div><div class="field"><label>Valor</label><input id="f3" placeholder="$12k"></div><div class="field"><label>Contato</label><input id="f4" placeholder="Jamie Lee"></div>
+    <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
+    <button type="submit" class="btn">Salvar</button></div>
+  </form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
