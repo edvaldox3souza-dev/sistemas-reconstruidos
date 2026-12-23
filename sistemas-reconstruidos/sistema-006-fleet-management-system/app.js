@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-006-fleet-management-system", "name": "Fleet Management System", "entity": "Veículo", "columns": [{"key": "name", "label": "Vehicle", "ph": "Vehicle #…"}, {"key": "driver", "label": "Driver", "ph": "Driver"}, {"key": "status", "label": "Status", "pill": true, "options": ["Active", "Idle", "Maintenance", "On Route"]}, {"key": "fuel", "label": "Fuel", "ph": "180L"}, {"key": "note", "label": "Note", "ph": "Note"}], "records": [{"name": "Vehicle #204", "_sub": "Alert · 2h ago", "driver": "—", "status": "Maintenance", "fuel": "—", "note": "Maintenance due in 2 days"}, {"name": "Vehicle #118", "_sub": "Alert · 6h ago", "driver": "—", "status": "Active", "fuel": "180L", "note": "Fuel refilled 180L"}, {"name": "John K — Route", "_sub": "Alert · 4h ago", "driver": "John K", "status": "On Route", "fuel": "—", "note": "Route delayed (+15min)"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Dashboard"}, {"view": "module", "label": "Vehicles"}, {"view": "module", "label": "Drivers"}, {"view": "module", "label": "Routes"}, {"view": "module", "label": "Maintenance"}, {"view": "module", "label": "Fuel"}, {"view": "module", "label": "Analytics"}, {"view": "module", "label": "Settings"}]};
+const CFG = {"slug": "sistema-006-fleet-management-system", "name": "Sistema de Gestão de Frotas", "entity": "Veículo", "columns": [{"key": "name", "label": "Veículo", "ph": "Veículo #…"}, {"key": "driver", "label": "Motorista", "ph": "Motorista"}, {"key": "status", "label": "Status", "pill": true, "options": ["Ativo", "Parado", "Manutenção", "Em Rota"]}, {"key": "fuel", "label": "Combustível", "ph": "180L"}, {"key": "note", "label": "Observação", "ph": "Observação"}], "records": [{"name": "Veículo #204", "_sub": "Alerta · há 2h", "driver": "—", "status": "Manutenção", "fuel": "—", "note": "Manutenção vence em 2 dias"}, {"name": "Veículo #118", "_sub": "Alerta · há 6h", "driver": "—", "status": "Ativo", "fuel": "180L", "note": "Combustível reabastecido 180L"}, {"name": "John K — Rota", "_sub": "Alerta · há 4h", "driver": "John K", "status": "Em Rota", "fuel": "—", "note": "Rota atrasada (+15min)"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Veículos"}, {"view": "module", "label": "Motoristas"}, {"view": "module", "label": "Rotas"}, {"view": "module", "label": "Manutenção"}, {"view": "module", "label": "Combustível"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -12,10 +12,10 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 function pillClass(v){ v=String(v).toLowerCase();
-  if(/(active|ativo|paid|pago|completed|conclu|excellent|mitigated|on track|100%)/.test(v)) return "green";
-  if(/(leave|pending|pendente|review|scheduled|planned|high|alto)/.test(v)) return "amber";
-  if(/(expired|expirado|critical|crítico|overdue|atrasado|inactive|inativo)/.test(v)) return "red";
-  if(/(progress|andamento)/.test(v)) return "blue"; return "gray"; }
+  if(/(ativo|pago|conclu|excelente|mitigado|no prazo|em estoque|100%)/.test(v)) return "green";
+  if(/(licença|pendente|revisão|agendad|planejado|alto|crítico|estoque baixo)/.test(v)) return "amber";
+  if(/(expirado|atrasado|inativo)/.test(v)) return "red";
+  if(/(andamento|em rota)/.test(v)) return "blue"; return "gray"; }
 
 function renderTable(tbodySel, rows){
   const tb = $(tbodySel); if(!tb) return;
