@@ -40,6 +40,7 @@
           </div></div>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Transação</th><th data-k="cat">Categoria</th><th data-k="status">Status</th><th data-k="amount">Valor</th><th data-k="date">Data</th><th>Ação</th></tr></thead>
         <tbody id="mainRows"></tbody></table></div>
+        <p class="sub">✎ edita · ··· exclui · clique num cabeçalho para ordenar. Filtro, importação e paginação completos ficam nos módulos do menu.</p>
       </section>
       <section class="glass panel"><h3>Alocação do Orçamento</h3><p class="sub">Atualizado hoje às 09:42 · Atualização automática ligada · Exportar dados</p><div class="donut-wrap"><svg width="190" height="190" viewBox="0 0 190 190" role="img"><circle cx="95" cy="95" r="74" fill="none" stroke="#38bdf8" stroke-width="30" stroke-dasharray="159.7 305.2" stroke-dashoffset="-0.0" transform="rotate(-90 95 95)"><title>Operações 35%</title></circle><circle cx="95" cy="95" r="74" fill="none" stroke="#a78bfa" stroke-width="30" stroke-dasharray="113.2 351.7" stroke-dashoffset="-162.7" transform="rotate(-90 95 95)"><title>Marketing 25%</title></circle><circle cx="95" cy="95" r="74" fill="none" stroke="#fbbf24" stroke-width="30" stroke-dasharray="80.7 384.3" stroke-dashoffset="-279.0" transform="rotate(-90 95 95)"><title>Custos Fixos 18%</title></circle><circle cx="95" cy="95" r="74" fill="none" stroke="#2dd4bf" stroke-width="30" stroke-dasharray="99.3 365.7" stroke-dashoffset="-362.7" transform="rotate(-90 95 95)"><title>P&amp;D 22%</title></circle><text x="95" y="92" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor">$248k</text><text x="95" y="112" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">receita</text></svg><div class="legend" style="flex:1;min-width:170px"><div><i class="sw" style="background:#38bdf8"></i>Operações<span>35%</span></div><div><i class="sw" style="background:#a78bfa"></i>Marketing<span>25%</span></div><div><i class="sw" style="background:#fbbf24"></i>Custos Fixos<span>18%</span></div><div><i class="sw" style="background:#2dd4bf"></i>P&amp;D<span>22%</span></div></div></div></section>
     </div>
@@ -50,19 +51,28 @@
           <p class="sub" id="moduleSub"></p></div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <span class="pill blue" id="recCount"></span>
+            <select id="statusFiltrar" aria-label="Filtrar por status" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)"></select>
+            <label class="btn ghost" style="cursor:pointer">Importar CSV<input type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></label>
             <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>
             <button class="btn" onclick="openModal()">+ Nova Transação</button>
           </div></div>
-        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <p class="sub" id="moduleStats"></p>
+        <p class="sub">Busca no topo e filtro acima filtram esta lista. Clique num cabeçalho para ordenar (clique de novo inverte). ✎ edita, ··· exclui. Alterações ficam salvas neste navegador e valem para todos os módulos.</p>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Transação</th><th data-k="cat">Categoria</th><th data-k="status">Status</th><th data-k="amount">Valor</th><th data-k="date">Data</th><th>Ação</th></tr></thead>
         <tbody id="moduleRows"></tbody></table></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:13px">
+          <button class="btn ghost" id="pagePrev" onclick="prevPage()">← Anterior</button>
+          <span class="sub" id="pageInfo"></span>
+          <button class="btn ghost" id="pageNext" onclick="nextPage()">Próxima →</button>
+        </div>
       </section>
     </div>
   </main>
 </div>
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
-  <h3>Nova Transação</h3><p>Suíte Financeira — novo registro salvo localmente.</p>
+  <h3 id="modalTitle">Nova Transação</h3><p>Suíte Financeira — novo registro salvo localmente.</p>
   <form id="addForm"><div class="field"><label>Transação</label><input id="f0" placeholder="Fatura #…"></div><div class="field"><label>Categoria</label><select id="f1"><option>Fatura</option><option>Assinatura</option><option>Folha de Pagamento</option><option>Outro</option></select></div><div class="field"><label>Status</label><select id="f2"><option>Pago</option><option>Pendente</option></select></div><div class="field"><label>Valor</label><input id="f3" placeholder="-$3,240"></div><div class="field"><label>Data</label><input id="f4" placeholder="10 de out."></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
