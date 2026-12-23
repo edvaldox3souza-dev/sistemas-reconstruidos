@@ -272,3 +272,12 @@ Semelhança visual foto×sistema por pixel segue no teto honesto de
 d'água/TikTok, sistema funcional de verdade) — sem promessa de
 idêntico/90%. Sem promessa de ausência absoluta de defeitos: o que foi
 provado é o que está acima, com as suítes no repo para repetir.
+
+## Verificação systematic-debugging (23/12/2026, manhã)
+
+Skill systematic-debugging instalada a pedido do dono (obra/superpowers,
+387K instalações, auditoria Safe/0 alertas, original preservado + regras
+dele). Método aplicado aos 18: investigar antes de corrigir — nenhuma
+falha reproduzida, nenhuma correção necessária. Suítes rerodadas:
+homologação 378/378 + auditoria extrema 643/643 = 1.021 verificações.
+Conferência ao vivo: portal + 18 sistemas em 200.
