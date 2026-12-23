@@ -145,11 +145,29 @@ function wrapSelection(before, after){
   const sel = ta.value.slice(a,b) || "texto";
   ta.value = ta.value.slice(0,a) + before + sel + after + ta.value.slice(b);
   ta.focus(); ta.setSelectionRange(a+before.length, a+before.length+sel.length); }
+
+function clearRecords(){ if(!confirm("Excluir TODOS os registros deste sistema?")) return;
+  records = []; save(); page = 1; renderAll(); toast("Registros excluídos."); }
+function moduleExtraHTML(label){
+  const sc = statusCol(); let counts = "";
+  if(sc){ const map = {}; records.forEach(r=>{ const v = r[sc.key]||"—"; map[v]=(map[v]||0)+1; });
+    counts = Object.entries(map).map(([k,v])=>'<span class="pill blue">'+esc(k)+": "+v+"</span>").join(" "); }
+  if(/configura/i.test(label)) return '<div class="glass panel" style="margin-bottom:14px"><h3>Configurações do sistema</h3>'
+    + '<p class="sub">'+esc(CFG.name)+' · '+records.length+' registro(s) salvos neste navegador.</p>'
+    + '<div style="display:flex;gap:9px;flex-wrap:wrap">'
+    + '<button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>'
+    + '<button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>'
+    + '<button class="btn ghost" onclick="clearRecords()">Excluir todos os registros</button></div></div>';
+  if(/relat|an[aá]lis/i.test(label)) return '<div class="glass panel" style="margin-bottom:14px"><h3>Resumo do relatório</h3>'
+    + '<p class="sub">Total de registros: <b>'+records.length+'</b></p><p>'+counts+'</p>'
+    + '<div style="margin-top:11px"><button class="btn" onclick="exportCSV()">Exportar relatório CSV</button></div></div>';
+  return ""; }
 function go(view, btn, label){
   $$(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
   $$(".nav-btn").forEach(b=>b.classList.toggle("active", b===btn));
   if(label && view!=="dashboard"){ $("#moduleTitle").textContent=label;
-    $("#moduleSub").textContent = CFG.name + " · módulo " + label; }
+    $("#moduleSub").textContent = CFG.name + " · módulo " + label;
+    const ex = $("#moduleExtra"); if(ex) ex.innerHTML = moduleExtraHTML(label); }
   window.scrollTo({top:0,behavior:"smooth"}); }
 document.addEventListener("DOMContentLoaded", ()=>{
   const sc = statusCol(), sel = $("#statusFilter");
