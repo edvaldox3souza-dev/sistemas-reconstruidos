@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Management System</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="glass sidebar">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg></div>
+      <div><h1>Learning Management System</h1><small>LMS</small></div></div>
+    <div class="profile"><div class="avatar">S</div>
+      <div><b>Spencer</b><small>Admin · Online<span class="dot"></span></small></div></div>
+    <div class="menu-label">MENU</div>
+    <nav><button class="nav-btn active" onclick="go('dashboard',this,'Dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button><button class="nav-btn" onclick="go('module',this,'Courses')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2Z"/><path d="M4 18a2 2 0 0 1 2-2h14"/></svg>Courses</button><button class="nav-btn" onclick="go('module',this,'Students')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg>Students</button><button class="nav-btn" onclick="go('module',this,'Instructors')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>Instructors</button><button class="nav-btn" onclick="go('module',this,'Assignments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h8L19 8v13.2H6Z"/><path d="M14 2.8V8h5M9 13h6M9 17h6"/></svg>Assignments</button><button class="nav-btn" onclick="go('module',this,'Certificates')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-2 7 5.2-2.8 5.2 2.8-2-7"/></svg>Certificates</button><button class="nav-btn" onclick="go('module',this,'Reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M11 20V4M17 20v-8"/><path d="M3 20h18"/></svg>Reports</button><button class="nav-btn" onclick="go('module',this,'Settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button></nav>
+    <div class="side-foot"><b>v2.4.1</b></div>
+    <button class="logout" onclick="toast('Sessão mantida — reconstrução local, sem servidor de login.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg> Log out</button>
+  </aside>
+  <main>
+    <header class="glass topbar">
+      <div class="titles"><h2>Welcome back, Spencer!</h2><p>Here is your learning platform overview for today — October 9, 2026</p></div>
+      <button class="btn" onclick="openModal()">+ Add Course</button>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/></svg><input id="globalSearch" placeholder="Search courses, students…"></label>
+      <button class="icon-btn" title="Notifications" onclick="toast('Sem notificações novas.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></button>
+      <button class="icon-btn" title="Settings" onclick="toast('Configurações: dados salvos localmente neste navegador.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+      <div class="user-chip"><div class="avatar">S</div><div><b>Spencer</b><small>Admin · Online</small></div></div>
+    </header>
+
+    <div class="view on" id="view-dashboard">
+      <div class="kpis"><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg></span>TOTAL STUDENTS</div><div class="k-val">1,248</div><div class="k-sub"><span class="up">+12.5% ↑</span><br>vs last month</div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2Z"/><path d="M4 18a2 2 0 0 1 2-2h14"/></svg></span>ACTIVE COURSES</div><div class="k-val">32</div><div class="k-sub"><span class="up">+3 ↑</span><br>New this month</div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-2 7 5.2-2.8 5.2 2.8-2-7"/></svg></span>COMPLETION RATE</div><div class="k-val">78%</div><div class="k-sub"><span class="up">+5.2% ↑</span><br>vs last month</div></section><section class="glass kpi"><div class="k-head"><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg></span>INSTRUCTORS</div><div class="k-val">24</div><div class="k-sub"><span class="up">+2 ↑</span><br>New instructors</div></section></div>
+      <div class="grid2"><section class="glass panel"><h3>Course Progress</h3><p class="sub">Cursos em andamento</p><div class="list"><div class="list-item"><div style="flex:1"><b>Python Basics</b><small>245 students · Intermediate</small><div class="bar"><i style="width:82%"></i></div></div><div class="end">82%</div></div><div class="list-item"><div style="flex:1"><b>Data Science Fundamentals</b><small>180 students · Advanced</small><div class="bar"><i style="width:65%"></i></div></div><div class="end">65%</div></div><div class="list-item"><div style="flex:1"><b>UI/UX Design Workshop</b><small>132 students · Beginner</small><div class="bar"><i style="width:90%"></i></div></div><div class="end">90%</div></div></div></section><section class="glass panel"><h3>Student Stats</h3><p class="sub">Active 68% · Inactive 32%</p><div class="donut-wrap"><svg width="190" height="190" viewBox="0 0 190 190" role="img"><circle cx="95" cy="95" r="74" fill="none" stroke="#0284c7" stroke-width="30" stroke-dasharray="313.2 151.8" stroke-dashoffset="-0.0" transform="rotate(-90 95 95)"><title>Active 68%</title></circle><circle cx="95" cy="95" r="74" fill="none" stroke="#cbd5e1" stroke-width="30" stroke-dasharray="145.8 319.2" stroke-dashoffset="-316.2" transform="rotate(-90 95 95)"><title>Inactive 32%</title></circle><text x="95" y="92" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor">1,248</text><text x="95" y="112" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">Total Students</text></svg><div class="legend" style="flex:1;min-width:170px"><div><i class="sw" style="background:#0284c7"></i>Active<span>849 students</span></div><div><i class="sw" style="background:#cbd5e1"></i>Inactive<span>399 students</span></div></div></div></section></div>
+      <section class="glass panel">
+        <div class="panel-head"><div><h3>Recent Assignments</h3>
+          <p class="sub">View All →</p></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+            <button class="btn" onclick="openModal()">+ Add Course</button>
+          </div></div>
+        <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Assignment</th><th data-k="status">Status</th><th data-k="due">Due</th><th data-k="subs">Submissions</th><th>Action</th></tr></thead>
+        <tbody id="mainRows"></tbody></table></div>
+      </section>
+      
+    </div>
+
+    <div class="view" id="view-module">
+      <section class="glass panel">
+        <div class="panel-head"><div><h3 id="moduleTitle">Module</h3>
+          <p class="sub" id="moduleSub"></p></div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+            <span class="pill blue" id="recCount"></span>
+            <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+            <button class="btn" onclick="openModal()">+ Add Course</button>
+          </div></div>
+        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Assignment</th><th data-k="status">Status</th><th data-k="due">Due</th><th data-k="subs">Submissions</th><th>Action</th></tr></thead>
+        <tbody id="moduleRows"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
+  <h3>Add Course</h3><p>Learning Management System — novo registro salvo localmente.</p>
+  <form id="addForm"><div class="field"><label>Assignment</label><input id="f0" placeholder="Assignment name"></div><div class="field"><label>Status</label><select id="f1"><option>Pending Review</option><option>Completed</option><option>In Progress</option></select></div><div class="field"><label>Due</label><input id="f2" placeholder="Due Oct 12"></div><div class="field"><label>Submissions</label><input id="f3" placeholder="28 submissions"></div>
+    <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
+    <button type="submit" class="btn">Save</button></div>
+  </form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
