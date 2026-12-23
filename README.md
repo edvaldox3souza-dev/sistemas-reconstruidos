@@ -29,7 +29,8 @@ navegável e funcional, sem marca d'água nem elementos da plataforma onde as fo
 
 ## Como rodar
 
-Abra `index.html` (portal com os 10 sistemas) ou o `index.html` de qualquer sistema.
+Online: https://edvaldox3souza-dev.github.io/sistemas-reconstruidos/ (GitHub Pages).
+Local: abra `index.html` (portal com os 18 sistemas) ou o `index.html` de qualquer sistema.
 Funciona offline, sem instalar nada e sem dependências externas.
 Opcional: `python3 -m http.server 8000` na raiz e acesse http://localhost:8000
 
