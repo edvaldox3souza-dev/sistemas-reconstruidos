@@ -10,9 +10,11 @@ Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 - Menu lateral navegável: Visão Geral, Produtos, Roteiro, Recursos, Sprints, Avaliações, Análises, Configurações.
 - Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ Novo Produto") com validação do campo principal.
-- Exclusão de registro (botão ···, com confirmação).
-- Exportação CSV dos registros.
+- Cadastro de novo registro (botão "+ Novo Produto") com validação: campo principal obrigatório, duplicado rejeitado, e-mail e percentuais validados.
+- Edição de registro (botão ✎) e exclusão (botão ···, com confirmação).
+- Busca global, filtro por status, ordenação crescente/decrescente e paginação nos módulos.
+- Exportação e importação CSV (importação valida cabeçalho e ignora duplicados, com relatório).
+- Estatísticas do módulo calculadas dos registros salvos; botão para restaurar os dados originais da foto.
 - Persistência local no navegador (localStorage, chave `recon-sistema-002-product-management-studio`).
 
 ## Arquivos
