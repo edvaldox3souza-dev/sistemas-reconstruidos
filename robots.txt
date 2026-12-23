@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edvaldox3souza-dev.github.io/sistemas-reconstruidos/sitemap.xml
