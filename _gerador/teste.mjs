@@ -3,7 +3,7 @@ import { execSync } from "child_process";
 const exe = execSync("find chrome-headless-shell -name chrome-headless-shell -type f | head -1").toString().trim();
 const browser = await puppeteer.launch({executablePath: exe, args:["--no-sandbox"]});
 let fails = 0;
-for (const slug of ["sistema-001-employee-management","sistema-004-vendor-management-portal","sistema-008-risk-management-center"]) {
+for (const slug of ["sistema-011-event-management-platform","sistema-013-task-management-system","sistema-017-content-management-system"]) {
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", e => errors.push(String(e)));
