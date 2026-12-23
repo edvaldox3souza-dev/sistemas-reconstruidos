@@ -222,3 +222,53 @@ Repo deixado limpo e commitado para a bateria final das 7h.
 Não verificado neste ciclo: conferência ao vivo das 19 URLs (fica para a
 bateria final das 7h) e semelhança visual foto×sistema por pixel (teto
 honesto ~50,5% na área da interface, sem promessa de idêntico/90%).
+
+## Bateria final — 23/12/2026, 7h (encerramento da noite)
+
+Repo conferido limpo antes da bateria (main sincronizada com origin/main,
+último commit do ciclo das 6h: 3947fbd). Bateria completa executada de
+novo nesta hora, sem reaproveitar resultado de ciclo anterior:
+
+- Auditoria extrema: **643/643** (18 sistemas, zero reprovados).
+- Homologação: **378/378** (18 sistemas, zero reprovados, 8 módulos cada).
+- Total: **1.021 verificações automatizadas aprovadas**. No início da
+  noite eram 625 (360 + 265); as suítes cresceram 396 verificações porque
+  cada falha real encontrada virou teste permanente.
+- Ao vivo no GitHub Pages: as **19 URLs** (portal + 18 sistemas) responderam
+  **200**, todas com `lang="pt-BR"`, meta descrição e título em PT-BR, e
+  nenhuma corrupção da lista vigiada (Progressoo, concluídod, Alertaas,
+  statusFiltrar, "Welcome back", "Search ativos", "Last updated",
+  "1 semana ago", "tasks", TikTok, Depreciation, "System Online",
+  "Warehouse B", "Mechanical Keyboard"). Conferência extra: os 18 app.js
+  e os 18 styles.css ao vivo também responderam 200, sem essas corrupções,
+  e o HTML/CSS/JS ao vivo é **idêntico byte a byte** ao arquivo local
+  commitado (hash SHA-256 comparado) — o que está no ar é o que foi
+  testado. Última modificação no Pages: 23/12/2026 06:03 (horário de
+  Brasília), correspondente ao ciclo das 6h.
+- CSP presente nos 18 sistemas; referrer no-referrer nas 19 páginas.
+
+Resumo da noite (6 ciclos, 6 commits, 63 arquivos alterados desde o
+go-live, +4.064/−1.001 linhas): 1h textos/traduções (corrupções e resíduos
+em inglês corrigidos na base); 2h dados/CSV e formato numérico PT-BR;
+3h acessibilidade WCAG e o conserto grave do tradutor que corrompia
+código (filtro por status morto, colunas vazias, paths SVG alterados);
+4h segurança (localStorage sanitizado, falha ao salvar avisada,
+anti-fórmula CSV reforçado, limites de importação, CSP/referrer);
+5h performance e responsivo (rolagem horizontal em 17/18 corrigida,
+importação CSV O(n)); 6h módulos/fluxos (busca sem acento e só em valores
+visíveis, ordenação de moeda/data por valor real, painel Configurações
+atualizando, portal com meta descrição e sem rolagem em 320px).
+A find-skills foi consultada em todos os ciclos; nenhuma skill nova foi
+instalada durante a noite — as candidatas eram de nicho, pouco instaladas
+ou sobrepostas às já instaladas e aplicadas.
+
+Não verificado, sem inventar: leitor de tela real (NVDA/JAWS/VoiceOver),
+aparelho físico, Core Web Vitals de campo (usuários reais), comportamento
+do Excel/LibreOffice real diante das células CSV neutralizadas, e
+login/sincronização entre aparelhos (dependem da escolha de hospedagem
+do backend por Leandro; hoje os dados vivem no navegador de quem abre).
+Semelhança visual foto×sistema por pixel segue no teto honesto de
+~50,5% na área da interface pelas regras do dono (PT-BR, sem marca
+d'água/TikTok, sistema funcional de verdade) — sem promessa de
+idêntico/90%. Sem promessa de ausência absoluta de defeitos: o que foi
+provado é o que está acima, com as suítes no repo para repetir.
