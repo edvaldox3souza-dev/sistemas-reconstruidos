@@ -1,0 +1,48 @@
+# Auditoria Visual — Fotos × Sistemas Reconstruídos
+
+Data: 22/12/2026. Método: captura atual dos 18 sistemas (1600×1050) comparada
+lado a lado com a foto de referência de cada um. As montagens com as fotos
+ficam só localmente (as fotos têm marca de rede social, que não é reproduzida
+nem publicada). Busca via find-skills por skill de regressão visual: a mais
+instalada tinha 366 instalações e autor desconhecido — não instalada sem
+confirmação do dono, conforme a regra de auditar antes de instalar.
+
+## Veredito honesto
+
+**Não é idêntico às fotos.** É fiel em estrutura, ordem dos blocos, dados,
+valores e família de cores de cada sistema — mas não é cópia pixel a pixel.
+
+## O que bate com as fotos
+
+- Menu lateral com os mesmos módulos, na mesma ordem.
+- KPIs com os mesmos valores e variações transcritos.
+- Mesmos gráficos, tabelas, cartões, kanban/funil e registros das fotos.
+- Tema claro/escuro e cor de destaque de cada sistema preservados.
+- Sem marca d'água nem elementos de rede social.
+
+## Diferenças reais (todas as 18, em graus variados)
+
+1. **Fundo:** as fotos têm fundo fotográfico com bolhas/bokeh e vidro líquido;
+   os sistemas usam gradiente CSS liso.
+2. **Vidro:** nas fotos os painéis são mais translúcidos, com desfoque e
+   bordas luminosas grossas; nos sistemas são mais opacos e planos.
+3. **Tipografia:** títulos e números dos KPIs são proporcionalmente menores
+   que nas fotos.
+4. **Ícones e avatar:** ícones genéricos de linha e inicial "S" no lugar da
+   foto de perfil e dos ícones detalhados das fotos.
+5. **Elementos adicionados por função:** busca, botão de cadastro, exportar
+   CSV e a tabela de registros abaixo do painel não aparecem em várias fotos
+   — existem para o sistema funcionar de verdade.
+6. **Idioma:** textos em Português do Brasil (regra do dono) são mais longos
+   que o inglês das fotos e mudam quebras de linha.
+7. **Casos específicos:** no 013, a coluna direita (Progresso/Análises) fica
+   abaixo em vez de ao lado dos KPIs; no 001, a tabela da foto é clara e a
+   reconstruída é escura; cabeçalhos superiores largos de algumas fotos
+   viraram barra de título dentro do conteúdo.
+
+## Conclusão
+
+Fidelidade estrutural e de dados: alta. Fidelidade visual pixel a pixel:
+não atingida e não declarada. Aproximar mais exige uma passada dedicada de
+design por sistema (fundo, vidro, tipografia e proporções), sem mexer nas
+funcionalidades homologadas.
