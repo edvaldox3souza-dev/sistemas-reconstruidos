@@ -1,6 +1,6 @@
 # Sistemas Reconstruídos — Engenharia Reversa Visual
 
-Reconstrução fiel de **10 sistemas diferentes**, um por fotografia de referência.
+Reconstrução fiel de **18 sistemas diferentes**, um por fotografia de referência.
 Cada sistema é independente (pasta, identidade visual, dados e código próprios),
 navegável e funcional, sem marca d'água nem elementos da plataforma onde as fotos foram publicadas.
 
@@ -18,6 +18,14 @@ navegável e funcional, sem marca d'água nem elementos da plataforma onde as fo
 | 008 | Centro de Gestão de Riscos | `sistemas-reconstruidos/sistema-008-risk-management-center` |
 | 009 | Controle de Gestão de Armazém | `sistemas-reconstruidos/sistema-009-warehouse-management-control` |
 | 010 | Sistema de Gestão de Aprendizagem | `sistemas-reconstruidos/sistema-010-learning-management-system` |
+| 011 | Plataforma de Gestão de Eventos | `sistemas-reconstruidos/sistema-011-event-management-platform` |
+| 012 | Sistema de Gestão de Pedidos | `sistemas-reconstruidos/sistema-012-order-management-system` |
+| 013 | Sistema de Gestão de Tarefas | `sistemas-reconstruidos/sistema-013-task-management-system` |
+| 014 | Painel de Gestão de Ativos | `sistemas-reconstruidos/sistema-014-asset-management-dashboard` |
+| 015 | Central de Gestão de Projetos | `sistemas-reconstruidos/sistema-015-project-management-hub` |
+| 016 | Suíte de Gestão de Clientes | `sistemas-reconstruidos/sistema-016-client-management-suite` |
+| 017 | Sistema de Gestão de Conteúdo | `sistemas-reconstruidos/sistema-017-content-management-system` |
+| 018 | Gestão de Estoque Pro | `sistemas-reconstruidos/sistema-018-inventory-management-pro` |
 
 ## Como rodar
 
