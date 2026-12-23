@@ -227,3 +227,18 @@ nav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kpis{grid-templat
 .grid2{grid-template-columns:1fr}.file-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){body{padding:12px;overflow-x:hidden}.app>*{min-width:0}main{min-width:0}.glass,.panel{min-width:0}.topbar{flex-wrap:wrap}.search{flex:1 1 160px;min-width:0}.panel-head{flex-wrap:wrap}svg{max-width:100%}.kpis{grid-template-columns:1fr}.file-grid{grid-template-columns:1fr}
 .rm-head,.rm-row{grid-template-columns:110px 1fr 84px}table{font-size:12.5px}}
+
+/* Acessibilidade WCAG (ciclo noturno 23/12/2026 3h) */
+.skip{position:absolute;left:14px;top:-60px;z-index:99;background:#0f172a;color:#fff;
+padding:11px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .18s}
+.skip:focus{top:14px}
+.search:focus-within{outline:2.5px solid var(--accent);outline-offset:2px}
+.th-btn{background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;
+text-transform:inherit;cursor:pointer;padding:2px 0;text-align:left}
+.row-act{min-width:34px;min-height:34px;border-radius:9px}
+.row-act:hover{background:rgba(127,150,255,.16)}
+.logout{min-height:34px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+.nav-btn:hover{transform:none}}
+
+.pill.green{color:#15803d}.pill.amber{color:#92400e}.pill.red{color:#b91c1c}.pill.blue{color:#1d4ed8}.pill.teal{color:#0f766e}.up{color:#15803d}.down{color:#c2410c}.warn-t{color:#b45309}

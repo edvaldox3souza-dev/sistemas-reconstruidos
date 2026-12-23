@@ -71,3 +71,38 @@ aspas, célula entre aspas com ";", CSV com vírgula, CRLF — 5/5 corretos.
 Find-skills consultada ("csv data import export"): melhores opções abaixo de
 200 instalações e de nicho (instrumentos, CRM, Apple) — nenhuma instalada.
 Suítes após a correção: **360/360** homologação + **265/265** auditoria extrema.
+
+## Ciclo noturno 23/12/2026 — 3h (foco: acessibilidade WCAG)
+
+Falha grave encontrada na inspeção e corrigida na base: o tradutor era
+aplicado à página inteira como texto puro e corrompia código —
+`id="statusFilter"` virava `id="statusFiltrar"` (filtro por status morto
+nos 18; o teste da homologação era condicional e pulava em silêncio),
+`data-k` e a chave da coluna no CFG eram traduzidos (ex.: "due"→"a vencer",
+coluna Prazo vazia no 002 e equivalentes em 6 sistemas) e paths SVG eram
+alterados pela localização numérica (`M34,136`→`M34.136`, `17.3h`→`17,3h`,
+39 paths). Correção na base: `traduzir_html()` traduz só nós de texto e
+atributos de texto (placeholder/title/aria-label/alt/content), nunca
+id/class/onclick/data-k/style/path; `traduzir_obj()` protege as chaves de
+código do CFG (key/slug/view); `go()` lê o rótulo do botão em vez de
+recebê-lo no onclick. Resíduo "Depreciation" no menu do 014 traduzido.
+
+Acessibilidade (wcag-audit-patterns já instalada; find-skills consultada —
+opções fortes, mas sobrepostas à instalada, nenhuma nova instalada):
+link "Pular para o conteúdo", nav com aria-label, aria-current no módulo
+ativo, busca e botões de ícone com aria-label, labels associados (for/id)
+nos 91 campos de modal, ordenação por teclado (botão no th + aria-sort),
+Importar CSV como botão focável (antes label com input oculto, inalcançável
+por teclado), modal aria-labelledby com foco preso (Tab circula) e retorno
+do foco ao fechar, toast role=status/aria-live, botões editar/excluir com
+nome do registro, gráficos role=img com aria-label, prefers-reduced-motion
+respeitado (CSS + rolagem), alvos de toque ≥34px e contraste das pills/setas
+por tema (medido: azul no escuro 2,75→5,59; seta verde no claro 2,05→4,51;
+verde no escuro 4,31→8,16 — fundo representativo, vidro translúcido varia).
+
+Suíte extrema ganhou 9 verificações/sistema (skip, aria-current, live,
+modal rotulado, labels, teclado/aria-sort, filtro vivo, nenhuma coluna
+vazia, SVG íntegro) e a homologação passou a executar de verdade o teste
+de filtro (+1/sistema). Resultado real: **378/378** homologação +
+**427/427** auditoria extrema = 805 verificações.
+Não verificado: leitor de tela real (NVDA/JAWS/VoiceOver) — sem inventar.

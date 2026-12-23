@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-010-learning-management-system", "name": "Sistema de Gestão de Aprendizagem", "entity": "Curso", "addLabel": "Adicionar Curso", "columns": [{"key": "name", "label": "Atividade", "ph": "Nome da atividade"}, {"key": "status", "label": "Status", "pill": true, "options": ["Em Revisão", "Concluído", "Em Andamento"]}, {"key": "a vencer", "label": "Prazo", "ph": "Vence 12 de out."}, {"key": "subs", "label": "Envios", "ph": "28 envios"}], "records": [{"name": "Atividade de Desenvolvimento React", "_sub": "Em Revisão", "status": "Em Revisão", "due": "Vence 12 de out.", "subs": "28 envios"}, {"name": "Questionário de Design de Banco de Dados", "_sub": "Concluído", "status": "Concluído", "due": "Vence 7 de out.", "subs": "45 envios"}, {"name": "Laboratório de Aprendizado de Máquina", "_sub": "Em Andamento", "status": "Em Andamento", "due": "Vence 15 de out.", "subs": "19 envios"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Cursos"}, {"view": "module", "label": "Alunos"}, {"view": "module", "label": "Instrutores"}, {"view": "module", "label": "Atividades"}, {"view": "module", "label": "Certificados"}, {"view": "module", "label": "Relatórios"}, {"view": "module", "label": "Configurações"}]};
+const CFG = {"slug": "sistema-010-learning-management-system", "name": "Sistema de Gestão de Aprendizagem", "entity": "Curso", "addLabel": "Adicionar Curso", "columns": [{"key": "name", "label": "Atividade", "ph": "Nome da atividade"}, {"key": "status", "label": "Status", "pill": true, "options": ["Em Revisão", "Concluído", "Em Andamento"]}, {"key": "due", "label": "Prazo", "ph": "Vence 12 de out."}, {"key": "subs", "label": "Envios", "ph": "28 envios"}], "records": [{"name": "Atividade de Desenvolvimento React", "_sub": "Em Revisão", "status": "Em Revisão", "due": "Vence 12 de out.", "subs": "28 envios"}, {"name": "Questionário de Design de Banco de Dados", "_sub": "Concluído", "status": "Concluído", "due": "Vence 7 de out.", "subs": "45 envios"}, {"name": "Laboratório de Aprendizado de Máquina", "_sub": "Em Andamento", "status": "Em Andamento", "due": "Vence 15 de out.", "subs": "19 envios"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Cursos"}, {"view": "module", "label": "Alunos"}, {"view": "module", "label": "Instrutores"}, {"view": "module", "label": "Atividades"}, {"view": "module", "label": "Certificados"}, {"view": "module", "label": "Relatórios"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -36,11 +36,11 @@ function renderTable(tbodySel, rows){
       if(ci===0) return `<td><div class="cell-main"><div class="avatar">${esc(initials(v))}</div>
         <div><b>${esc(v)}</b>${r._sub?`<small>${esc(r._sub)}</small>`:""}</div></div></td>`;
       if(c.pill) return `<td><span class="pill ${pillClass(v)}">${esc(v)}</span></td>`;
-      if(c.bar) return `<td><b>${esc(v)}</b><div class="bar"><i style="width:${Math.min(100,Math.max(0,parseFloat(v)||0))}%"></i></div>
+      if(c.bar) return `<td><b>${esc(v)}</b><div class="bar" aria-hidden="true"><i style="width:${Math.min(100,Math.max(0,parseFloat(v)||0))}%"></i></div>
         ${r._barSub?`<small style="color:var(--muted)">${esc(r._barSub)}</small>`:""}</td>`;
       return `<td>${esc(v)}</td>`;}).join("")}
-      <td style="white-space:nowrap"><button class="row-act" title="Editar registro" aria-label="Editar registro" onclick="editRecord(${i})">✎</button>
-      <button class="row-act" title="Excluir registro" aria-label="Excluir registro" onclick="delRecord(${i})">···</button></td></tr>`;
+      <td style="white-space:nowrap"><button class="row-act" title="Editar registro" aria-label="Editar ${esc(r[CFG.columns[0].key] ?? "registro")}" onclick="editRecord(${i})">✎</button>
+      <button class="row-act" title="Excluir registro" aria-label="Excluir ${esc(r[CFG.columns[0].key] ?? "registro")}" onclick="delRecord(${i})">···</button></td></tr>`;
   }).join("");
 }
 function renderStats(){
@@ -67,14 +67,19 @@ function nextPage(){ page++; renderAll(); }
 function delRecord(i){ const name = records[i][CFG.columns[0].key];
   if(!confirm("Excluir \"" + name + "\"?")) return;
   records.splice(i,1); save(); renderAll(); toast("Registro excluído: " + name); }
+let lastFocus = null;
 function openModal(){ editIndex = -1; $("#addForm").reset();
   $("#modalTitle").textContent = CFG.addLabel || "Adicionar";
+  lastFocus = document.activeElement;
   $("#modalBg").classList.add("on"); $("#f0").focus(); }
 function editRecord(i){ editIndex = i;
   CFG.columns.forEach((c,ci)=>{ $("#f"+ci).value = records[i][c.key] ?? ""; });
   $("#modalTitle").textContent = "Editar " + CFG.entity;
+  lastFocus = document.activeElement;
   $("#modalBg").classList.add("on"); $("#f0").focus(); }
-function closeModal(){ $("#modalBg").classList.remove("on"); $("#addForm").reset(); editIndex = -1; }
+function closeModal(){ const bg = $("#modalBg"); if(!bg.classList.contains("on")) return;
+  bg.classList.remove("on"); $("#addForm").reset(); editIndex = -1;
+  if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; }
 function validate(rec){
   const mainKey = CFG.columns[0].key;
   if(!rec[mainKey]) return "Preencha o primeiro campo (" + CFG.columns[0].label + ").";
@@ -168,13 +173,16 @@ function moduleExtraHTML(label){
     + '<p class="sub">Total de registros: <b>'+records.length+'</b></p><p>'+counts+'</p>'
     + '<div style="margin-top:11px"><button class="btn" onclick="exportCSV()">Exportar relatório CSV</button></div></div>';
   return ""; }
-function go(view, btn, label){
+function go(view, btn){
+  const label = btn ? btn.textContent.trim() : "";
   $$(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
-  $$(".nav-btn").forEach(b=>b.classList.toggle("active", b===btn));
+  $$(".nav-btn").forEach(b=>{ b.classList.toggle("active", b===btn);
+    if(b===btn) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if(label && view!=="dashboard"){ $("#moduleTitle").textContent=label;
     $("#moduleSub").textContent = CFG.name + " · módulo " + label;
     const ex = $("#moduleExtra"); if(ex) ex.innerHTML = moduleExtraHTML(label); }
-  window.scrollTo({top:0,behavior:"smooth"}); }
+  const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:0,behavior: suave ? "smooth" : "auto"}); }
 document.addEventListener("DOMContentLoaded", ()=>{
   const sc = statusCol(), sel = $("#statusFilter");
   if(sel && sc && sc.options){ sel.innerHTML = '<option value="">Todos: ' + esc(sc.label) + "</option>" +
@@ -185,10 +193,21 @@ document.addEventListener("DOMContentLoaded", ()=>{
   $("#globalSearch")?.addEventListener("input", ()=>{ page = 1; renderAll(); });
   $("#addForm")?.addEventListener("submit", submitAdd);
   $("#modalBg")?.addEventListener("click", e=>{ if(e.target.id==="modalBg") closeModal(); });
-  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape") closeModal();
+    // Foco preso no modal aberto (Tab circula entre os campos/botões dele)
+    if(e.key==="Tab" && $("#modalBg").classList.contains("on")){
+      const els = $$("#modalBg button, #modalBg input, #modalBg select, #modalBg textarea")
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      if(!els.length) return;
+      const first = els[0], last = els[els.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } } });
   $$("th[data-k]").forEach(th=>th.addEventListener("click", ()=>{
     const k = th.dataset.k;
     sortDir = (sortKey === k) ? -sortDir : 1; sortKey = k;
+    $$("th[data-k]").forEach(t=>t.setAttribute("aria-sort",
+      t.dataset.k===k ? (sortDir>0 ? "ascending" : "descending") : "none"));
     records.sort((a,b)=>sortDir*String(a[k]??"").localeCompare(String(b[k]??""),"pt-BR",{numeric:true}));
     save(); renderAll();
     toast("Ordenado por " + th.textContent.trim() + (sortDir>0 ? " (crescente)" : " (decrescente)")); }));

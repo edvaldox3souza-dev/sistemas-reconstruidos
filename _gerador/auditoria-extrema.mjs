@@ -37,6 +37,35 @@ for (const slug of slugs) {
   check('inputs com rótulo/placeholder', a11y.inputsSemLabel === 0);
   check('botões com texto ou aria-label', a11y.botoesSemTexto <= 2);
 
+  // acessibilidade profunda + identificadores íntegros (ciclo 23/12/2026 3h:
+  // tradutor já corrompeu id do filtro, data-k, chave de coluna e path SVG)
+  const a11y2 = await page.evaluate(() => ({
+    skip: !!document.querySelector('a.skip[href="#conteudo"]'),
+    ariaCurrent: document.querySelectorAll('.nav-btn[aria-current="page"]').length,
+    toastLive: document.querySelector('#toast')?.getAttribute('aria-live') === 'polite',
+    modalRotulado: document.querySelector('.modal')?.getAttribute('aria-labelledby') === 'modalTitle',
+    camposRotulados: [...document.querySelectorAll('#addForm input, #addForm select')]
+      .every(i => i.id && document.querySelector('label[for="' + i.id + '"]')),
+    thTeclado: [...document.querySelectorAll('th[data-k]')]
+      .every(th => th.querySelector('button.th-btn') && th.hasAttribute('aria-sort')),
+    filtroVivo: (() => { const sel = document.querySelector('#statusFilter');
+      return !!sel && sel.options.length > 1; })(),
+    colunasComDados: CFG.columns.every(c =>
+      records.some(r => String(r[c.key] ?? '').trim() !== '')),
+    svgIntegro: ![...document.querySelectorAll('path[d]')]
+      .some(pth => /^M\d+\.\d+ L/.test(pth.getAttribute('d')) ||
+                   /\d,\dh/.test(pth.getAttribute('d'))),
+  }));
+  check('link pular para o conteúdo', a11y2.skip);
+  check('módulo atual anunciado (aria-current)', a11y2.ariaCurrent === 1);
+  check('toast anunciado (aria-live)', a11y2.toastLive);
+  check('modal rotulado (aria-labelledby)', a11y2.modalRotulado);
+  check('campos do modal com label associado', a11y2.camposRotulados);
+  check('ordenação por teclado (botão + aria-sort)', a11y2.thTeclado);
+  check('filtro por status presente e populado', a11y2.filtroVivo);
+  check('nenhuma coluna vazia por chave corrompida', a11y2.colunasComDados);
+  check('paths SVG íntegros (sem tradução em código)', a11y2.svgIntegro);
+
   // cada módulo: abre, título muda, tabela renderiza, sem erro
   const navCount = await page.$$eval('.nav-btn', b => b.length);
   let modulosOk = true, titulos = new Set();

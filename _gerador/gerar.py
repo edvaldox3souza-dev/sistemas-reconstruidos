@@ -4,7 +4,7 @@ Cada sistema é independente: pasta própria, CSS/JS próprios, dados transcrito
 Sem dependências externas (funciona offline, abrindo index.html)."""
 import json, os, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from traducao import traduzir, traduzir_obj
+from traducao import traduzir, traduzir_obj, traduzir_html
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "sistemas-reconstruidos")
 ROOT = os.path.abspath(ROOT)
@@ -238,6 +238,19 @@ nav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kpis{grid-templat
 .grid2{grid-template-columns:1fr}.file-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){body{padding:12px;overflow-x:hidden}.app>*{min-width:0}main{min-width:0}.glass,.panel{min-width:0}.topbar{flex-wrap:wrap}.search{flex:1 1 160px;min-width:0}.panel-head{flex-wrap:wrap}svg{max-width:100%}.kpis{grid-template-columns:1fr}.file-grid{grid-template-columns:1fr}
 .rm-head,.rm-row{grid-template-columns:110px 1fr 84px}table{font-size:12.5px}}
+
+/* Acessibilidade WCAG (ciclo noturno 23/12/2026 3h) */
+.skip{position:absolute;left:14px;top:-60px;z-index:99;background:#0f172a;color:#fff;
+padding:11px 18px;border-radius:12px;font-weight:700;text-decoration:none;transition:top .18s}
+.skip:focus{top:14px}
+.search:focus-within{outline:2.5px solid var(--accent);outline-offset:2px}
+.th-btn{background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;
+text-transform:inherit;cursor:pointer;padding:2px 0;text-align:left}
+.row-act{min-width:34px;min-height:34px;border-radius:9px}
+.row-act:hover{background:rgba(127,150,255,.16)}
+.logout{min-height:34px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+.nav-btn:hover{transform:none}}
 """
 
 JS = r"""
@@ -278,11 +291,11 @@ function renderTable(tbodySel, rows){
       if(ci===0) return `<td><div class="cell-main"><div class="avatar">${esc(initials(v))}</div>
         <div><b>${esc(v)}</b>${r._sub?`<small>${esc(r._sub)}</small>`:""}</div></div></td>`;
       if(c.pill) return `<td><span class="pill ${pillClass(v)}">${esc(v)}</span></td>`;
-      if(c.bar) return `<td><b>${esc(v)}</b><div class="bar"><i style="width:${Math.min(100,Math.max(0,parseFloat(v)||0))}%"></i></div>
+      if(c.bar) return `<td><b>${esc(v)}</b><div class="bar" aria-hidden="true"><i style="width:${Math.min(100,Math.max(0,parseFloat(v)||0))}%"></i></div>
         ${r._barSub?`<small style="color:var(--muted)">${esc(r._barSub)}</small>`:""}</td>`;
       return `<td>${esc(v)}</td>`;}).join("")}
-      <td style="white-space:nowrap"><button class="row-act" title="Editar registro" aria-label="Editar registro" onclick="editRecord(${i})">✎</button>
-      <button class="row-act" title="Excluir registro" aria-label="Excluir registro" onclick="delRecord(${i})">···</button></td></tr>`;
+      <td style="white-space:nowrap"><button class="row-act" title="Editar registro" aria-label="Editar ${esc(r[CFG.columns[0].key] ?? "registro")}" onclick="editRecord(${i})">✎</button>
+      <button class="row-act" title="Excluir registro" aria-label="Excluir ${esc(r[CFG.columns[0].key] ?? "registro")}" onclick="delRecord(${i})">···</button></td></tr>`;
   }).join("");
 }
 function renderStats(){
@@ -309,14 +322,19 @@ function nextPage(){ page++; renderAll(); }
 function delRecord(i){ const name = records[i][CFG.columns[0].key];
   if(!confirm("Excluir \"" + name + "\"?")) return;
   records.splice(i,1); save(); renderAll(); toast("Registro excluído: " + name); }
+let lastFocus = null;
 function openModal(){ editIndex = -1; $("#addForm").reset();
   $("#modalTitle").textContent = CFG.addLabel || "Adicionar";
+  lastFocus = document.activeElement;
   $("#modalBg").classList.add("on"); $("#f0").focus(); }
 function editRecord(i){ editIndex = i;
   CFG.columns.forEach((c,ci)=>{ $("#f"+ci).value = records[i][c.key] ?? ""; });
   $("#modalTitle").textContent = "Editar " + CFG.entity;
+  lastFocus = document.activeElement;
   $("#modalBg").classList.add("on"); $("#f0").focus(); }
-function closeModal(){ $("#modalBg").classList.remove("on"); $("#addForm").reset(); editIndex = -1; }
+function closeModal(){ const bg = $("#modalBg"); if(!bg.classList.contains("on")) return;
+  bg.classList.remove("on"); $("#addForm").reset(); editIndex = -1;
+  if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; }
 function validate(rec){
   const mainKey = CFG.columns[0].key;
   if(!rec[mainKey]) return "Preencha o primeiro campo (" + CFG.columns[0].label + ").";
@@ -410,13 +428,16 @@ function moduleExtraHTML(label){
     + '<p class="sub">Total de registros: <b>'+records.length+'</b></p><p>'+counts+'</p>'
     + '<div style="margin-top:11px"><button class="btn" onclick="exportCSV()">Exportar relatório CSV</button></div></div>';
   return ""; }
-function go(view, btn, label){
+function go(view, btn){
+  const label = btn ? btn.textContent.trim() : "";
   $$(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
-  $$(".nav-btn").forEach(b=>b.classList.toggle("active", b===btn));
+  $$(".nav-btn").forEach(b=>{ b.classList.toggle("active", b===btn);
+    if(b===btn) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   if(label && view!=="dashboard"){ $("#moduleTitle").textContent=label;
     $("#moduleSub").textContent = CFG.name + " · módulo " + label;
     const ex = $("#moduleExtra"); if(ex) ex.innerHTML = moduleExtraHTML(label); }
-  window.scrollTo({top:0,behavior:"smooth"}); }
+  const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:0,behavior: suave ? "smooth" : "auto"}); }
 document.addEventListener("DOMContentLoaded", ()=>{
   const sc = statusCol(), sel = $("#statusFilter");
   if(sel && sc && sc.options){ sel.innerHTML = '<option value="">Todos: ' + esc(sc.label) + "</option>" +
@@ -427,10 +448,21 @@ document.addEventListener("DOMContentLoaded", ()=>{
   $("#globalSearch")?.addEventListener("input", ()=>{ page = 1; renderAll(); });
   $("#addForm")?.addEventListener("submit", submitAdd);
   $("#modalBg")?.addEventListener("click", e=>{ if(e.target.id==="modalBg") closeModal(); });
-  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape") closeModal();
+    // Foco preso no modal aberto (Tab circula entre os campos/botões dele)
+    if(e.key==="Tab" && $("#modalBg").classList.contains("on")){
+      const els = $$("#modalBg button, #modalBg input, #modalBg select, #modalBg textarea")
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      if(!els.length) return;
+      const first = els[0], last = els[els.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } } });
   $$("th[data-k]").forEach(th=>th.addEventListener("click", ()=>{
     const k = th.dataset.k;
     sortDir = (sortKey === k) ? -sortDir : 1; sortKey = k;
+    $$("th[data-k]").forEach(t=>t.setAttribute("aria-sort",
+      t.dataset.k===k ? (sortDir>0 ? "ascending" : "descending") : "none"));
     records.sort((a,b)=>sortDir*String(a[k]??"").localeCompare(String(b[k]??""),"pt-BR",{numeric:true}));
     save(); renderAll();
     toast("Ordenado por " + th.textContent.trim() + (sortDir>0 ? " (crescente)" : " (decrescente)")); }));
@@ -507,7 +539,7 @@ def line_chart(points, labels, color="#38bdf8", color2=None, points2=None, h=190
                           for (x, y), v in zip(c2, points2)))
     labs = "".join(f'<text class="axis" x="{pad+i*(w-2*pad)/max(1,len(labels)-1):.0f}" y="{h-8}" '
                    f'text-anchor="middle">{esc(l)}</text>' for i, l in enumerate(labels))
-    return (f'<svg class="chart" viewBox="0 0 {w} {h}" role="img">{grid}'
+    return (f'<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="Gráfico de linha">{grid}'
             f'<path d="{area}" fill="{color}" opacity=".16"/>'
             f'<path d="{p1}" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round"/>'
             f'{second}{dots}{labs}</svg>')
@@ -525,7 +557,7 @@ def donut(parts, center_top, center_sub):
         off += ln
     legend = "".join(f'<div><i class="sw" style="background:{c}"></i>{esc(l)}<span>{esc(n)}</span></div>'
                      for l, p, c, n in parts)
-    return (f'<div class="donut-wrap"><svg width="190" height="190" viewBox="0 0 190 190" role="img">{segs}'
+    return (f'<div class="donut-wrap"><svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Gráfico de distribuição">{segs}'
             f'<text x="95" y="92" text-anchor="middle" font-size="21" font-weight="800" fill="currentColor">{esc(center_top)}</text>'
             f'<text x="95" y="112" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">{esc(center_sub)}</text></svg>'
             f'<div class="legend" style="flex:1;min-width:170px">{legend}</div></div>')
@@ -612,7 +644,8 @@ def build_html(s):
     menu_html = ""
     for m in s["menu"]:
         active = " active" if m["view"] == "dashboard" else ""
-        menu_html += (f'<button class="nav-btn{active}" onclick="go(\'{m["view"]}\',this,\'{m["label"]}\')">'
+        atual = ' aria-current="page"' if m["view"] == "dashboard" else ""
+        menu_html += (f'<button class="nav-btn{active}"{atual} onclick="go(\'{m["view"]}\',this)">'
                       f'{icon(m["icon"])}{esc(m["label"])}</button>')
     kpis = ""
     for k in s["kpis"]:
@@ -621,14 +654,14 @@ def build_html(s):
                  f'{esc(k["label"])}{pill}</div><div class="k-val">{esc(k["value"])}</div>'
                  f'<div class="k-sub">{k["sub"]}</div></section>')
     cols = s["columns"]
-    ths = "".join(f'<th data-k="{c["key"]}">{esc(c["label"])}</th>' for c in cols) + "<th>Action</th>"
+    ths = "".join(f'<th data-k="{c["key"]}" aria-sort="none"><button type="button" class="th-btn">{esc(c["label"])}</button></th>' for c in cols) + "<th>Action</th>"
     fields = ""
     for i, c in enumerate(cols):
         if c.get("options"):
             opts = "".join(f'<option>{esc(o)}</option>' for o in c["options"])
-            fields += f'<div class="field"><label>{esc(c["label"])}</label><select id="f{i}">{opts}</select></div>'
+            fields += f'<div class="field"><label for="f{i}">{esc(c["label"])}</label><select id="f{i}">{opts}</select></div>'
         else:
-            fields += (f'<div class="field"><label>{esc(c["label"])}</label>'
+            fields += (f'<div class="field"><label for="f{i}">{esc(c["label"])}</label>'
                        f'<input id="f{i}" placeholder="{esc(c.get("ph",""))}"></div>')
     cfg = {"slug": s["slug"], "name": s["name"], "entity": s["entity"],
            "addLabel": s.get("addLabel","Adicionar"), "columns": cols, "records": s["records"], "previewRows": s.get("preview", 6),
@@ -639,6 +672,15 @@ def build_html(s):
            .replace("__LINE__", t["line"]).replace("__BG__", t["bg"])
            .replace("__GLOW1__", t["glow1"]).replace("__GLOW2__", t["glow2"])
            .replace("__MODALBG__", t["modal"]).replace("__KPICOLS__", str(len(s["kpis"]))))
+    # Pills e setas: cor de texto legível no tema (antes fixa, ilegível no escuro)
+    if s["theme"].startswith("dark"):
+        css += ("\n.pill.green{color:#4ade80}.pill.amber{color:#fbbf24}.pill.red{color:#f87171}"
+                ".pill.blue{color:#60a5fa}.pill.teal{color:#2dd4bf}"
+                ".up{color:#4ade80}.down{color:#fb923c}.warn-t{color:#fbbf24}\n")
+    else:
+        css += ("\n.pill.green{color:#15803d}.pill.amber{color:#92400e}.pill.red{color:#b91c1c}"
+                ".pill.blue{color:#1d4ed8}.pill.teal{color:#0f766e}"
+                ".up{color:#15803d}.down{color:#c2410c}.warn-t{color:#b45309}\n")
     js = JS.replace("__CFG__", json.dumps(traduzir_obj(cfg), ensure_ascii=False))
     search_ph = s.get("search", "Search…")
     add_btn = f'<button class="btn" onclick="openModal()">+ {esc(s["addLabel"])}</button>' if s.get("addLabel") else ""
@@ -655,6 +697,7 @@ def build_html(s):
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="app">
   <aside class="glass sidebar">
     <div class="brand"><div class="logo">{icon(s['logo'])}</div>
@@ -662,17 +705,17 @@ def build_html(s):
     <div class="profile"><div class="avatar">S</div>
       <div><b>Spencer</b><small>Admin · Online<span class="dot"></span></small></div></div>
     <div class="menu-label">MENU</div>
-    <nav>{menu_html}</nav>
+    <nav aria-label="Menu principal">{menu_html}</nav>
     <div class="side-foot">{s['sideFoot']}</div>
     <button class="logout" onclick="toast('Sessão mantida — reconstrução local, sem servidor de login.')">{icon('logout')} Log out</button>
   </aside>
-  <main>
+  <main id="conteudo" tabindex="-1">
     <header class="glass topbar">
       <div class="titles"><h2>{esc(s['title'])}</h2><p>{esc(s['subtitle'])}</p></div>
       {add_btn}
-      <label class="search">{icon('search')}<input id="globalSearch" placeholder="{esc(search_ph)}"></label>
-      <button class="icon-btn" title="Notifications" onclick="toast('{esc(s['notifText'])}')">{icon('bell')}{notif}</button>
-      <button class="icon-btn" title="Settings" onclick="toast('Configurações: dados salvos localmente neste navegador.')">{icon('gear')}</button>
+      <label class="search">{icon('search')}<input id="globalSearch" placeholder="{esc(search_ph)}" aria-label="{esc(search_ph)}"></label>
+      <button class="icon-btn" title="Notifications" aria-label="Notifications" onclick="toast('{esc(s['notifText'])}')">{icon('bell')}{notif}</button>
+      <button class="icon-btn" title="Settings" aria-label="Settings" onclick="toast('Configurações: dados salvos localmente neste navegador.')">{icon('gear')}</button>
       <div class="user-chip"><div class="avatar">S</div><div><b>Spencer</b><small>Admin · Online</small></div></div>
     </header>
 
@@ -700,7 +743,7 @@ def build_html(s):
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <span class="pill blue" id="recCount"></span>
             <select id="statusFilter" aria-label="Filtrar por status" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)"></select>
-            <label class="btn ghost" style="cursor:pointer">Importar CSV<input type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></label>
+            <button type="button" class="btn ghost" onclick="document.getElementById('importFile').click()">Importar CSV</button><input id="importFile" type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)">
             <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
             <button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>
             <button class="btn" onclick="openModal()">+ {esc(s['addLabel'] or 'Add')}</button>
@@ -720,13 +763,13 @@ def build_html(s):
   </main>
 </div>
 
-<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
+<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <h3 id="modalTitle">{esc(s['addLabel'] or 'Add')}</h3><p>{esc(s['name'])} — novo registro salvo localmente.</p>
   <form id="addForm">{fields}
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
     <button type="submit" class="btn">Save</button></div>
   </form></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>
@@ -1431,7 +1474,7 @@ def write_system(s):
     folder = os.path.join(ROOT, s["slug"])
     os.makedirs(folder, exist_ok=True)
     page, css, js = build_html(s)
-    page = traduzir(page)
+    page = traduzir_html(page)
     for name, content in [("index.html", page), ("styles.css", css), ("app.js", js)]:
         with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
             f.write(content)

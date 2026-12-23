@@ -226,7 +226,24 @@ def _localizar_numeros(texto):
     texto = re.sub(r"(?<![\w.])(\d)\.(\d)(\s\()", r"\1,\2\3", texto)
     return texto
 
+_EXATO_CACHE = {}
+def _exato():
+    # Mapa de frases inteiras (sem os invólucros >…< / "…" usados para
+    # casar só texto visível): "Recent" -> "Recentes", "Jan" -> "jan.".
+    if _EXATO_CACHE.get("n") != len(TRADUCOES):
+        _EXATO_CACHE.clear()
+        _EXATO_CACHE["n"] = len(TRADUCOES)
+        _EXATO_CACHE["map"] = {en.strip('><"'): pt.strip('><"') for en, pt in TRADUCOES}
+    return _EXATO_CACHE["map"]
+
 def traduzir(texto):
+    # Texto inteiro igual a uma entrada: traduz direto (nó de texto HTML,
+    # valor de atributo de texto ou valor do CFG).
+    nucleo = texto.strip()
+    if nucleo and nucleo in _exato():
+        ini = texto[:len(texto) - len(texto.lstrip())]
+        fim = texto[len(texto.rstrip()):]
+        return ini + _localizar_numeros(_exato()[nucleo]) + fim
     for en, pt in sorted(TRADUCOES, key=lambda x: -len(x[0])):
         if en and en[-1].isalpha():
             # Não retraduzir dentro de palavra maior já traduzida
@@ -236,13 +253,43 @@ def traduzir(texto):
             texto = texto.replace(en, pt)
     return _localizar_numeros(texto)
 
+# Chaves do CFG que são identificadores de código, nunca texto visível:
+# traduzir "key": "due" para "a vencer" esvaziava a coluna inteira
+# (o registro guarda "due"), e "view"/"slug" quebrariam a navegação.
+_CHAVES_CODIGO = {"key", "slug", "view"}
+
 def traduzir_obj(obj):
     if isinstance(obj, str):
-        exato = {en.strip('><"'): pt.strip('><"') for en, pt in TRADUCOES}
-        return exato.get(obj, traduzir(obj))
+        return _exato().get(obj, traduzir(obj))
     if isinstance(obj, list): return [traduzir_obj(x) for x in obj]
-    if isinstance(obj, dict): return {k: traduzir_obj(v) for k, v in obj.items()}
+    if isinstance(obj, dict):
+        return {k: (v if k in _CHAVES_CODIGO else traduzir_obj(v)) for k, v in obj.items()}
     return obj
+
+# Atributos cujo valor é texto para a pessoa (e para leitor de tela).
+_ATTRS_TEXTO = ("placeholder", "title", "aria-label", "alt", "content")
+_TAG_RE = re.compile(r"""<(?:[^>"']|"[^"]*"|'[^']*')+>""")
+_ATTR_RE = re.compile(r'\b(placeholder|title|aria-label|alt|content)="([^"]*)"')
+
+def traduzir_html(pagina):
+    """Traduz só o texto visível de uma página: nós de texto e atributos
+    de texto. Nunca toca código dentro das tags (id, class, onclick,
+    data-k, style, path d= do SVG...). Antes, traduzir a página inteira
+    como texto puro corrompia identificadores: id="statusFilter" virava
+    "statusFiltrar" (filtro morto nos 18), data-k e paths de gráfico
+    (M34,136 -> M34.136; 17.3h -> 17,3h) idem. Ciclo 23/12/2026 3h."""
+    partes = _TAG_RE.split(pagina)
+    tags = _TAG_RE.findall(pagina)
+    saida = []
+    for i, texto in enumerate(partes):
+        saida.append(traduzir(texto) if texto.strip() else texto)
+        if i < len(tags):
+            tag = tags[i]
+            if not tag.startswith("<!"):
+                tag = _ATTR_RE.sub(
+                    lambda m: m.group(1) + '="' + traduzir(m.group(2)) + '"', tag)
+            saida.append(tag)
+    return "".join(saida)
 
 TRADUCOES += [
  ("Event Management Platform","Plataforma de Gestão de Eventos"),
@@ -417,3 +464,6 @@ TRADUCOES += [
  (" on 8 de out.", " em 8 de out."),
  ("A-01 to A-08", "A-01 a A-08"), ("B-01 to B-08", "B-01 a B-08"),
 ]
+
+# Ciclo noturno 23/12/2026 3h — resíduo achado na varredura de menus
+TRADUCOES += [("Depreciation", "Depreciação")]

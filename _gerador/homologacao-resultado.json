@@ -1,146 +1,146 @@
 [
   {
     "sistema": "sistema-001-employee-management",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 156
+    "ms": 155
   },
   {
     "sistema": "sistema-002-product-management-studio",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 66
+  },
+  {
+    "sistema": "sistema-003-finance-suite",
+    "testes": 21,
+    "aprovados": 21,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 65
+  },
+  {
+    "sistema": "sistema-004-vendor-management-portal",
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
     "ms": 74
   },
   {
-    "sistema": "sistema-003-finance-suite",
-    "testes": 20,
-    "aprovados": 20,
-    "reprovados": [],
-    "modulos": 8,
-    "ms": 73
-  },
-  {
-    "sistema": "sistema-004-vendor-management-portal",
-    "testes": 20,
-    "aprovados": 20,
-    "reprovados": [],
-    "modulos": 8,
-    "ms": 57
-  },
-  {
     "sistema": "sistema-005-campaign-management-suite",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 51
+    "ms": 90
   },
   {
     "sistema": "sistema-006-fleet-management-system",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 83
+    "ms": 40
   },
   {
     "sistema": "sistema-007-document-management-hub",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 43
+  },
+  {
+    "sistema": "sistema-008-risk-management-center",
+    "testes": 21,
+    "aprovados": 21,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 111
+  },
+  {
+    "sistema": "sistema-009-warehouse-management-control",
+    "testes": 21,
+    "aprovados": 21,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 88
+  },
+  {
+    "sistema": "sistema-010-learning-management-system",
+    "testes": 21,
+    "aprovados": 21,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 37
+  },
+  {
+    "sistema": "sistema-011-event-management-platform",
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
     "ms": 110
   },
   {
-    "sistema": "sistema-008-risk-management-center",
-    "testes": 20,
-    "aprovados": 20,
-    "reprovados": [],
-    "modulos": 8,
-    "ms": 91
-  },
-  {
-    "sistema": "sistema-009-warehouse-management-control",
-    "testes": 20,
-    "aprovados": 20,
-    "reprovados": [],
-    "modulos": 8,
-    "ms": 55
-  },
-  {
-    "sistema": "sistema-010-learning-management-system",
-    "testes": 20,
-    "aprovados": 20,
-    "reprovados": [],
-    "modulos": 8,
-    "ms": 91
-  },
-  {
-    "sistema": "sistema-011-event-management-platform",
-    "testes": 20,
-    "aprovados": 20,
-    "reprovados": [],
-    "modulos": 8,
-    "ms": 38
-  },
-  {
     "sistema": "sistema-012-order-management-system",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 48
+    "ms": 80
   },
   {
     "sistema": "sistema-013-task-management-system",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 54
+    "ms": 87
   },
   {
     "sistema": "sistema-014-asset-management-dashboard",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 93
+    "ms": 108
   },
   {
     "sistema": "sistema-015-project-management-hub",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 98
+    "ms": 121
   },
   {
     "sistema": "sistema-016-client-management-suite",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 91
+    "ms": 81
   },
   {
     "sistema": "sistema-017-content-management-system",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 94
+    "ms": 84
   },
   {
     "sistema": "sistema-018-inventory-management-pro",
-    "testes": 20,
-    "aprovados": 20,
+    "testes": 21,
+    "aprovados": 21,
     "reprovados": [],
     "modulos": 8,
-    "ms": 112
+    "ms": 39
   }
 ]

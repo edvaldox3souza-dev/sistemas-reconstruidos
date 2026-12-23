@@ -7,7 +7,7 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Visão Geral, Ativos, Categorias, Manutenção, Depreciation, Locais, Usuários, Configurações.
+- Menu lateral navegável: Visão Geral, Ativos, Categorias, Manutenção, Depreciação, Locais, Usuários, Configurações.
 - Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
 - Cadastro de novo registro (botão "+ Adicionar Ativo") com validação: campo principal obrigatório, duplicado rejeitado, e-mail e percentuais validados.
