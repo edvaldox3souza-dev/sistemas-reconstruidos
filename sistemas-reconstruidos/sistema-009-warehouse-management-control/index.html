@@ -40,6 +40,7 @@
           </div></div>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Item / Palete</th><th data-k="cat">Categoria</th><th data-k="level">Nível de Estoque</th><th data-k="unidades">Unidades</th><th data-k="status">Status</th><th>Ação</th></tr></thead>
         <tbody id="mainRows"></tbody></table></div>
+        <p class="sub">✎ edita · ··· exclui · clique num cabeçalho para ordenar. Filtro, importação e paginação completos ficam nos módulos do menu.</p>
       </section>
       
     </div>
@@ -50,19 +51,28 @@
           <p class="sub" id="moduleSub"></p></div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <span class="pill blue" id="recCount"></span>
+            <select id="statusFiltrar" aria-label="Filtrar por status" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)"></select>
+            <label class="btn ghost" style="cursor:pointer">Importar CSV<input type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></label>
             <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>
             <button class="btn" onclick="openModal()">+ Adicionar Item</button>
           </div></div>
-        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <p class="sub" id="moduleStats"></p>
+        <p class="sub">Busca no topo e filtro acima filtram esta lista. Clique num cabeçalho para ordenar (clique de novo inverte). ✎ edita, ··· exclui. Alterações ficam salvas neste navegador e valem para todos os módulos.</p>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Item / Palete</th><th data-k="cat">Categoria</th><th data-k="level">Nível de Estoque</th><th data-k="unidades">Unidades</th><th data-k="status">Status</th><th>Ação</th></tr></thead>
         <tbody id="moduleRows"></tbody></table></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:13px">
+          <button class="btn ghost" id="pagePrev" onclick="prevPage()">← Anterior</button>
+          <span class="sub" id="pageInfo"></span>
+          <button class="btn ghost" id="pageNext" onclick="nextPage()">Próxima →</button>
+        </div>
       </section>
     </div>
   </main>
 </div>
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
-  <h3>Adicionar Item</h3><p>Controle de Gestão de Armazém — novo registro salvo localmente.</p>
+  <h3 id="modalTitle">Adicionar Item</h3><p>Controle de Gestão de Armazém — novo registro salvo localmente.</p>
   <form id="addForm"><div class="field"><label>Item / Palete</label><input id="f0" placeholder="Pallet A-12"></div><div class="field"><label>Categoria</label><select id="f1"><option>Eletrônicos</option><option>Vestuário</option><option>Perecíveis</option><option>Matérias-Primas</option><option>Outro</option></select></div><div class="field"><label>Nível de Estoque</label><input id="f2" placeholder="85%"></div><div class="field"><label>Unidades</label><input id="f3" placeholder="1,240 unidades"></div><div class="field"><label>Status</label><select id="f4"><option>Em Estoque</option><option>Estoque Baixo</option><option>Pronto para Saída</option></select></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
