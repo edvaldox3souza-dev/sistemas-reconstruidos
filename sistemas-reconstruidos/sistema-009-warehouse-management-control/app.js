@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-009-warehouse-management-control", "name": "Warehouse Management Control", "entity": "Item", "columns": [{"key": "name", "label": "Item / Pallet", "ph": "Pallet A-12"}, {"key": "cat", "label": "Category", "options": ["Electronics", "Apparel", "Perishables", "Raw Materials", "Other"]}, {"key": "level", "label": "Stock Level", "bar": true, "ph": "85%"}, {"key": "units", "label": "Units", "ph": "1,240 units"}, {"key": "status", "label": "Status", "pill": true, "options": ["In Stock", "Low Stock", "Outbound Ready"]}], "records": [{"name": "Pallet A-12", "_sub": "Electronics", "cat": "Electronics", "level": "85%", "units": "1,240 units", "status": "In Stock"}, {"name": "Pallet B-07", "_sub": "Apparel", "cat": "Apparel", "level": "62%", "units": "890 units", "status": "In Stock"}, {"name": "Pallet C-03", "_sub": "Perishables · Low", "cat": "Perishables", "level": "22%", "units": "1,20 units", "status": "Low Stock"}, {"name": "Pallet D-11", "_sub": "Raw Materials", "cat": "Raw Materials", "level": "71%", "units": "532 units", "status": "In Stock"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Dashboard"}, {"view": "module", "label": "Inventory"}, {"view": "module", "label": "Inbound"}, {"view": "module", "label": "Outbound"}, {"view": "module", "label": "Locations"}, {"view": "module", "label": "Picking"}, {"view": "module", "label": "Analytics"}, {"view": "module", "label": "Settings"}]};
+const CFG = {"slug": "sistema-009-warehouse-management-control", "name": "Controle de Gestão de Armazém", "entity": "Item", "columns": [{"key": "name", "label": "Item / Palete", "ph": "Pallet A-12"}, {"key": "cat", "label": "Categoria", "options": ["Eletrônicos", "Vestuário", "Perecíveis", "Matérias-Primas", "Outro"]}, {"key": "level", "label": "Nível de Estoque", "bar": true, "ph": "85%"}, {"key": "unidades", "label": "Unidades", "ph": "1,240 unidades"}, {"key": "status", "label": "Status", "pill": true, "options": ["Em Estoque", "Estoque Baixo", "Pronto para Saída"]}], "records": [{"name": "Pallet A-12", "_sub": "Eletrônicos", "cat": "Eletrônicos", "level": "85%", "units": "1,240 unidades", "status": "Em Estoque"}, {"name": "Pallet B-07", "_sub": "Vestuário", "cat": "Vestuário", "level": "62%", "units": "890 unidades", "status": "Em Estoque"}, {"name": "Pallet C-03", "_sub": "Perecíveis · Baixo", "cat": "Perecíveis", "level": "22%", "units": "1,20 unidades", "status": "Estoque Baixo"}, {"name": "Pallet D-11", "_sub": "Matérias-Primas", "cat": "Matérias-Primas", "level": "71%", "units": "532 unidades", "status": "Em Estoque"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Estoque"}, {"view": "module", "label": "Entradas"}, {"view": "module", "label": "Saídas"}, {"view": "module", "label": "Locais"}, {"view": "module", "label": "Separação"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -12,10 +12,10 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 function pillClass(v){ v=String(v).toLowerCase();
-  if(/(active|ativo|paid|pago|completed|conclu|excellent|mitigated|on track|100%)/.test(v)) return "green";
-  if(/(leave|pending|pendente|review|scheduled|planned|high|alto)/.test(v)) return "amber";
-  if(/(expired|expirado|critical|crítico|overdue|atrasado|inactive|inativo)/.test(v)) return "red";
-  if(/(progress|andamento)/.test(v)) return "blue"; return "gray"; }
+  if(/(ativo|pago|conclu|excelente|mitigado|no prazo|em estoque|100%)/.test(v)) return "green";
+  if(/(licença|pendente|revisão|agendad|planejado|alto|crítico|estoque baixo)/.test(v)) return "amber";
+  if(/(expirado|atrasado|inativo)/.test(v)) return "red";
+  if(/(andamento|em rota)/.test(v)) return "blue"; return "gray"; }
 
 function renderTable(tbodySel, rows){
   const tb = $(tbodySel); if(!tb) return;
