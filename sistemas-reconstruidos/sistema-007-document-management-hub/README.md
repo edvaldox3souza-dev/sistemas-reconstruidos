@@ -1,4 +1,4 @@
-# Document Management Hub — Sistema 007 reconstruído
+# Central de Gestão de Documentos — Sistema 007 reconstruído
 
 Reconstrução fiel da foto 7 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -7,10 +7,10 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Dashboard, Documents, Folders, Shared, Recent, Trash, Workflows, Settings.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Menu lateral navegável: Painel, Documentos, Pastas, Compartilhados, Recent, Lixeira, Fluxos de Trabalho, Configurações.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ Upload") com validação do campo principal.
+- Cadastro de novo registro (botão "+ Enviar") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
 - Exportação CSV dos registros.
 - Persistência local no navegador (localStorage, chave `recon-sistema-007-document-management-hub`).
