@@ -1,4 +1,4 @@
-# Risk Management Center — Sistema 008 reconstruído
+# Centro de Gestão de Riscos — Sistema 008 reconstruído
 
 Reconstrução fiel da foto 8 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -7,10 +7,10 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Dashboard, Risks, Incidents, Assessments, Controls, Analytics, Reports, Settings.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Menu lateral navegável: Painel, Riscos, Incidentes, Avaliações de Risco, Controles, Análises, Relatórios, Configurações.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ Add Risk") com validação do campo principal.
+- Cadastro de novo registro (botão "+ Adicionar Risco") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
 - Exportação CSV dos registros.
 - Persistência local no navegador (localStorage, chave `recon-sistema-008-risk-management-center`).

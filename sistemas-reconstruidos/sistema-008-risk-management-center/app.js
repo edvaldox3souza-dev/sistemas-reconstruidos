@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-008-risk-management-center", "name": "Risk Management Center", "entity": "Risco", "columns": [{"key": "name", "label": "Risk", "ph": "Risk description"}, {"key": "level", "label": "Level", "pill": true, "options": ["Critical", "High", "Mitigated", "Medium", "Low"]}, {"key": "owner", "label": "Assigned to", "ph": "IT Security"}, {"key": "when", "label": "When", "ph": "Today, 09:42"}, {"key": "priority", "label": "Priority", "pill": true, "options": ["High", "Medium", "Low"]}], "records": [{"name": "Data breach risk - Cloud storage exposed", "_sub": "Today, 09:42", "level": "Critical", "owner": "IT Security", "when": "Today, 09:42", "priority": "High"}, {"name": "Vendor compliance lapsed - Contract #2847", "_sub": "Yesterday, 16:20", "level": "High", "owner": "Compliance", "when": "Yesterday, 16:20", "priority": "Medium"}, {"name": "Phishing attempt blocked - Email filter updated", "_sub": "Oct 14, 14:05 · Resolved", "level": "Mitigated", "owner": "IT Security", "when": "Oct 14, 14:05", "priority": "Low"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Dashboard"}, {"view": "module", "label": "Risks"}, {"view": "module", "label": "Incidents"}, {"view": "module", "label": "Assessments"}, {"view": "module", "label": "Controls"}, {"view": "module", "label": "Analytics"}, {"view": "module", "label": "Reports"}, {"view": "module", "label": "Settings"}]};
+const CFG = {"slug": "sistema-008-risk-management-center", "name": "Centro de Gestão de Riscos", "entity": "Risco", "columns": [{"key": "name", "label": "Risco", "ph": "Descrição do risco"}, {"key": "level", "label": "Nível", "pill": true, "options": ["Crítico", "Alto", "Mitigado", "Médio", "Baixo"]}, {"key": "owner", "label": "Responsável", "ph": "Segurança de TI"}, {"key": "when", "label": "Quando", "ph": "Hoje, 09:42"}, {"key": "priority", "label": "Prioridade", "pill": true, "options": ["Alto", "Médio", "Baixo"]}], "records": [{"name": "Risco de vazamento de dados - Armazenamento em nuvem exposto", "_sub": "Hoje, 09:42", "level": "Crítico", "owner": "Segurança de TI", "when": "Hoje, 09:42", "priority": "Alto"}, {"name": "Conformidade de fornecedor vencida - Contrato nº 2847", "_sub": "Ontem, 16:20", "level": "Alto", "owner": "Conformidade", "when": "Ontem, 16:20", "priority": "Médio"}, {"name": "Tentativa de phishing bloqueada - Filtro de e-mail atualizado", "_sub": "14 de out., 14:05 · Resolvido", "level": "Mitigado", "owner": "Segurança de TI", "when": "14 de out., 14:05", "priority": "Baixo"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Painel"}, {"view": "module", "label": "Riscos"}, {"view": "module", "label": "Incidentes"}, {"view": "module", "label": "Avaliações de Risco"}, {"view": "module", "label": "Controles"}, {"view": "module", "label": "Análises"}, {"view": "module", "label": "Relatórios"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -12,10 +12,10 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 function pillClass(v){ v=String(v).toLowerCase();
-  if(/(active|ativo|paid|pago|completed|conclu|excellent|mitigated|on track|100%)/.test(v)) return "green";
-  if(/(leave|pending|pendente|review|scheduled|planned|high|alto)/.test(v)) return "amber";
-  if(/(expired|expirado|critical|crítico|overdue|atrasado|inactive|inativo)/.test(v)) return "red";
-  if(/(progress|andamento)/.test(v)) return "blue"; return "gray"; }
+  if(/(ativo|pago|conclu|excelente|mitigado|no prazo|em estoque|100%)/.test(v)) return "green";
+  if(/(licença|pendente|revisão|agendad|planejado|alto|crítico|estoque baixo)/.test(v)) return "amber";
+  if(/(expirado|atrasado|inativo)/.test(v)) return "red";
+  if(/(andamento|em rota)/.test(v)) return "blue"; return "gray"; }
 
 function renderTable(tbodySel, rows){
   const tb = $(tbodySel); if(!tb) return;
