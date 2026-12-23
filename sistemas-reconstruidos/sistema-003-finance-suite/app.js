@@ -1,5 +1,5 @@
 
-const CFG = {"slug": "sistema-003-finance-suite", "name": "Finance Suite", "entity": "Transação", "columns": [{"key": "name", "label": "Transaction", "ph": "Invoice #…"}, {"key": "cat", "label": "Category", "options": ["Invoice", "Subscription", "Payroll", "Other"]}, {"key": "status", "label": "Status", "pill": true, "options": ["Paid", "Pending"]}, {"key": "amount", "label": "Amount", "ph": "-$3,240"}, {"key": "date", "label": "Date", "ph": "Oct 10"}], "records": [{"name": "Invoice #10284 · Acme Corp", "_sub": "Oct 10", "cat": "Invoice", "status": "Paid", "amount": "-$3,240", "date": "Oct 10"}, {"name": "Subscription · Cloud Hosting", "_sub": "Oct 09", "cat": "Subscription", "status": "Paid", "amount": "+$1,200", "date": "Oct 09"}, {"name": "Invoice #10276 · Design Studio", "_sub": "Oct 08", "cat": "Invoice", "status": "Pending", "amount": "-$5,500", "date": "Oct 08"}, {"name": "Payroll · Team Salaries", "_sub": "Oct 07", "cat": "Payroll", "status": "Paid", "amount": "-$22,000", "date": "Oct 07"}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Overview"}, {"view": "module", "label": "Revenue"}, {"view": "module", "label": "Expenses"}, {"view": "module", "label": "Invoices"}, {"view": "module", "label": "Transactions"}, {"view": "module", "label": "Budgets"}, {"view": "module", "label": "Reports"}, {"view": "module", "label": "Settings"}]};
+const CFG = {"slug": "sistema-003-finance-suite", "name": "Suíte Financeira", "entity": "Transação", "columns": [{"key": "name", "label": "Transação", "ph": "Fatura #…"}, {"key": "cat", "label": "Categoria", "options": ["Fatura", "Subscription", "Folha de Pagamento", "Outro"]}, {"key": "status", "label": "Status", "pill": true, "options": ["Patrás", "Pendente"]}, {"key": "amount", "label": "Valor", "ph": "-$3,240"}, {"key": "date", "label": "Data", "ph": "10 de out."}], "records": [{"name": "Fatura #10284 · Acme Corp", "_sub": "10 de out.", "cat": "Fatura", "status": "Patrás", "amount": "-$3,240", "date": "10 de out."}, {"name": "Assinatura · Hospedagem em Nuvem", "_sub": "9 de out.", "cat": "Subscription", "status": "Patrás", "amount": "+$1,200", "date": "9 de out."}, {"name": "Fatura #10276 · Estúdio de Design", "_sub": "8 de out.", "cat": "Fatura", "status": "Pendente", "amount": "-$5,500", "date": "8 de out."}, {"name": "Folha · Salários da Equipe", "_sub": "7 de out.", "cat": "Folha de Pagamento", "status": "Patrás", "amount": "-$22,000", "date": "7 de out."}], "previewRows": 6, "menu": [{"view": "dashboard", "label": "Visão Geral"}, {"view": "module", "label": "Receita"}, {"view": "module", "label": "Despesas"}, {"view": "module", "label": "Faturas"}, {"view": "module", "label": "Transações"}, {"view": "module", "label": "Orçamentos"}, {"view": "module", "label": "Relatórios"}, {"view": "module", "label": "Configurações"}]};
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
@@ -12,10 +12,10 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 function pillClass(v){ v=String(v).toLowerCase();
-  if(/(active|ativo|paid|pago|completed|conclu|excellent|mitigated|on track|100%)/.test(v)) return "green";
-  if(/(leave|pending|pendente|review|scheduled|planned|high|alto)/.test(v)) return "amber";
-  if(/(expired|expirado|critical|crítico|overdue|atrasado|inactive|inativo)/.test(v)) return "red";
-  if(/(progress|andamento)/.test(v)) return "blue"; return "gray"; }
+  if(/(ativo|pago|conclu|excelente|mitigado|no prazo|em estoque|100%)/.test(v)) return "green";
+  if(/(licença|pendente|revisão|agendad|planejado|alto|crítico|estoque baixo)/.test(v)) return "amber";
+  if(/(expirado|atrasado|inativo)/.test(v)) return "red";
+  if(/(andamento|em rota)/.test(v)) return "blue"; return "gray"; }
 
 function renderTable(tbodySel, rows){
   const tb = $(tbodySel); if(!tb) return;

@@ -1,4 +1,4 @@
-# Finance Suite — Sistema 003 reconstruído
+# Suíte Financeira — Sistema 003 reconstruído
 
 Reconstrução fiel da foto 3 (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -7,10 +7,10 @@ Abra `index.html` no navegador (funciona offline, sem instalar nada).
 Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
-- Menu lateral navegável: Overview, Revenue, Expenses, Invoices, Transactions, Budgets, Reports, Settings.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Menu lateral navegável: Visão Geral, Receita, Despesas, Faturas, Transações, Orçamentos, Relatórios, Configurações.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
-- Cadastro de novo registro (botão "+ New Transaction") com validação do campo principal.
+- Cadastro de novo registro (botão "+ Nova Transação") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
 - Exportação CSV dos registros.
 - Persistência local no navegador (localStorage, chave `recon-sistema-003-finance-suite`).
