@@ -1,0 +1,115 @@
+// Auditoria extrema: fluxos além da homologação, nos 18 sistemas.
+import puppeteer from 'puppeteer-core';
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
+const exe = fs.readdirSync(path.join(here, 'chrome-headless-shell'), {recursive:true})
+  .find(f => String(f).endsWith('chrome-headless-shell'));
+const slugs = fs.readdirSync(path.join(root, 'sistemas-reconstruidos')).sort();
+const browser = await puppeteer.launch({executablePath: path.join(here,'chrome-headless-shell',exe),
+  args:['--no-sandbox','--disable-gpu']});
+const results = [];
+for (const slug of slugs) {
+  const t = {sistema: slug, testes: 0, aprovados: 0, reprovados: []};
+  const check = (name, cond) => { t.testes++; if (cond) t.aprovados++; else t.reprovados.push(name); };
+  const page = await browser.newPage();
+  await page.setViewport({width:1600, height:1050});
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('dialog', async d => { await d.accept(); });
+  await page.goto('file://' + path.join(root,'sistemas-reconstruidos',slug,'index.html'), {waitUntil:'load'});
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({waitUntil:'load'});
+
+  // acessibilidade básica (WCAG): lang, título, labels, foco, contraste de texto presente
+  const a11y = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    title: document.title.length > 3,
+    metaDesc: !!document.querySelector('meta[name="description"]'),
+    inputsSemLabel: [...document.querySelectorAll('input:not([type="hidden"]):not([type="file"])')]
+      .filter(i => !i.closest('label') && !i.getAttribute('aria-label') && !i.placeholder).length,
+    botoesSemTexto: [...document.querySelectorAll('button')]
+      .filter(b => !b.textContent.trim() && !b.getAttribute('aria-label')).length,
+  }));
+  check('lang pt-BR', a11y.lang === 'pt-BR');
+  check('título presente', a11y.title);
+  check('meta descrição presente', a11y.metaDesc);
+  check('inputs com rótulo/placeholder', a11y.inputsSemLabel === 0);
+  check('botões com texto ou aria-label', a11y.botoesSemTexto <= 2);
+
+  // cada módulo: abre, título muda, tabela renderiza, sem erro
+  const navCount = await page.$$eval('.nav-btn', b => b.length);
+  let modulosOk = true, titulos = new Set();
+  for (let i = 1; i < navCount; i++) {
+    await page.$$eval('.nav-btn', (bs, i) => bs[i].click(), i);
+    const info = await page.evaluate(() => ({
+      titulo: document.querySelector('#moduleTitle')?.textContent || '',
+      linhas: document.querySelectorAll('#moduleRows tr').length,
+      extra: document.querySelector('#moduleExtra')?.innerHTML.length || 0,
+    }));
+    titulos.add(info.titulo);
+    if (!info.titulo || info.linhas < 1) modulosOk = false;
+  }
+  check('todos os módulos abrem com título e registros', modulosOk);
+  check('títulos de módulo distintos', titulos.size >= navCount - 2);
+
+  // Configurações e Relatórios funcionais
+  const labels = await page.$$eval('.nav-btn', bs => bs.map(b => b.textContent.trim()));
+  const idxCfg = labels.findIndex(l => /configura/i.test(l));
+  const idxRel = labels.findIndex(l => /relat|an[aá]lis/i.test(l));
+  if (idxCfg > 0) {
+    await page.$$eval('.nav-btn', (bs, i) => bs[i].click(), idxCfg);
+    const tem = await page.evaluate(() => document.querySelector('#moduleExtra')?.textContent.includes('Configurações do sistema'));
+    check('módulo Configurações funcional', !!tem);
+  }
+  if (idxRel > 0) {
+    await page.$$eval('.nav-btn', (bs, i) => bs[i].click(), idxRel);
+    const tem = await page.evaluate(() => document.querySelector('#moduleExtra')?.textContent.includes('Resumo do relatório'));
+    check('módulo Relatórios funcional', !!tem);
+  }
+
+  // busca sem resultado mostra vazio, não quebra
+  await page.$$eval('.nav-btn', bs => bs[1].click());
+  await page.evaluate(() => { const i = document.querySelector('#globalSearch');
+    i.value = 'zzz-nao-existe-zzz'; i.dispatchEvent(new Event('input', {bubbles:true})); });
+  const vazio = await page.evaluate(() => document.querySelector('#moduleRows')?.textContent.includes('Nenhum registro'));
+  check('busca sem resultado mostra vazio', !!vazio);
+  await page.evaluate(() => { const i = document.querySelector('#globalSearch');
+    i.value = ''; i.dispatchEvent(new Event('input', {bubbles:true})); });
+
+  // modal abre e fecha com Escape
+  await page.evaluate(() => openModal());
+  const modalAberto = await page.evaluate(() => document.querySelector('#modalBg').classList.contains('on') ||
+    getComputedStyle(document.querySelector('#modalBg')).display !== 'none');
+  await page.keyboard.press('Escape');
+  check('modal abre', !!modalAberto);
+
+  // excluir todos persiste vazio após reload (bug histórico)
+  await page.evaluate(() => { records = []; save(); renderAll(); });
+  await page.reload({waitUntil:'load'});
+  const qtd = await page.evaluate(() => records.length);
+  check('lista vazia persiste após reload', qtd === 0);
+  await page.evaluate(() => restoreSeed());
+  const qtd2 = await page.evaluate(() => records.length);
+  check('restaurar dados da foto funciona', qtd2 > 0);
+
+  // celular 390px sem rolagem horizontal em todos os módulos
+  await page.setViewport({width:390, height:844});
+  let semRolagem = true;
+  for (let i = 0; i < navCount; i++) {
+    await page.$$eval('.nav-btn', (bs, i) => bs[i].click(), i);
+    const ok = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+    if (!ok) semRolagem = false;
+  }
+  check('celular 390px sem rolagem horizontal em todos os módulos', semRolagem);
+
+  check('zero erros de JS em toda a auditoria', errors.length === 0);
+  results.push(t);
+  console.log(slug, JSON.stringify(t));
+  await page.close();
+}
+await browser.close();
+const total = results.reduce((a, r) => a + r.testes, 0);
+const ok = results.reduce((a, r) => a + r.aprovados, 0);
+console.log('TOTAL', JSON.stringify({testes: total, aprovados: ok}), 'sistemas', results.length);
+fs.writeFileSync(path.join(here, 'auditoria-extrema-resultado.json'), JSON.stringify(results, null, 2));

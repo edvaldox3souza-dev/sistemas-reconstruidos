@@ -1347,12 +1347,12 @@ SYSTEMS.append(dict(
 
 # 17 Content Management System
 editor = ('<div class="editor"><label class="pill gray">Title</label>'
-  '<input id="cmsTitle" value="Summer Launch Campaign" style="margin-top:8px">'
+  '<input id="cmsTitle" aria-label="Título do artigo" value="Summer Launch Campaign" style="margin-top:8px">'
   '<div class="toolbar"><button onclick="wrapSelection(\'**\',\'**\')"><b>B</b></button>'
   '<button onclick="wrapSelection(\'*\',\'*\')"><i>I</i></button>'
   '<button onclick="wrapSelection(\'<u>\',\'</u>\')"><u>U</u></button>'
   '<button onclick="wrapSelection(\'[\',\'](https://)\')">🔗</button></div>'
-  '<textarea id="cmsBody">Welcome to our summer launch! We are excited to announce new features rolling '
+  '<textarea id="cmsBody" aria-label="Corpo do artigo">Welcome to our summer launch! We are excited to announce new features rolling '
   'out this season. This update includes enhanced analytics, improved media management, and optimized '
   'performance across all devices. Preview is showing how the article will appear to readers.</textarea>'
   '<p class="sub" style="margin-top:11px">🖼 Cover Image: summer-launch.jpg — 1200×600</p>'
