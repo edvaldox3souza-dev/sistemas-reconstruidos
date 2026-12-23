@@ -40,6 +40,7 @@
           </div></div>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Evento</th><th data-k="date">Data</th><th data-k="participantes">Participantes</th><th data-k="venue">Local</th><th data-k="status">Status</th><th>Ação</th></tr></thead>
         <tbody id="mainRows"></tbody></table></div>
+        <p class="sub">✎ edita · ··· exclui · clique num cabeçalho para ordenar. Filtro, importação e paginação completos ficam nos módulos do menu.</p>
       </section>
       <section class="glass panel"><div class="panel-head"><div><h3>Próximos Eventos</h3><p class="sub">Ver tudo →</p></div></div><div class="list"><div class="list-item"><div class="k-ico" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>TechConf 2024</b><small>14 de out. · 120 participantes · Grand Hall</small></div><div class="end" style="color:inherit">120</div></div><div class="list-item"><div class="k-ico" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></svg></div><div><b>Design Meetup</b><small>18 de out. · 64 participantes · Studio 12</small></div><div class="end" style="color:inherit">64</div></div><div class="list-item"><div class="k-ico" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></div><div><b>Produto Launch</b><small>25 de out. · 210 participantes · Convention Center</small></div><div class="end" style="color:inherit">210</div></div></div></section>
     </div>
@@ -50,19 +51,28 @@
           <p class="sub" id="moduleSub"></p></div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <span class="pill blue" id="recCount"></span>
+            <select id="statusFiltrar" aria-label="Filtrar por status" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)"></select>
+            <label class="btn ghost" style="cursor:pointer">Importar CSV<input type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></label>
             <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>
             <button class="btn" onclick="openModal()">+ Adicionar Evento</button>
           </div></div>
-        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <p class="sub" id="moduleStats"></p>
+        <p class="sub">Busca no topo e filtro acima filtram esta lista. Clique num cabeçalho para ordenar (clique de novo inverte). ✎ edita, ··· exclui. Alterações ficam salvas neste navegador e valem para todos os módulos.</p>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Evento</th><th data-k="date">Data</th><th data-k="participantes">Participantes</th><th data-k="venue">Local</th><th data-k="status">Status</th><th>Ação</th></tr></thead>
         <tbody id="moduleRows"></tbody></table></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:13px">
+          <button class="btn ghost" id="pagePrev" onclick="prevPage()">← Anterior</button>
+          <span class="sub" id="pageInfo"></span>
+          <button class="btn ghost" id="pageNext" onclick="nextPage()">Próxima →</button>
+        </div>
       </section>
     </div>
   </main>
 </div>
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
-  <h3>Adicionar Evento</h3><p>Plataforma de Gestão de Eventos — novo registro salvo localmente.</p>
+  <h3 id="modalTitle">Adicionar Evento</h3><p>Plataforma de Gestão de Eventos — novo registro salvo localmente.</p>
   <form id="addForm"><div class="field"><label>Evento</label><input id="f0" placeholder="Event name"></div><div class="field"><label>Data</label><input id="f1" placeholder="14 de out."></div><div class="field"><label>Participantes</label><input id="f2" placeholder="120"></div><div class="field"><label>Local</label><input id="f3" placeholder="Grand Hall"></div><div class="field"><label>Status</label><select id="f4"><option>Agendada</option><option>Ativo</option><option>Concluído</option></select></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
