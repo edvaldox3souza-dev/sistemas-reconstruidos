@@ -79,3 +79,10 @@ média 52,3% diferentes — métrica dominada por cenário/marca/idioma da foto;
 a estrutura visual ficou mais próxima. Diferenças restantes: fundo
 fotográfico, avatar com foto, texto em português mais longo, elementos de
 função ausentes nas fotos. Regressão completa refeita.
+
+## Refinamento glassmorphism (22/12/2026)
+
+Skill glassmorphism instalada a pedido do dono (4,2 mil instalações, MIT,
+auditoria limpa) e aplicada nos 18: borda luminosa nos quatro lados, reflexo
+especular diagonal nos cartões e foco visível por teclado. Medição por pixel:
+média 51,7% diferentes (antes 52,3%). Regressão completa refeita: 360/360.

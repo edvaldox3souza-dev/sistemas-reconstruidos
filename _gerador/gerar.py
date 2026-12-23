@@ -212,6 +212,14 @@ main>.topbar{background:transparent;border:none;box-shadow:none;backdrop-filter:
 .kpi .k-head{color:var(--ink);font-weight:700}
 .nav-btn{background:var(--glass2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .profile{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* Refinamento glassmorphism: borda luminosa, reflexo especular, foco visível */
+.glass,main{box-shadow:0 24px 54px rgba(8,12,38,.34),inset 0 1.5px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.16)}
+.kpi,.panel,.kcard,.file-card,.nav-btn,.profile,.side-foot,.search,.icon-btn,.user-chip{
+background-image:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 55%,rgba(255,255,255,.07))}
+.nav-btn.active{background-image:linear-gradient(90deg,var(--accent),var(--accent2))}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+outline:2.5px solid var(--accent);outline-offset:2px}
 @media(max-width:1020px){main{padding:14px}}
 @media(max-width:1020px){.app{grid-template-columns:1fr}.sidebar{position:static}
 nav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kpis{grid-template-columns:repeat(2,1fr)}
