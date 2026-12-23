@@ -1403,7 +1403,7 @@ SYSTEMS.append(dict(
        dict(icon="doc",label="Pending Orders",value="56",sub='<span class="up">+8 today ↑</span>'),
        dict(icon="money",label="Total Value",value="$124,580",sub='<span class="up">+6.2% this month ↑</span>')],
  middle=panel2("Stock Levels Over Time","Last 6 Months · ● In Stock ● Low Stock",
-   line_chart([420,560,640,900,720,820,1020,760],["Apr","May","Jun","","Aug","Sep","",""],"#38bdf8","#fbbf24",[120,150,140,210,180,200,240,190]),
+   line_chart([420,560,640,900,720,820,1020,760],["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],"#38bdf8","#fbbf24",[120,150,140,210,180,200,240,190]),
    "Inventory Alerts","Alertas do estoque",
    list_items([dict(icon="alert",title="Low stock: USB-C Cable 2m",sub="Only 8 units remaining · Restock",end="⚠",endcolor="#d97706"),
                dict(icon="users",title="New supplier added: TechParts Co.",sub="Pending verification · Review",end="●",endcolor="#2563eb"),

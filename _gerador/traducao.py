@@ -1,3 +1,5 @@
+import re
+
 # Tradução PT-BR aplicada a tudo que é construído (regra do Leandro, 22/12/2026).
 # Ordem: frases longas primeiro. Nomes próprios de pessoas/empresas/produtos são mantidos.
 TRADUCOES = [
@@ -201,7 +203,12 @@ TRADUCOES = [
 
 def traduzir(texto):
     for en, pt in sorted(TRADUCOES, key=lambda x: -len(x[0])):
-        texto = texto.replace(en, pt)
+        if en and en[-1].isalpha():
+            # Não retraduzir dentro de palavra maior já traduzida
+            # (ex.: "Progress" dentro de "Progresso" gerava "Progressoo").
+            texto = re.sub(re.escape(en) + r"(?![a-zà-ÿ])", pt.replace("\\", "\\\\"), texto)
+        else:
+            texto = texto.replace(en, pt)
     return texto
 
 def traduzir_obj(obj):
@@ -342,3 +349,40 @@ TRADUCOES += [("Subscription","Assinatura"),("2h atrás","há 2h")]
 
 TRADUCOES += [("Updated today","Atualizado hoje"),("74 of 128","74 de 128"),
  ("Research","Pesquisa"),("Content","Conteúdo"),("Bugfix","Correção de Erro"),("Docs","Documentação")]
+
+
+# Ciclo noturno 23/12/2026 1h — textos/traduções: resíduos em inglês e corrupções
+TRADUCOES += [
+ ("Welcome back, Spencer — here&#x27;s your financial overview · October 2024",
+  "Bem-vindo de volta, Spencer — aqui está seu resumo financeiro · outubro de 2024"),
+ ("Welcome back, Spencer — here's your financial overview",
+  "Bem-vindo de volta, Spencer — aqui está seu resumo financeiro"),
+ ("Welcome back, Spencer · Here&#x27;s what&#x27;s happening today",
+  "Bem-vindo de volta, Spencer · Veja o que está acontecendo hoje"),
+ ("Welcome back, Spencer · Here's what's happening today",
+  "Bem-vindo de volta, Spencer · Veja o que está acontecendo hoje"),
+ ("Welcome back, Spencer — here is your project overview for Q4",
+  "Bem-vindo de volta, Spencer — aqui está o resumo dos seus projetos do T4"),
+ ("Welcome back, Spencer", "Bem-vindo de volta, Spencer"),
+ ("Search assets…", "Buscar ativos…"),
+ ("Last updated today at 09:42 AM", "Atualizado hoje às 09:42"),
+ ("Last updated hoje at 09:42 AM", "Atualizado hoje às 09:42"),
+ ("completed", "concluído"), (" tasks", " tarefas"),
+ ("· Export", "· Exportar"), ("Export data", "Exportar dados"),
+ ("semana ago", "semana atrás"), ("1 week ago", "1 semana atrás"), (" AM", ""), (" PM", ""),
+ (">Jan<", ">jan.<"), (">Feb<", ">fev.<"), (">Mar<", ">mar.<"), (">Apr<", ">abr.<"),
+ (">May<", ">mai.<"), (">Jun<", ">jun.<"), (">Jul<", ">jul.<"), (">Aug<", ">ago.<"),
+ (">Sep<", ">set.<"), (">Oct<", ">out.<"), (">Nov<", ">nov.<"), (">Dec<", ">dez.<"),
+ ("· Admin", "· Administrador"), ("System Online", "Sistema Online"),
+ ("Site North", "Unidade Norte"), ("Warehouse B", "Armazém B"),
+ ("Mechanical Keyboard", "Teclado Mecânico"), ("USB-C Cable 2m", "Cabo USB-C 2m"),
+ ("Monitor 4K Display", "Monitor 4K"), ("Laptop Pro 16", "Notebook Pro 16"),
+ ("Python Basics", "Fundamentos de Python"),
+ ("Data Science Fundamentals", "Fundamentos de Ciência de Dados"),
+ ("UI/UX Design Workshop", "Oficina de Design UI/UX"),
+ ("Produto Launch", "Lançamento do Produto"),
+ ("Produto Update July", "Atualização do Produto de Julho"),
+ ("Q3 Report.docx", "Relatório T3.docx"), ("Design Mock.png", "Mockup de Design.png"),
+ ("Meeting Notas.md", "Notas da Reunião.md"), ("Fatura Oct.pdf", "Fatura Out.pdf"),
+ ("Cloud", "Nuvem"),
+]
