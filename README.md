@@ -8,16 +8,16 @@ navegável e funcional, sem marca d'água nem elementos da plataforma onde as fo
 
 | # | Sistema | Pasta |
 |---|---------|-------|
-| 001 | Employee Management System | `sistemas-reconstruidos/sistema-001-employee-management` |
-| 002 | Product Management Studio | `sistemas-reconstruidos/sistema-002-product-management-studio` |
-| 003 | Finance Suite — Financial Management Center | `sistemas-reconstruidos/sistema-003-finance-suite` |
-| 004 | Vendor Management Portal | `sistemas-reconstruidos/sistema-004-vendor-management-portal` |
-| 005 | Campaign Management Suite | `sistemas-reconstruidos/sistema-005-campaign-management-suite` |
-| 006 | Fleet Management System | `sistemas-reconstruidos/sistema-006-fleet-management-system` |
-| 007 | Document Management Hub | `sistemas-reconstruidos/sistema-007-document-management-hub` |
-| 008 | Risk Management Center | `sistemas-reconstruidos/sistema-008-risk-management-center` |
-| 009 | Warehouse Management Control | `sistemas-reconstruidos/sistema-009-warehouse-management-control` |
-| 010 | Learning Management System | `sistemas-reconstruidos/sistema-010-learning-management-system` |
+| 001 | Sistema de Gestão de Funcionários | `sistemas-reconstruidos/sistema-001-employee-management` |
+| 002 | Estúdio de Gestão de Produtos | `sistemas-reconstruidos/sistema-002-product-management-studio` |
+| 003 | Suíte Financeira — Centro de Gestão Financeira | `sistemas-reconstruidos/sistema-003-finance-suite` |
+| 004 | Portal de Gestão de Fornecedores | `sistemas-reconstruidos/sistema-004-vendor-management-portal` |
+| 005 | Suíte de Gestão de Campanhas | `sistemas-reconstruidos/sistema-005-campaign-management-suite` |
+| 006 | Sistema de Gestão de Frotas | `sistemas-reconstruidos/sistema-006-fleet-management-system` |
+| 007 | Central de Gestão de Documentos | `sistemas-reconstruidos/sistema-007-document-management-hub` |
+| 008 | Centro de Gestão de Riscos | `sistemas-reconstruidos/sistema-008-risk-management-center` |
+| 009 | Controle de Gestão de Armazém | `sistemas-reconstruidos/sistema-009-warehouse-management-control` |
+| 010 | Sistema de Gestão de Aprendizagem | `sistemas-reconstruidos/sistema-010-learning-management-system` |
 
 ## Como rodar
 
@@ -28,7 +28,7 @@ Opcional: `python3 -m http.server 8000` na raiz e acesse http://localhost:8000
 ## O que funciona em cada sistema
 
 - Menu lateral navegável com todos os módulos da foto.
-- Dashboard com KPIs, gráficos (linha, donut, barras, roadmap, matriz de risco) e tabelas
+- Painel com KPIs, gráficos (linha, donut, barras, roadmap, matriz de risco) e tabelas
   com os valores transcritos da fotografia.
 - Busca global, ordenação por coluna, cadastro com validação, exclusão com confirmação,
   exportação CSV e persistência local no navegador (localStorage).

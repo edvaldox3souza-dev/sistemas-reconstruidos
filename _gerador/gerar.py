@@ -2,7 +2,9 @@
 """Gera os 10 sistemas reconstruídos a partir das fotos de referência.
 Cada sistema é independente: pasta própria, CSS/JS próprios, dados transcritos da foto.
 Sem dependências externas (funciona offline, abrindo index.html)."""
-import json, os, html
+import json, os, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from traducao import traduzir, traduzir_obj
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "sistemas-reconstruidos")
 ROOT = os.path.abspath(ROOT)
@@ -172,10 +174,10 @@ function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function initials(name){ return name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 function pillClass(v){ v=String(v).toLowerCase();
-  if(/(active|ativo|paid|pago|completed|conclu|excellent|mitigated|on track|100%)/.test(v)) return "green";
-  if(/(leave|pending|pendente|review|scheduled|planned|high|alto)/.test(v)) return "amber";
-  if(/(expired|expirado|critical|crítico|overdue|atrasado|inactive|inativo)/.test(v)) return "red";
-  if(/(progress|andamento)/.test(v)) return "blue"; return "gray"; }
+  if(/(ativo|pago|conclu|excelente|mitigado|no prazo|em estoque|100%)/.test(v)) return "green";
+  if(/(licença|pendente|revisão|agendad|planejado|alto|crítico|estoque baixo)/.test(v)) return "amber";
+  if(/(expirado|atrasado|inativo)/.test(v)) return "red";
+  if(/(andamento|em rota)/.test(v)) return "blue"; return "gray"; }
 
 function renderTable(tbodySel, rows){
   const tb = $(tbodySel); if(!tb) return;
@@ -413,12 +415,12 @@ def build_html(s):
            .replace("__LINE__", t["line"]).replace("__BG__", t["bg"])
            .replace("__GLOW1__", t["glow1"]).replace("__GLOW2__", t["glow2"])
            .replace("__MODALBG__", t["modal"]).replace("__KPICOLS__", str(len(s["kpis"]))))
-    js = JS.replace("__CFG__", json.dumps(cfg, ensure_ascii=False))
+    js = JS.replace("__CFG__", json.dumps(traduzir_obj(cfg), ensure_ascii=False))
     search_ph = s.get("search", "Search…")
     add_btn = f'<button class="btn" onclick="openModal()">+ {esc(s["addLabel"])}</button>' if s.get("addLabel") else ""
     notif = f'<span class="badge">{s["notif"]}</span>' if s.get("notif") else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -868,12 +870,13 @@ def write_system(s):
     folder = os.path.join(ROOT, s["slug"])
     os.makedirs(folder, exist_ok=True)
     page, css, js = build_html(s)
+    page = traduzir(page)
     for name, content in [("index.html", page), ("styles.css", css), ("app.js", js)]:
         with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
             f.write(content)
     menu_labels = ", ".join(m["label"] for m in s["menu"])
     with open(os.path.join(folder, "README.md"), "w", encoding="utf-8") as f:
-        f.write(f"""# {s['name']} — Sistema {s['num']:03d} reconstruído
+        f.write(traduzir(f"""# {s['name']} — Sistema {s['num']:03d} reconstruído
 
 Reconstrução fiel da foto {s['num']} (engenharia reversa visual), sem marca d'água nem elementos de rede social.
 
@@ -883,7 +886,7 @@ Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## O que funciona
 - Menu lateral navegável: {menu_labels}.
-- Dashboard com KPIs, gráficos e tabela exatamente como transcritos da foto.
+- Painel com indicadores, gráficos e tabela exatamente como transcritos da foto.
 - Busca global filtrando registros; ordenação clicando nos cabeçalhos.
 - Cadastro de novo registro (botão "+ {s['addLabel']}") com validação do campo principal.
 - Exclusão de registro (botão ···, com confirmação).
@@ -898,7 +901,7 @@ Ou sirva a pasta: `python3 -m http.server 8000` e acesse http://localhost:8000
 
 ## Limites honestos
 Sem backend: dados ficam no navegador. Ver `ANALISE.md` para o que foi inferido.
-""")
+"""))
     with open(os.path.join(folder, "ANALISE.md"), "w", encoding="utf-8") as f:
         f.write(f"""# Análise — Sistema {s['num']:03d}: {s['name']}
 
