@@ -200,6 +200,19 @@ td{padding:13.5px 10px}
 .avatar{background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .kcard,.file-card{border-radius:15px;backdrop-filter:blur(10px)}
 .btn{border-radius:14px;box-shadow:0 12px 26px rgba(37,99,235,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+
+/* Passada 2 screenshot-to-code: painel grande de vidro + ícones inline */
+main{background:var(--glass);backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
+border:1.5px solid var(--line);border-radius:26px;padding:20px;
+box-shadow:0 24px 54px rgba(8,12,38,.34),inset 0 1.5px 0 rgba(255,255,255,.55)}
+main>.glass{box-shadow:0 10px 26px rgba(8,12,38,.18),inset 0 1px 0 rgba(255,255,255,.4)}
+main>.topbar{background:transparent;border:none;box-shadow:none;backdrop-filter:none;padding:4px 6px 2px}
+.kpi .k-ico{width:auto;height:auto;background:none;color:var(--accent);border-radius:0}
+.kpi .k-ico svg{width:21px;height:21px}
+.kpi .k-head{color:var(--ink);font-weight:700}
+.nav-btn{background:var(--glass2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.profile{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+@media(max-width:1020px){main{padding:14px}}
 @media(max-width:1020px){.app{grid-template-columns:1fr}.sidebar{position:static}
 nav{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kpis{grid-template-columns:repeat(2,1fr)}
 .grid2{grid-template-columns:1fr}.file-grid{grid-template-columns:repeat(2,1fr)}}

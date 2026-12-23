@@ -67,3 +67,15 @@ média de 52,6% diferentes (antes 52,3%) — a métrica é dominada pelo cenári
 fotográfico, marca d'água e idioma das fotos, então não prova aproximação;
 a comparação visual lado a lado mostra vidro/tipografia mais próximos.
 Regressão funcional completa refeita após a passada.
+
+## Passadas screenshot-to-code (22/12/2026)
+
+Skill screenshot-to-code instalada a pedido do dono (1,8 mil instalações;
+auditoria limpa) e método aplicado: comparar render × foto, corrigir as
+maiores diferenças primeiro. Passada 2 nos 18: conteúdo dentro de um painel
+grande de vidro como nas fotos, cabeçalho integrado ao painel, ícones de KPI
+pequenos ao lado do rótulo (sem caixinha colorida). Medição por pixel:
+média 52,3% diferentes — métrica dominada por cenário/marca/idioma da foto;
+a estrutura visual ficou mais próxima. Diferenças restantes: fundo
+fotográfico, avatar com foto, texto em português mais longo, elementos de
+função ausentes nas fotos. Regressão completa refeita.
