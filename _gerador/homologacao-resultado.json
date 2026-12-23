@@ -1,0 +1,146 @@
+[
+  {
+    "sistema": "sistema-001-employee-management",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 176
+  },
+  {
+    "sistema": "sistema-002-product-management-studio",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 113
+  },
+  {
+    "sistema": "sistema-003-finance-suite",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 107
+  },
+  {
+    "sistema": "sistema-004-vendor-management-portal",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 59
+  },
+  {
+    "sistema": "sistema-005-campaign-management-suite",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 65
+  },
+  {
+    "sistema": "sistema-006-fleet-management-system",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 96
+  },
+  {
+    "sistema": "sistema-007-document-management-hub",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 277
+  },
+  {
+    "sistema": "sistema-008-risk-management-center",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 115
+  },
+  {
+    "sistema": "sistema-009-warehouse-management-control",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 126
+  },
+  {
+    "sistema": "sistema-010-learning-management-system",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 77
+  },
+  {
+    "sistema": "sistema-011-event-management-platform",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 65
+  },
+  {
+    "sistema": "sistema-012-order-management-system",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 70
+  },
+  {
+    "sistema": "sistema-013-task-management-system",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 115
+  },
+  {
+    "sistema": "sistema-014-asset-management-dashboard",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 96
+  },
+  {
+    "sistema": "sistema-015-project-management-hub",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 96
+  },
+  {
+    "sistema": "sistema-016-client-management-suite",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 67
+  },
+  {
+    "sistema": "sistema-017-content-management-system",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 81
+  },
+  {
+    "sistema": "sistema-018-inventory-management-pro",
+    "testes": 20,
+    "aprovados": 20,
+    "reprovados": [],
+    "modulos": 8,
+    "ms": 77
+  }
+]
