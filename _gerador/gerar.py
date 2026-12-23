@@ -281,7 +281,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const storeKey = "recon-" + CFG.slug;
 const PAGE_SIZE = 8;
-let page = 1, editIndex = -1, sortKey = null, sortDir = 1;
+let page = 1, editIndex = -1, sortKey = null, sortDir = 1, currentModuleLabel = "";
 let records = load();
 // Segurança (ciclo 23/12/2026 4h): o localStorage é entrada não confiável
 // (outra aba, extensão ou edição manual). Só entram objetos simples, só as
@@ -311,12 +311,40 @@ function pillClass(v){ v=String(v).toLowerCase();
   if(/(expirado|atrasado|inativo|devolvido)/.test(v)) return "red";
   if(/(andamento|em rota|enviado|novos leads)/.test(v)) return "blue"; return "gray"; }
 function statusCol(){ return CFG.columns.find(c=>c.pill); }
+// Busca em PT-BR (ciclo 23/12/2026 6h): sem acento tem que achar com acento
+// ("licenca" → "Licença" achava 0 nos 18) e só valores visíveis entram —
+// JSON.stringify(r) fazia o nome interno da chave ("dept", "status") casar
+// com todos os registros.
+function norm(s){ return String(s??"").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"").toLowerCase(); }
 function filtered(){
-  const q = ($("#globalSearch")?.value || "").toLowerCase();
+  const q = norm(($("#globalSearch")?.value || "").trim());
   const f = $("#statusFilter")?.value || "";
   const sc = statusCol();
-  return records.filter(r => JSON.stringify(r).toLowerCase().includes(q)
+  return records.filter(r => (!q || CFG.columns.some(c=>norm(r[c.key]).includes(q))
+      || norm(r._sub).includes(q) || norm(r._barSub).includes(q))
     && (!f || !sc || String(r[sc.key]??"") === f)); }
+// Ordenação com valor real (ciclo 6h): localeCompare numeric ordenava
+// "R$ 9.800" depois de "R$ 28.900" e "-R$ 22.000" depois de "-R$ 5.500";
+// data "12 de jan. de 2024" também não ordena como texto. Converte moeda
+// PT-BR (milhares, decimal, "mil"/"mi"), percentual, número e data.
+function sortValue(v){
+  const t = String(v??"").trim(); if(!t) return null;
+  const meses = {jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+  let m = t.match(/^(\d{1,2})\s+de\s+([a-z]{3})\.?\s+de\s+(\d{4})$/i);
+  if(m && meses[norm(m[2])]) return +m[3]*10000 + meses[norm(m[2])]*100 + +m[1];
+  m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m) return +m[3]*10000 + +m[2]*100 + +m[1];
+  if(/^[+-]?\s*(R\$|\$)?\s*[\d.,]+\s*(%|mil|mi)?$/i.test(t)){
+    const mult = /\bmi\b/i.test(t) ? 1e6 : /\bmil\b/i.test(t) ? 1e3 : 1;
+    const n = parseFloat(t.replace(/[^\d.,-]/g,"")
+      .replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));
+    if(!isNaN(n)) return n * mult; }
+  return null; }
+function compareValues(a, b){
+  const va = sortValue(a), vb = sortValue(b);
+  if(va !== null && vb !== null) return va - vb;
+  return norm(a).localeCompare(norm(b), "pt-BR", {numeric:true}); }
 function renderTable(tbodySel, rows){
   const tb = $(tbodySel); if(!tb) return;
   if(!rows.length){ tb.innerHTML = `<tr><td colspan="9" class="empty">Nenhum registro encontrado.</td></tr>`; return; }
@@ -352,6 +380,15 @@ function renderAll(){
   const pi = $("#pageInfo"); if(pi) pi.textContent = "Página " + page + " de " + pages;
   const pv = $("#pagePrev"), nx = $("#pageNext");
   if(pv) pv.disabled = page <= 1; if(nx) nx.disabled = page >= pages;
+  // Painel Configurações/Relatórios acompanha os dados (ciclo 6h: após
+  // "Excluir todos"/restaurar ele seguia mostrando a contagem antiga).
+  const ex = $("#moduleExtra");
+  if(ex && currentModuleLabel && /configura|relat|an[aá]lis/i.test(currentModuleLabel)){
+    const focado = ex.contains(document.activeElement)
+      ? document.activeElement.textContent.trim() : null;
+    ex.innerHTML = moduleExtraHTML(currentModuleLabel);
+    if(focado){ const b = [...ex.querySelectorAll("button")]
+      .find(x=>x.textContent.trim()===focado); if(b) b.focus(); } }
   renderStats(); }
 function prevPage(){ if(page>1){ page--; renderAll(); } }
 function nextPage(){ page++; renderAll(); }
@@ -482,6 +519,7 @@ function moduleExtraHTML(label){
   return ""; }
 function go(view, btn){
   const label = btn ? btn.textContent.trim() : "";
+  currentModuleLabel = view === "dashboard" ? "" : label;
   $$(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
   $$(".nav-btn").forEach(b=>{ b.classList.toggle("active", b===btn);
     if(b===btn) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
@@ -515,7 +553,9 @@ document.addEventListener("DOMContentLoaded", ()=>{
     sortDir = (sortKey === k) ? -sortDir : 1; sortKey = k;
     $$("th[data-k]").forEach(t=>t.setAttribute("aria-sort",
       t.dataset.k===k ? (sortDir>0 ? "ascending" : "descending") : "none"));
-    records.sort((a,b)=>sortDir*String(a[k]??"").localeCompare(String(b[k]??""),"pt-BR",{numeric:true}));
+    records.sort((a,b)=>{ const ea = !String(a[k]??"").trim(), eb = !String(b[k]??"").trim();
+      if(ea !== eb) return ea ? 1 : -1; // vazio sempre por último
+      return sortDir*compareValues(a[k], b[k]); });
     save(); renderAll();
     toast("Ordenado por " + th.textContent.trim() + (sortDir>0 ? " (crescente)" : " (decrescente)")); }));
 });

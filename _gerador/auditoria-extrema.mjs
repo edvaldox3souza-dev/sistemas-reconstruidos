@@ -220,6 +220,47 @@ for (const slug of slugs) {
     lote.total === 9998 && lote.ms < 1000 && lote.aviso.includes('4998 adicionado(s), 2 ignorado(s)'));
   await page.evaluate(() => { localStorage.clear(); restoreSeed(); });
 
+  // módulos/fluxos (ciclo 23/12/2026 6h): busca sem acento achava 0,
+  // nome interno de chave casava com tudo, moeda/data ordenavam como
+  // texto e o painel Configurações ficava com a contagem antiga.
+  const fluxo = await page.evaluate(() => {
+    const inp = document.querySelector('#globalSearch');
+    const busca = q => { inp.value = q;
+      inp.dispatchEvent(new Event('input', {bubbles: true})); return filtered().length; };
+    const rec = {...records[0], [CFG.columns[0].key]: 'Licença de Teste'};
+    records.unshift(rec); renderAll();
+    const semAcento = busca('licenca');
+    records.splice(0, 1); save(); renderAll();
+    const chave = CFG.columns[1].key;
+    const casouChave = busca(chave);
+    const valoresTem = records.filter(r =>
+      Object.values(r).join(' ').toLowerCase().includes(chave.toLowerCase())).length;
+    busca('');
+    const ordena = compareValues('R$ 9.800', 'R$ 28.900') < 0 &&
+      compareValues('-R$ 22.000', '-R$ 5.500') < 0 &&
+      compareValues('R$ 8,5 mil', 'R$ 12 mil') < 0 &&
+      compareValues('R$ 24,99', 'R$ 45,00') < 0 &&
+      compareValues('20 de nov. de 2023', '12 de jan. de 2024') < 0 &&
+      compareValues('03/02/2024', '12/01/2024') > 0;
+    const labels = [...document.querySelectorAll('.nav-btn')].map(b => b.textContent.trim());
+    const idxCfg = labels.findIndex(l => /configura/i.test(l));
+    let painel = false;
+    if (idxCfg > 0) {
+      document.querySelectorAll('.nav-btn')[idxCfg].click();
+      clearRecords();
+      const zerado = document.querySelector('#moduleExtra').textContent.includes('0 registro(s)');
+      restoreSeed();
+      const voltou = document.querySelector('#moduleExtra').textContent
+        .includes(records.length + ' registro(s)');
+      painel = zerado && voltou;
+    }
+    return {semAcento, casouChave, valoresTem, ordena, painel};
+  });
+  check('busca sem acento acha registro com acento', fluxo.semAcento >= 1);
+  check('busca não casa nome interno de chave', fluxo.casouChave === fluxo.valoresTem);
+  check('ordenação de moeda/data PT-BR por valor real', fluxo.ordena);
+  check('painel Configurações acompanha excluir/restaurar', fluxo.painel);
+
   check('zero erros de JS em toda a auditoria', errors.length === 0);
   results.push(t);
   console.log(slug, JSON.stringify(t));

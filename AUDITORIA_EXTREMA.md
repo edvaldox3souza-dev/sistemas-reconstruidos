@@ -184,3 +184,41 @@ sobre 5.000 rápida e sem duplicados). Resultado real: **378/378**
 homologação + **571/571** auditoria extrema = 949 verificações.
 Não verificado: Core Web Vitals de campo (usuários reais) e aparelho
 físico — medição é de laboratório local, registrada sem inventar.
+
+## Ciclo noturno 23/12/2026 — 6h (foco: módulos/fluxos + portal; fechamento)
+
+Find-skills consultada ("search ux sorting"): opções de nicho com baixa
+instalação (203/43/33) e uma genérica sobreposta às já aplicadas — nenhuma
+nova instalada. Sonda própria nos 18 + portal provou as falhas antes da
+correção; todas corrigidas na base (_gerador/gerar.py, template dos 18;
+portal index.html, que não é gerado pelo gerar.py):
+
+- Busca sem acento achava 0: "licenca" não encontrava "Licença" (17/18
+  testáveis; o 011 não tinha acento nos dados da foto). Agora a busca
+  normaliza acento/caixa dos dois lados (norm()).
+- Busca casava nome interno de chave: filtered() usava JSON.stringify(r),
+  então buscar "dept"/"status"/"owner" retornava todos os registros.
+  Agora só valores visíveis (colunas + _sub/_barSub) entram na busca.
+- Ordenação de moeda/data como texto: "R$ 9.800" vinha depois de
+  "R$ 28.900" (014), "-R$ 22.000" depois de "-R$ 5.500" (003) e data
+  "12 de jan. de 2024" não ordenava. Novo compareValues()/sortValue()
+  converte moeda PT-BR (milhares, decimal, "mil"/"mi", negativo),
+  percentual, número e data ("12 de jan. de 2024" e dd/mm/aaaa);
+  vazio sempre por último, nos dois sentidos.
+- Painel Configurações/Relatórios com contagem velha: após "Excluir
+  todos" ou restaurar, o painel seguia mostrando o total antigo (18/18).
+  renderAll() agora regenera o painel do módulo atual, preservando o
+  foco no botão clicado.
+- Portal (19ª URL): sem meta descrição e com rolagem horizontal de 2px
+  em 320px (grade minmax(300px,1fr) + padding). Meta descrição e
+  referrer adicionados; grade virou minmax(min(300px,100%),1fr).
+  Conferido em 320/390/768/1280: sem rolagem, 18 links, lang pt-BR.
+
+Suíte extrema ganhou 4 verificações/sistema (busca sem acento, busca não
+casa chave interna, ordenação moeda/data por valor real, painel acompanha
+excluir/restaurar). Resultado real: **378/378** homologação +
+**643/643** auditoria extrema = 1.021 verificações.
+Repo deixado limpo e commitado para a bateria final das 7h.
+Não verificado neste ciclo: conferência ao vivo das 19 URLs (fica para a
+bateria final das 7h) e semelhança visual foto×sistema por pixel (teto
+honesto ~50,5% na área da interface, sem promessa de idêntico/90%).
