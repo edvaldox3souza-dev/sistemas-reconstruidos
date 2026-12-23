@@ -40,6 +40,7 @@
           </div></div>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Cliente</th><th data-k="sector">Setor</th><th data-k="stage">Etapa</th><th data-k="value">Valor</th><th data-k="contact">Contato</th><th>Ação</th></tr></thead>
         <tbody id="mainRows"></tbody></table></div>
+        <p class="sub">✎ edita · ··· exclui · clique num cabeçalho para ordenar. Filtro, importação e paginação completos ficam nos módulos do menu.</p>
       </section>
       
     </div>
@@ -50,19 +51,28 @@
           <p class="sub" id="moduleSub"></p></div>
           <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
             <span class="pill blue" id="recCount"></span>
+            <select id="statusFiltrar" aria-label="Filtrar por status" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink)"></select>
+            <label class="btn ghost" style="cursor:pointer">Importar CSV<input type="file" accept=".csv,text/csv" hidden onchange="importCSV(this)"></label>
             <button class="btn ghost" onclick="exportCSV()">Exportar CSV</button>
+            <button class="btn ghost" onclick="restoreSeed()">Restaurar dados da foto</button>
             <button class="btn" onclick="openModal()">+ Adicionar Cliente</button>
           </div></div>
-        <p class="sub">Busca no topo filtra esta lista. Clique num cabeçalho para ordenar. ··· exclui o registro. Alterações ficam salvas neste navegador.</p>
+        <p class="sub" id="moduleStats"></p>
+        <p class="sub">Busca no topo e filtro acima filtram esta lista. Clique num cabeçalho para ordenar (clique de novo inverte). ✎ edita, ··· exclui. Alterações ficam salvas neste navegador e valem para todos os módulos.</p>
         <div style="overflow-x:auto"><table><thead><tr><th data-k="name">Cliente</th><th data-k="sector">Setor</th><th data-k="stage">Etapa</th><th data-k="value">Valor</th><th data-k="contact">Contato</th><th>Ação</th></tr></thead>
         <tbody id="moduleRows"></tbody></table></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:13px">
+          <button class="btn ghost" id="pagePrev" onclick="prevPage()">← Anterior</button>
+          <span class="sub" id="pageInfo"></span>
+          <button class="btn ghost" id="pageNext" onclick="nextPage()">Próxima →</button>
+        </div>
       </section>
     </div>
   </main>
 </div>
 
 <div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">
-  <h3>Adicionar Cliente</h3><p>Suíte de Gestão de Clientes — novo registro salvo localmente.</p>
+  <h3 id="modalTitle">Adicionar Cliente</h3><p>Suíte de Gestão de Clientes — novo registro salvo localmente.</p>
   <form id="addForm"><div class="field"><label>Cliente</label><input id="f0" placeholder="Nova Tech"></div><div class="field"><label>Setor</label><input id="f1" placeholder="Tech"></div><div class="field"><label>Etapa</label><select id="f2"><option>Novos Leads</option><option>Contatados</option><option>Qualificados</option><option>Proposta</option><option>Ganhos</option></select></div><div class="field"><label>Valor</label><input id="f3" placeholder="$12k"></div><div class="field"><label>Contato</label><input id="f4" placeholder="Jamie Lee"></div>
     <div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button>
     <button type="submit" class="btn">Salvar</button></div>
